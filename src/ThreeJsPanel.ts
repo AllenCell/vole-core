@@ -886,6 +886,7 @@ export class ThreeJsPanel {
       this.meshRenderToBuffer.render(this.renderer);
     } else {
       // Use the same render-target clear and canvas copy as other modes, without rendering their mesh layers.
+      // We don't need to set any camera layers because the backgroundScene is just an empty dummy.
       this.renderer.setRenderTarget(this.meshRenderTarget);
       this.renderer.render(this.backgroundScene, this.camera);
       this.renderer.autoClear = false;
