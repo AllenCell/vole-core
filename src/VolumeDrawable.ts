@@ -999,18 +999,21 @@ export default class VolumeDrawable {
       .on("change", ({ value }) => this.setRayStepSizes(undefined, value));
   }
 
-  async setZSlice(slice: number): Promise<boolean> {
+  public isValidZSlice(slice: number): boolean {
     const sizez = this.volume.imageInfo.volumeSize.z;
-    if (this.settings.sliceIndex !== slice && slice < sizez && slice >= 0) {
-      this.settings.sliceIndex = slice;
-      const promises = [
-        this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI),
-        this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI),
-      ];
-      await Promise.all(promises);
-      return true;
+    return slice >= 0 && slice < sizez;
+  }
+
+  async setZSlice(slice: number): Promise<void> {
+    if (this.settings.sliceIndex === slice || !this.isValidZSlice(slice)) {
+      return;
     }
-    return false;
+    this.settings.sliceIndex = slice;
+    const promises = [
+      this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI),
+      this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI),
+    ];
+    await Promise.all(promises);
   }
 
   /**
