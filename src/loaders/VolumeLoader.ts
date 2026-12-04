@@ -141,11 +141,12 @@ export abstract class VolumeLoader {
   }
 
   /**
+   * Set whether to force all requested channels to load at the same time.
+   *
    * By default channel data can arrive out of order and at different times.
    * This can cause the rendering to update in a way that is not visually appealing.
    * In particular, during time series playback or Z slice playback, we would like
    * to see all channels update at the same time.
-   * @param sync Set true to force all requested channels to load at the same time
    */
   syncMultichannelLoading(_sync: boolean): void {
     // default behavior is async, to update channels as they arrive, depending on each
