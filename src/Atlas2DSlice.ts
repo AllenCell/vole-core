@@ -217,7 +217,9 @@ export default class Atlas2DSlice implements VolumeRenderImpl {
     }
   }
 
-  public updateSettings(newSettings: VolumeRenderSettings, dirtyFlags?: number | SettingsFlags) {
+  public async updateSettings(newSettings: VolumeRenderSettings, dirtyFlags?: number | SettingsFlags): Promise<void> {
+    const promises: Promise<unknown>[] = [];
+
     if (dirtyFlags === undefined) {
       dirtyFlags = SettingsFlags.ALL;
     }
@@ -284,15 +286,19 @@ export default class Atlas2DSlice implements VolumeRenderImpl {
       if (sliceInBounds) {
         if (this.viewAxisValue !== Axis.Z || this.requireFullVolume) {
           // For non-XY views (or triple-mode), we need the full volume loaded
-          this.volume.updateRequiredData({
-            subregion: new Box3(new Vector3(0, 0, 0), new Vector3(1, 1, 1)),
-          });
+          promises.push(
+            this.volume.updateRequiredData({
+              subregion: new Box3(new Vector3(0, 0, 0), new Vector3(1, 1, 1)),
+            })
+          );
         } else {
           const sliceLowerBound = Math.floor(this.settings.sliceIndex) / this.volume.imageInfo.volumeSize.z;
           const sliceUpperBound = (Math.floor(this.settings.sliceIndex) + 1) / this.volume.imageInfo.volumeSize.z;
-          this.volume.updateRequiredData({
-            subregion: new Box3(new Vector3(0, 0, sliceLowerBound), new Vector3(1, 1, sliceUpperBound)),
-          });
+          promises.push(
+            this.volume.updateRequiredData({
+              subregion: new Box3(new Vector3(0, 0, sliceLowerBound), new Vector3(1, 1, sliceUpperBound)),
+            })
+          );
         }
       }
     }
@@ -312,6 +318,7 @@ export default class Atlas2DSlice implements VolumeRenderImpl {
         this.volume.getChannel(this.settings.maskChannelIndex)
       );
     }
+    await Promise.all(promises);
   }
 
   private createGeometry(
