@@ -615,8 +615,4 @@ export default class PathTracedVolume implements VolumeRenderImpl {
     );
     this.resetProgress();
   }
-
-  public setZSlice(_slice: number): boolean {
-    return true;
-  }
 }
