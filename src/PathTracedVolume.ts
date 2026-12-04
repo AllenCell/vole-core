@@ -201,7 +201,7 @@ export default class PathTracedVolume implements VolumeRenderImpl {
    * @param newSettings
    * @returns
    */
-  public updateSettings(newSettings: VolumeRenderSettings, dirtyFlags?: number | SettingsFlags): void {
+  public async updateSettings(newSettings: VolumeRenderSettings, dirtyFlags?: number | SettingsFlags): Promise<void> {
     if (dirtyFlags === undefined) {
       dirtyFlags = SettingsFlags.ALL;
     }

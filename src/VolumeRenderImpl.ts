@@ -13,7 +13,7 @@ export interface TripleSliceSource {
   getIndices(): Vector3;
   getVolumeSize(): Vector3;
   getPhysicalSize(): Vector3;
-  setSliceIndex(axis: AxisName, index: number): void;
+  setSliceIndex(axis: AxisName, index: number): Promise<void>;
   /** Computes per-pane rectangles in CSS pixels (bottom-left origin). */
   getTripleViewPanesCSS(canvasW: number, canvasH: number): TripleViewPanes;
 }
@@ -27,7 +27,7 @@ export interface VolumeRenderImpl {
    * If unset, forces recompute of all settings-based renderer configuration.
    * See the `SettingsFlags` enum for recognized values.
    */
-  updateSettings: (settings: VolumeRenderSettings, dirtyFlags?: number | SettingsFlags) => void;
+  updateSettings: (settings: VolumeRenderSettings, dirtyFlags?: number | SettingsFlags) => Promise<void>;
 
   get3dObject: () => Object3D;
   doRender: (
