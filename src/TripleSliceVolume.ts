@@ -144,7 +144,7 @@ export default class TripleSliceVolume implements VolumeRenderImpl, TripleSliceS
     this.baseSettings = settings;
     if (dirtyFlags !== undefined && dirtyFlags & SettingsFlags.ROI) {
       // Apply per-axis slice indices to each renderer
-      this.applyAllSliceIndices();
+      promises.push(this.applyAllSliceIndices());
     }
     // Forward non-ROI flags to all renderers
     const nonRoiFlags = dirtyFlags !== undefined ? dirtyFlags & ~SettingsFlags.ROI : dirtyFlags;
@@ -279,8 +279,8 @@ export default class TripleSliceVolume implements VolumeRenderImpl, TripleSliceS
   async setSliceIndex(axis: AxisName, index: number): Promise<void> {
     const volSize = this.volume.imageInfo.volumeSize;
     this.baseSettings.tripleSliceIndices[axis] = clampSliceIndex(index, volSize[axis]);
-    await this.applySliceToRenderer(axis);
     this.updateCrosshairs();
+    await this.applySliceToRenderer(axis);
   }
 
   /** Updates crosshair line positions based on current indices, volume size, and physical size. */
