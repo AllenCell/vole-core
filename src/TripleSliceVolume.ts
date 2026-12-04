@@ -139,7 +139,8 @@ export default class TripleSliceVolume implements VolumeRenderImpl, TripleSliceS
 
   // --- VolumeRenderImpl interface ---
 
-  updateSettings(settings: VolumeRenderSettings, dirtyFlags?: number | SettingsFlags): void {
+  async updateSettings(settings: VolumeRenderSettings, dirtyFlags?: number | SettingsFlags): Promise<void> {
+    const promises: Promise<unknown>[] = [];
     // Track the latest settings reference so bounds appearance stays in sync.
     this.baseSettings = settings;
     if (dirtyFlags !== undefined && dirtyFlags & SettingsFlags.ROI) {
@@ -151,7 +152,7 @@ export default class TripleSliceVolume implements VolumeRenderImpl, TripleSliceS
     if (nonRoiFlags === undefined || nonRoiFlags !== 0) {
       const projectionSettings = TripleSliceVolume.getProjectionSettings(settings);
       for (const r of this.renderers) {
-        r.updateSettings(projectionSettings, nonRoiFlags);
+        promises.push(r.updateSettings(projectionSettings, nonRoiFlags));
       }
     }
     // Recompute layout when resolution or view parameters change. A transform
@@ -164,6 +165,7 @@ export default class TripleSliceVolume implements VolumeRenderImpl, TripleSliceS
       this.updateCrosshairs();
       this.updateLayout();
     }
+    await Promise.all(promises);
   }
 
   get3dObject(): Object3D {
@@ -238,19 +240,22 @@ export default class TripleSliceVolume implements VolumeRenderImpl, TripleSliceS
    * Applies one axis's slice index to its corresponding renderer.
    * XY renderer (index 0) slices along Z, YZ (index 1) along X, XZ (index 2) along Y.
    */
-  private applySliceToRenderer(axis: AxisName): void {
+  private applySliceToRenderer(axis: AxisName): Promise<void> {
     const index = this.baseSettings.tripleSliceIndices[axis];
     const rendererIndex = axis === "z" ? 0 : axis === "x" ? 1 : 2;
     const settings = TripleSliceVolume.getProjectionSettings(this.baseSettings);
     settings.sliceIndex = index;
-    this.renderers[rendererIndex].updateSettings(settings, SettingsFlags.ROI);
+    return this.renderers[rendererIndex].updateSettings(settings, SettingsFlags.ROI);
   }
 
   /** Applies all three axis slice indices to their renderers. */
-  private applyAllSliceIndices(): void {
-    this.applySliceToRenderer(Axis.X);
-    this.applySliceToRenderer(Axis.Y);
-    this.applySliceToRenderer(Axis.Z);
+  private async applyAllSliceIndices(): Promise<void> {
+    const promises = [
+      this.applySliceToRenderer(Axis.X),
+      this.applySliceToRenderer(Axis.Y),
+      this.applySliceToRenderer(Axis.Z),
+    ];
+    await Promise.all(promises);
   }
 
   /** Returns a copy of the current per-axis slice indices, to prevent external mutation of internal state. */
@@ -272,10 +277,10 @@ export default class TripleSliceVolume implements VolumeRenderImpl, TripleSliceS
    * Sets the slice index for a given axis, clamping to valid range.
    * Updates the corresponding internal renderer.
    */
-  setSliceIndex(axis: AxisName, index: number): void {
+  async setSliceIndex(axis: AxisName, index: number): Promise<void> {
     const volSize = this.volume.imageInfo.volumeSize;
     this.baseSettings.tripleSliceIndices[axis] = clampSliceIndex(index, volSize[axis]);
-    this.applySliceToRenderer(axis);
+    await this.applySliceToRenderer(axis);
     this.updateCrosshairs();
   }
 

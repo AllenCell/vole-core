@@ -118,7 +118,7 @@ export default class RayMarchedAtlasVolume implements VolumeRenderImpl {
     return;
   }
 
-  public updateSettings(newSettings: VolumeRenderSettings, dirtyFlags?: number | SettingsFlags) {
+  public async updateSettings(newSettings: VolumeRenderSettings, dirtyFlags?: number | SettingsFlags): Promise<void> {
     if (dirtyFlags === undefined) {
       dirtyFlags = SettingsFlags.ALL;
     }
