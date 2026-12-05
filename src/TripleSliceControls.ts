@@ -117,11 +117,7 @@ export default class TripleSliceControls {
     return { u, v };
   }
 
-  private hitTestCrosshairLine(
-    clientX: number,
-    clientY: number,
-    paneKey: "xy" | "yz" | "xz"
-  ): "u" | "v" | "both" | null {
+  private hitTestCrosshairLine(clientX: number, clientY: number, paneKey: "xy" | "yz" | "xz"): "u" | "v" | "both" | null {
     if (!this.source) {
       return null;
     }
@@ -265,37 +261,32 @@ export default class TripleSliceControls {
     // axis "v"    → dragging the vertical line   → updates the u-coordinate
     // axis "u"    → dragging the horizontal line  → updates the v-coordinate
     // axis "both" → near intersection             → updates both coordinates
-    const sliceLoadPromises: Promise<void>[] = [];
     switch (paneKey) {
       case "xy":
         if (axis === "v" || axis === "both") {
-          sliceLoadPromises.push(this.source.setSliceIndex(Axis.X, Math.round(uv.u * (volSize.x - 1))));
+          this.source.setSliceIndex(Axis.X, Math.round(uv.u * (volSize.x - 1)));
         }
         if (axis === "u" || axis === "both") {
-          sliceLoadPromises.push(this.source.setSliceIndex(Axis.Y, Math.round(uv.v * (volSize.y - 1))));
+          this.source.setSliceIndex(Axis.Y, Math.round(uv.v * (volSize.y - 1)));
         }
         break;
       case "yz":
         if (axis === "v" || axis === "both") {
-          sliceLoadPromises.push(this.source.setSliceIndex(Axis.Z, Math.round(uv.u * (volSize.z - 1))));
+          this.source.setSliceIndex(Axis.Z, Math.round(uv.u * (volSize.z - 1)));
         }
         if (axis === "u" || axis === "both") {
-          sliceLoadPromises.push(this.source.setSliceIndex(Axis.Y, Math.round(uv.v * (volSize.y - 1))));
+          this.source.setSliceIndex(Axis.Y, Math.round(uv.v * (volSize.y - 1)));
         }
         break;
       case "xz":
         if (axis === "v" || axis === "both") {
-          sliceLoadPromises.push(this.source.setSliceIndex(Axis.X, Math.round(uv.u * (volSize.x - 1))));
+          this.source.setSliceIndex(Axis.X, Math.round(uv.u * (volSize.x - 1)));
         }
         if (axis === "u" || axis === "both") {
-          sliceLoadPromises.push(this.source.setSliceIndex(Axis.Z, Math.round(uv.v * (volSize.z - 1))));
+          this.source.setSliceIndex(Axis.Z, Math.round(uv.v * (volSize.z - 1)));
         }
         break;
     }
-    // Handle possible errors
-    Promise.all(sliceLoadPromises).catch((err) => {
-      console.error("Encountered an error when updating slice indices:", err);
-    });
 
     this.changeCallback?.(this.source.getIndices());
     this.host.redraw();
