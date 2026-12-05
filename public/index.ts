@@ -1013,14 +1013,17 @@ function goToFrame(targetFrame: number): boolean {
   return true;
 }
 
-async function goToZSlice(slice: number): Promise<void> {
-  if (view3D.isValidZSlice(myState.volume, slice)) {
+async function goToZSlice(slice: number): Promise<boolean> {
+  if (await view3D.setZSlice(myState.volume, slice)) {
     const zSlider = document.getElementById("zSlider") as HTMLInputElement;
     const zInput = document.getElementById("zValue") as HTMLInputElement;
     zInput.value = `${slice}`;
     zSlider.value = `${slice}`;
-    await view3D.setZSlice(myState.volume, slice);
+    return true;
+  } else {
+    return false;
   }
+
   // update UI if successful
 }
 
@@ -1114,7 +1117,7 @@ function loadVolume(name: string, loadSpec: LoadSpec, loader: VolumeLoader): voi
   volume.load({ channels });
 
   // Set default slice index
-  await goToZSlice(Math.floor(volume.imageInfo.subregionSize.z / 2));
+  goToZSlice(Math.floor(volume.imageInfo.subregionSize.z / 2));
 }
 
 async function loadTestData(name: string, testdata: TestDataSpec) {
