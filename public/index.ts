@@ -1013,8 +1013,8 @@ function goToFrame(targetFrame: number): boolean {
   return true;
 }
 
-async function goToZSlice(slice: number): Promise<boolean> {
-  if (await view3D.setZSlice(myState.volume, slice)) {
+function goToZSlice(slice: number): boolean {
+  if (view3D.setZSlice(myState.volume, slice)) {
     const zSlider = document.getElementById("zSlider") as HTMLInputElement;
     const zInput = document.getElementById("zValue") as HTMLInputElement;
     zInput.value = `${slice}`;

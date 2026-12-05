@@ -691,23 +691,20 @@ export class View3d extends EventDispatcher<View3dEvents> {
   /**
    * Set a triple-slice index for a given axis.
    */
-  async setTripleSliceIndex(axis: AxisName, index: number): Promise<void> {
+  setTripleSliceIndex(axis: AxisName, index: number): void {
     if (!this.image) {
       return;
     }
-    await this.image.setTripleSliceIndex(axis, index);
+    this.image.setTripleSliceIndex(axis, index);
     this.canvas3d.redraw();
   }
 
-  async setZSlice(volume: Volume, slice: number): Promise<boolean> {
-    if (!this.image) {
-      return false;
-    }
-    const result = await this.image.setZSlice(slice);
-    if (result) {
+  setZSlice(volume: Volume, slice: number): boolean {
+    if (this.image?.setZSlice(slice)) {
       this.canvas3d.redraw();
+      return true;
     }
-    return result;
+    return false;
   }
 
   /**
@@ -974,14 +971,8 @@ export class View3d extends EventDispatcher<View3dEvents> {
    * @param {number} maxval 0..1, should be greater than minval
    * @param {boolean} isOrthoAxis is this an orthographic projection or just a clipping of the range for perspective view
    */
-  async setAxisClip(
-    volume: Volume,
-    axis: AxisName,
-    minval: number,
-    maxval: number,
-    isOrthoAxis: boolean
-  ): Promise<void> {
-    await this.image?.setAxisClip(axis, minval, maxval, isOrthoAxis);
+  setAxisClip(volume: Volume, axis: AxisName, minval: number, maxval: number, isOrthoAxis: boolean): void {
+    this.image?.setAxisClip(axis, minval, maxval, isOrthoAxis);
     this.redraw();
   }
 

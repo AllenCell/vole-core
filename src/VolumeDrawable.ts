@@ -341,7 +341,7 @@ export default class VolumeDrawable {
   // @param {number} minval -0.5..0.5, should be less than maxval
   // @param {number} maxval -0.5..0.5, should be greater than minval
   // @param {boolean} isOrthoAxis is this an orthographic projection or just a clipping of the range for perspective view
-  async setAxisClip(axis: AxisName, minval: number, maxval: number, isOrthoAxis?: boolean): Promise<void> {
+  setAxisClip(axis: AxisName, minval: number, maxval: number, isOrthoAxis?: boolean): void {
     // Skip settings update if nothing has changed
     if (
       this.settings.bounds.bmax[axis] === maxval &&
@@ -362,11 +362,8 @@ export default class VolumeDrawable {
         object.setAxisClip(axis, minval, maxval, !!isOrthoAxis);
       }
     }
-    const promises = [
-      this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI | SettingsFlags.VIEW),
-      this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI | SettingsFlags.VIEW),
-    ];
-    await Promise.all(promises);
+    this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI | SettingsFlags.VIEW);
+    this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI | SettingsFlags.VIEW);
   }
 
   private modeStringToAxis(mode: string): Axis {
@@ -999,15 +996,12 @@ export default class VolumeDrawable {
       .on("change", ({ value }) => this.setRayStepSizes(undefined, value));
   }
 
-  async setZSlice(slice: number): Promise<boolean> {
+  setZSlice(slice: number): boolean {
     const sizez = this.volume.imageInfo.volumeSize.z;
     if (this.settings.sliceIndex !== slice && slice < sizez && slice >= 0) {
       this.settings.sliceIndex = slice;
-      const promises = [
-        this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI),
-        this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI),
-      ];
-      await Promise.all(promises);
+      this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI);
+      this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI);
       return true;
     }
     return false;
@@ -1018,21 +1012,16 @@ export default class VolumeDrawable {
    * @param axis "x", "y", or "z"
    * @param index Integer voxel index along that axis
    */
-  async setTripleSliceIndex(axis: AxisName, index: number): Promise<void> {
-    const promises: Promise<void>[] = [];
+  setTripleSliceIndex(axis: AxisName, index: number): void {
     const source = this.getTripleSliceSource();
     if (source) {
-      promises.push(source.setSliceIndex(axis, index));
+      source.setSliceIndex(axis, index);
     } else {
       // Fallback: update settings directly even if not in triple mode
       const volSize = this.volume.imageInfo.volumeSize;
       this.settings.tripleSliceIndices[axis] = clampSliceIndex(index, volSize[axis]);
-      promises.push(this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI));
     }
-    if (this.pickRendering) {
-      promises.push(this.pickRendering.updateSettings(this.settings, SettingsFlags.ROI));
-    }
-    await Promise.all(promises);
+    this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI);
   }
 
   get showBoundingBox(): boolean {

@@ -126,7 +126,7 @@ export default class PickVolume implements VolumeRenderImpl {
     // Do nothing
   }
 
-  public async updateSettings(newSettings: VolumeRenderSettings, dirtyFlags?: number | SettingsFlags) {
+  public updateSettings(newSettings: VolumeRenderSettings, dirtyFlags?: number | SettingsFlags) {
     if (dirtyFlags === undefined) {
       dirtyFlags = SettingsFlags.ALL;
     }
