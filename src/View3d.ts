@@ -33,6 +33,7 @@ import { WorkerLoader } from "./workers/VolumeLoaderContext.js";
 import Line3d from "./drawables/lines/Line3d.js";
 import EventDispatcher from "./EventDispatcher.js";
 import { wrapTweakpaneCall } from "./utils/TweakpaneWrapper.js";
+import { sliceIndexToPosition, slicePositionToIndex } from "./utils/num_utils.js";
 
 // Constants are kept for compatibility reasons.
 export const RENDERMODE_RAYMARCH = RenderMode.RAYMARCH;
@@ -81,7 +82,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
   private tweakpane: Pane | null;
 
   // Triple slice state
-  private tripleSliceCallback?: (indices: Vector3) => void;
+  private tripleSliceCallback?: (positions: Vector3) => void;
 
   /**
    * @param {Object} options Optional options.
@@ -593,7 +594,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
     if (mode.toUpperCase() === "TRIPLE" && this.image) {
       const source = this.image.getTripleSliceSource();
       this.canvas3d.setTripleSliceSource(source);
-      this.canvas3d.setTripleSliceChangeCallback((indices) => this.tripleSliceCallback?.(indices));
+      this.canvas3d.setTripleSliceChangeCallback((positions) => this.tripleSliceCallback?.(positions));
     } else {
       this.canvas3d.setTripleSliceSource(undefined);
       this.canvas3d.setTripleSliceChangeCallback(undefined);
@@ -606,28 +607,48 @@ export class View3d extends EventDispatcher<View3dEvents> {
 
   // --- Public triple-slice API ---
 
+  // Triple-slice positions are exposed publicly as normalized values along each axis, so that they are
+  // independent of the currently loaded multiscale level. Internally they are held as voxel indices.
+  // See sliceIndexToPosition for the position convention.
+
+  private tripleSliceIndicesToPositions(indices: Vector3): Vector3 | undefined {
+    if (!this.image) {
+      return undefined;
+    }
+    const { x, y, z } = this.image.volume.imageInfo.volumeSize;
+    return new Vector3(
+      sliceIndexToPosition(indices.x, x),
+      sliceIndexToPosition(indices.y, y),
+      sliceIndexToPosition(indices.z, z)
+    );
+  }
+
   /**
-   * Set a callback that fires when triple-slice crosshair indices change.
+   * Set a callback that fires when the user moves the triple-slice crosshairs.
+   * The callback receives the slice positions along x, y and z, each from 0 to (N - 1) / N for an axis of N slices.
    */
-  setTripleSliceCallback(cb: ((indices: Vector3) => void) | null): void {
+  setTripleSliceCallback(cb: ((positions: Vector3) => void) | null): void {
     this.tripleSliceCallback = cb ?? undefined;
   }
 
   /**
-   * Get a copy of the current triple-slice indices.
+   * Get the current triple-slice positions along x, y and z, each from 0 to (N - 1) / N for an axis of N slices.
    */
-  getTripleSliceIndices(): Vector3 | undefined {
-    return this.image?.tripleSliceIndices;
+  getTripleSlicePositions(): Vector3 | undefined {
+    return this.image ? this.tripleSliceIndicesToPositions(this.image.tripleSliceIndices) : undefined;
   }
 
   /**
-   * Set a triple-slice index for a given axis.
+   * Set the triple-slice position for a given axis.
+   * @param axis "x", "y", or "z"
+   * @param position Position along the axis: zero-based slice i of N is i / N. Out-of-range values are clamped.
    */
-  setTripleSliceIndex(axis: AxisName, index: number): void {
+  setTripleSlicePosition(axis: AxisName, position: number): void {
     if (!this.image) {
       return;
     }
-    this.image.setTripleSliceIndex(axis, index);
+    const size = this.image.volume.imageInfo.volumeSize[axis];
+    this.image.setTripleSliceIndex(axis, slicePositionToIndex(position, size));
     this.canvas3d.redraw();
   }
 
