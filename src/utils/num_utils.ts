@@ -241,6 +241,25 @@ export function clampSliceIndex(index: number, axisSize: number): number {
   return Math.max(0, Math.min(Math.floor(index), axisSize - 1));
 }
 
+/**
+ * Converts a normalized slice position into a valid zero-based voxel index in `[0, axisSize - 1]` for an axis
+ * of the given size. Index `i` corresponds to position `i / axisSize`, so
+ * valid positions run from 0 to `(axisSize - 1) / axisSize`; other positions round to the nearest index.
+ * Positions outside that range (including 1) overshoot and are clamped to the first or last slice.
+ */
+export function slicePositionToIndex(position: number, axisSize: number): number {
+  return clampSliceIndex(Math.round(position * axisSize), axisSize);
+}
+
+/**
+ * Converts a zero-based voxel index in `[0, axisSize - 1]` along an axis of the given size into a normalized
+ * slice position `index / axisSize`, in the range 0 to `(axisSize - 1) / axisSize`. It never reaches 1.
+ * Inverse of {@link slicePositionToIndex} for every valid index.
+ */
+export function sliceIndexToPosition(index: number, axisSize: number): number {
+  return axisSize > 0 ? index / axisSize : 0;
+}
+
 export function getDataRange(data: ArrayLike<number>): [number, number] {
   let min = data[0];
   let max = data[0];

@@ -705,10 +705,10 @@ export class ThreeJsPanel {
   }
 
   /**
-   * Sets a callback that fires when triple-slice crosshair indices change
-   * due to user interaction (drag or double-click).
+   * Sets a callback that fires when triple-slice crosshair positions change
+   * due to user interaction (drag or double-click). Slice i of N is reported as position i / N along each axis.
    */
-  setTripleSliceChangeCallback(cb: ((indices: Vector3) => void) | undefined): void {
+  setTripleSliceChangeCallback(cb: ((positions: Vector3) => void) | undefined): void {
     this.tripleSliceControls.changeCallback = cb;
   }
 
