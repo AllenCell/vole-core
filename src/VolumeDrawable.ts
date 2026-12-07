@@ -1029,7 +1029,6 @@ export default class VolumeDrawable {
   }
 
   async setZSlice(slice: number): Promise<void> {
-    // TODO: Store pending promise in case of duplicate calls
     if (this.settings.sliceIndex === slice || !this.isZSliceValid(this.volume, slice)) {
       return;
     }
