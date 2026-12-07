@@ -699,12 +699,12 @@ export class View3d extends EventDispatcher<View3dEvents> {
     this.canvas3d.redraw();
   }
 
-  isValidZSlice(slice: number): boolean {
-    return this.image?.isZSliceValid(slice) ?? false;
+  isValidZSlice(volume: Volume, slice: number): boolean {
+    return this.image?.isZSliceValid(volume, slice) ?? false;
   }
 
   async setZSlice(volume: Volume, slice: number): Promise<void> {
-    if (!this.isValidZSlice(slice) || !this.image) {
+    if (!this.isValidZSlice(volume, slice) || !this.image) {
       return;
     }
     await this.image.setZSlice(slice);

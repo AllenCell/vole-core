@@ -1012,14 +1012,14 @@ export default class VolumeDrawable {
       .on("change", ({ value }) => this.setRayStepSizes(undefined, value));
   }
 
-  isZSliceValid(slice: number): boolean {
-    const sizeZ = this.volume.imageInfo.volumeSize.z;
+  isZSliceValid(volume: Volume, slice: number): boolean {
+    const sizeZ = volume.imageInfo.volumeSize.z;
     return slice < sizeZ && slice >= 0;
   }
 
   async setZSlice(slice: number): Promise<void> {
     // TODO: Store pending promise in case of duplicate calls
-    if (this.settings.sliceIndex === slice || !this.isZSliceValid(slice)) {
+    if (this.settings.sliceIndex === slice || !this.isZSliceValid(this.volume, slice)) {
       return;
     }
     this.settings.sliceIndex = slice;
