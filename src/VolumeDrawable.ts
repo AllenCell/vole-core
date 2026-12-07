@@ -346,14 +346,12 @@ export default class VolumeDrawable {
     if (
       this.settings.bounds.bmax[axis] === maxval &&
       this.settings.bounds.bmin[axis] === minval &&
-      this.settings.viewAxis === axis &&
       this.settings.isOrtho === (isOrthoAxis || false)
     ) {
       return;
     }
     this.settings.bounds.bmax[axis] = maxval;
     this.settings.bounds.bmin[axis] = minval;
-    this.settings.viewAxis = axis;
     this.settings.isOrtho = isOrthoAxis || false;
 
     // Configure mesh volume when in an orthographic axis alignment
