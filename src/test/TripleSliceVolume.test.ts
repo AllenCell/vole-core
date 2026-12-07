@@ -102,6 +102,7 @@ function createTestLoader(): VolumeLoader {
     syncMultichannelLoading: vi.fn(),
     loadData: vi.fn(),
     updateFetchOptions: vi.fn(),
+    createMetadata: vi.fn(),
   };
 }
 

@@ -68,6 +68,7 @@ function createTestLoader(imageInfo: ImageInfo): VolumeLoader {
     syncMultichannelLoading: vi.fn(),
     loadData: vi.fn(),
     updateFetchOptions: vi.fn(),
+    createMetadata: vi.fn(),
   };
 }
 
