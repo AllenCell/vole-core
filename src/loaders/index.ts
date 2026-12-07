@@ -45,7 +45,7 @@ export async function createVolumeLoader(
 
   switch (fileType) {
     case VolumeFileFormat.ZARR:
-      return await OMEZarrLoader.new(
+      return await OMEZarrLoader.create(
         path,
         options?.scene,
         options?.cache,
@@ -54,9 +54,9 @@ export async function createVolumeLoader(
         options?.lowResCache
       );
     case VolumeFileFormat.JSON:
-      return await JsonImageInfoLoader.new(path, options?.cache);
+      return await JsonImageInfoLoader.create(path, options?.cache);
     case VolumeFileFormat.TIFF:
-      return await TiffLoader.new(pathArrayForTiffLoader);
+      return await TiffLoader.create(pathArrayForTiffLoader);
     case VolumeFileFormat.DATA:
       if (!options?.rawArrayOptions) {
         throw new Error("Must provide RawArrayOptions for RawArrayLoader");

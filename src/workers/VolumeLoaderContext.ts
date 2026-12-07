@@ -208,7 +208,7 @@ class VolumeLoaderContext {
     if (fileType === VolumeFileFormat.TIFF) {
       // tiff loader accepts array of paths for separate channel sources
       const pathArray = Array.isArray(path) ? path : [path];
-      return await TiffLoader.new(pathArray);
+      return await TiffLoader.create(pathArray);
     } else if (fileType === VolumeFileFormat.DATA) {
       if (!options?.rawArrayOptions) {
         throw new Error("Failed to create loader: Must provide RawArrayOptions for RawArrayLoader");

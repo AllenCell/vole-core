@@ -131,7 +131,7 @@ class TiffLoader extends VolumeLoader {
     super();
   }
 
-  static async new(url: string[]): Promise<TiffLoader> {
+  static async create(url: string[]): Promise<TiffLoader> {
     const remappedUrl = url.map(remapUri);
     let dims: OMEDims;
 
