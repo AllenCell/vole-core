@@ -864,7 +864,7 @@ export default class VolumeDrawable {
     if (viewAxis === Axis.Z) {
       const sliceLowerBound = Math.floor(sliceIndex) / this.volume.imageInfo.volumeSize.z;
       const sliceUpperBound = (Math.floor(sliceIndex) + 1) / this.volume.imageInfo.volumeSize.z;
-      this.volume.updateRequiredData({
+      return this.volume.updateRequiredData({
         subregion: { min: [0, 0, sliceLowerBound], max: [1, 1, sliceUpperBound] },
       });
     } else {
@@ -900,11 +900,11 @@ export default class VolumeDrawable {
         break;
       case RenderMode.TRIPLE_SLICE:
         this.volumeRendering = new TripleSliceVolume(this.volume, this.settings);
-        this.volume.updateRequiredData({ subregion: new Box3(new Vector3(0, 0, 0), new Vector3(1, 1, 1)) });
+        this.volume.updateRequiredData({ subregion: { min: [0, 0, 0], max: [1, 1, 1] } });
         break;
       case RenderMode.SLICE:
         this.volumeRendering = new Atlas2DSlice(this.volume, this.settings);
-        this.updateRequiredDataForSlice(this.settings.viewAxis, this.settings.sliceIndex);
+        this.updateRequiredDataForSlice(this.viewMode, this.settings.sliceIndex);
         break;
       case RenderMode.RAYMARCH:
       default:
@@ -1022,7 +1022,9 @@ export default class VolumeDrawable {
       return;
     }
     this.settings.sliceIndex = slice;
-    await this.updateRequiredDataForSlice(this.settings.viewAxis, this.settings.sliceIndex);
+    if (this.renderMode === RenderMode.SLICE) {
+      await this.updateRequiredDataForSlice(this.settings.viewAxis, this.settings.sliceIndex);
+    }
     this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI);
     this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI);
     return;
