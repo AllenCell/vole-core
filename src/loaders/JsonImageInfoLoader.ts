@@ -135,7 +135,7 @@ class JsonImageInfoLoader extends VolumeLoader {
     super();
   }
 
-  static async new(urls: string | string[], cache?: VolumeCache): Promise<JsonImageInfoLoader> {
+  static async create(urls: string | string[], cache?: VolumeCache): Promise<JsonImageInfoLoader> {
     const urlArray = Array.isArray(urls) ? urls : [urls];
     const requests = urlArray.map(async (url) => {
       const response = await fetch(remapUri(url));
