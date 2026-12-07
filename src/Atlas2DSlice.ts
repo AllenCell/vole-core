@@ -277,22 +277,7 @@ export default class Atlas2DSlice implements VolumeRenderImpl {
 
       this.setUniform("AABB_CLIP_MIN", bmin);
       this.setUniform("AABB_CLIP_MAX", bmax);
-
-      const sliceInBounds = this.updateSlice();
-      if (sliceInBounds) {
-        if (this.viewAxisValue !== Axis.Z || this.requireFullVolume) {
-          // For non-XY views (or triple-mode), we need the full volume loaded
-          this.volume.updateRequiredData({
-            subregion: { min: [0, 0, 0], max: [1, 1, 1] },
-          });
-        } else {
-          const sliceLowerBound = Math.floor(this.settings.sliceIndex) / this.volume.imageInfo.volumeSize.z;
-          const sliceUpperBound = (Math.floor(this.settings.sliceIndex) + 1) / this.volume.imageInfo.volumeSize.z;
-          this.volume.updateRequiredData({
-            subregion: { min: [0, 0, sliceLowerBound], max: [1, 1, sliceUpperBound] },
-          });
-        }
-      }
+      this.updateSlice();
     }
 
     if (dirtyFlags & SettingsFlags.SAMPLING) {
@@ -434,6 +419,7 @@ export default class Atlas2DSlice implements VolumeRenderImpl {
     this.updateVolumeDimensions();
   }
 
+  // TODO: Remove this API
   /**
    * When set to true, this renderer will always request the full volume (all Z slices)
    * instead of only the single slice needed for XY view. Required for triple-slice mode
