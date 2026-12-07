@@ -1,3 +1,5 @@
+import { Vector3 } from "three";
+
 import { parseTimeUnit, TimeUnit } from "../constants/time.js";
 import { Axis } from "../types.js";
 
@@ -258,6 +260,15 @@ export function slicePositionToIndex(position: number, axisSize: number): number
  */
 export function sliceIndexToPosition(index: number, axisSize: number): number {
   return axisSize > 0 ? index / axisSize : 0;
+}
+
+/** Applies {@link sliceIndexToPosition} to the x, y and z slice indices of a volume with the given dimensions. */
+export function sliceIndicesToPositions(indices: Vector3, volumeSize: Vector3): Vector3 {
+  return new Vector3(
+    sliceIndexToPosition(indices.x, volumeSize.x),
+    sliceIndexToPosition(indices.y, volumeSize.y),
+    sliceIndexToPosition(indices.z, volumeSize.z)
+  );
 }
 
 export function getDataRange(data: ArrayLike<number>): [number, number] {

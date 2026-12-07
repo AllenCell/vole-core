@@ -33,7 +33,7 @@ import { WorkerLoader } from "./workers/VolumeLoaderContext.js";
 import Line3d from "./drawables/lines/Line3d.js";
 import EventDispatcher from "./EventDispatcher.js";
 import { wrapTweakpaneCall } from "./utils/TweakpaneWrapper.js";
-import { sliceIndexToPosition, slicePositionToIndex } from "./utils/num_utils.js";
+import { sliceIndicesToPositions, slicePositionToIndex } from "./utils/num_utils.js";
 
 // Constants are kept for compatibility reasons.
 export const RENDERMODE_RAYMARCH = RenderMode.RAYMARCH;
@@ -611,18 +611,6 @@ export class View3d extends EventDispatcher<View3dEvents> {
   // independent of the currently loaded multiscale level. Internally they are held as voxel indices.
   // See sliceIndexToPosition for the position convention.
 
-  private tripleSliceIndicesToPositions(indices: Vector3): Vector3 | undefined {
-    if (!this.image) {
-      return undefined;
-    }
-    const { x, y, z } = this.image.volume.imageInfo.volumeSize;
-    return new Vector3(
-      sliceIndexToPosition(indices.x, x),
-      sliceIndexToPosition(indices.y, y),
-      sliceIndexToPosition(indices.z, z)
-    );
-  }
-
   /**
    * Set a callback that fires when the user moves the triple-slice crosshairs.
    * The callback receives the slice positions along x, y and z, each from 0 to (N - 1) / N for an axis of N slices.
@@ -635,7 +623,9 @@ export class View3d extends EventDispatcher<View3dEvents> {
    * Get the current triple-slice positions along x, y and z, each from 0 to (N - 1) / N for an axis of N slices.
    */
   getTripleSlicePositions(): Vector3 | undefined {
-    return this.image ? this.tripleSliceIndicesToPositions(this.image.tripleSliceIndices) : undefined;
+    return this.image
+      ? sliceIndicesToPositions(this.image.tripleSliceIndices, this.image.volume.imageInfo.volumeSize)
+      : undefined;
   }
 
   /**
