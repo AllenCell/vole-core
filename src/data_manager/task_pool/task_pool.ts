@@ -103,6 +103,7 @@ export class TaskPool {
   }
 
   private getWorker(): Worker | undefined {
+    // TODO this ought to fill up available worker capactiy rather than putting several suspended tasks on one worker
     if (this.idleWorkers.length === 0) {
       // We're out of workers! We should probably have more of them
       if (this.workerCount < this.maxWorkers) {
