@@ -860,6 +860,21 @@ export default class VolumeDrawable {
     this.pickRendering?.updateSettings(this.settings, SettingsFlags.SAMPLING);
   }
 
+  private async updateRequiredDataForSlice(viewAxis: Axis, sliceIndex: number): Promise<void> {
+    if (viewAxis === Axis.Z) {
+      const sliceLowerBound = Math.floor(sliceIndex) / this.volume.imageInfo.volumeSize.z;
+      const sliceUpperBound = (Math.floor(sliceIndex) + 1) / this.volume.imageInfo.volumeSize.z;
+      this.volume.updateRequiredData({
+        subregion: { min: [0, 0, sliceLowerBound], max: [1, 1, sliceUpperBound] },
+      });
+    } else {
+      // For non-XY views, we need the full volume loaded
+      return this.volume.updateRequiredData({
+        subregion: { min: [0, 0, 0], max: [1, 1, 1] },
+      });
+    }
+  }
+
   setVolumeRendering(newRenderMode: RenderMode): void {
     // Skip reassignment of Pathtrace renderer if already using
     if (newRenderMode === RenderMode.PATHTRACE && this.renderMode === RenderMode.PATHTRACE) {
@@ -885,10 +900,11 @@ export default class VolumeDrawable {
         break;
       case RenderMode.TRIPLE_SLICE:
         this.volumeRendering = new TripleSliceVolume(this.volume, this.settings);
+        this.volume.updateRequiredData({ subregion: new Box3(new Vector3(0, 0, 0), new Vector3(1, 1, 1)) });
         break;
       case RenderMode.SLICE:
         this.volumeRendering = new Atlas2DSlice(this.volume, this.settings);
-        // `updateRequiredData` called on construction, via `updateSettings`
+        this.updateRequiredDataForSlice(this.settings.viewAxis, this.settings.sliceIndex);
         break;
       case RenderMode.RAYMARCH:
       default:
@@ -996,15 +1012,21 @@ export default class VolumeDrawable {
       .on("change", ({ value }) => this.setRayStepSizes(undefined, value));
   }
 
-  setZSlice(slice: number): boolean {
-    const sizez = this.volume.imageInfo.volumeSize.z;
-    if (this.settings.sliceIndex !== slice && slice < sizez && slice >= 0) {
-      this.settings.sliceIndex = slice;
-      this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI);
-      this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI);
-      return true;
+  isZSliceValid(slice: number): boolean {
+    const sizeZ = this.volume.imageInfo.volumeSize.z;
+    return slice < sizeZ && slice >= 0;
+  }
+
+  async setZSlice(slice: number): Promise<void> {
+    // TODO: Store pending promise in case of duplicate calls
+    if (this.settings.sliceIndex === slice || !this.isZSliceValid(slice)) {
+      return;
     }
-    return false;
+    this.settings.sliceIndex = slice;
+    await this.updateRequiredDataForSlice(this.settings.viewAxis, this.settings.sliceIndex);
+    this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI);
+    this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI);
+    return;
   }
 
   /**
