@@ -858,15 +858,15 @@ export default class VolumeDrawable {
     this.pickRendering?.updateSettings(this.settings, SettingsFlags.SAMPLING);
   }
 
-  private async updateRequiredDataForSlice(viewAxis: Axis, sliceIndex: number): Promise<void> {
-    if (viewAxis === Axis.Z) {
+  private async updateRequiredDataForSlice(viewMode: Axis, sliceIndex: number): Promise<void> {
+    if (viewMode === Axis.Z) {
       const sliceLowerBound = Math.floor(sliceIndex) / this.volume.imageInfo.volumeSize.z;
       const sliceUpperBound = (Math.floor(sliceIndex) + 1) / this.volume.imageInfo.volumeSize.z;
       return this.volume.updateRequiredData({
         subregion: { min: [0, 0, sliceLowerBound], max: [1, 1, sliceUpperBound] },
       });
     } else {
-      // For non-XY views, we need the full volume loaded
+      // For non-XY slice views, we need the full volume loaded
       return this.volume.updateRequiredData({
         subregion: { min: [0, 0, 0], max: [1, 1, 1] },
       });
@@ -902,6 +902,8 @@ export default class VolumeDrawable {
         break;
       case RenderMode.SLICE:
         this.volumeRendering = new Atlas2DSlice(this.volume, this.settings);
+        // Using `this.viewMode` and not `this.settings.viewAxis`, since this
+        // function is called before `this.settings.viewAxis` is updated.
         this.updateRequiredDataForSlice(this.viewMode, this.settings.sliceIndex);
         break;
       case RenderMode.RAYMARCH:
