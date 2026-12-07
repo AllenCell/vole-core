@@ -90,9 +90,6 @@ export default class Atlas2DSlice implements VolumeRenderImpl {
   private sliceUpdateWaiting = false;
   /** The axis being sliced along: Z = XY view, X = YZ view, Y = XZ view. */
   private viewAxisValue: Axis = Axis.Z;
-  /** When true, always request the full volume (all Z slices) even for viewAxis 0. */
-  private requireFullVolume = false;
-
   /**
    * Creates a new Atlas2DSlice.
    * @param volume The volume that this renderer should render data from.
@@ -417,16 +414,6 @@ export default class Atlas2DSlice implements VolumeRenderImpl {
     // The plane is created as an XY slice. Switching to X or Y must immediately
     // remap its dimensions to YZ or XZ, even when no later volume-size update occurs.
     this.updateVolumeDimensions();
-  }
-
-  // TODO: Remove this API
-  /**
-   * When set to true, this renderer will always request the full volume (all Z slices)
-   * instead of only the single slice needed for XY view. Required for triple-slice mode
-   * so that YZ/XZ renderers sharing this renderer's fused texture can sample all slices.
-   */
-  public setRequireFullVolume(require: boolean): void {
-    this.requireFullVolume = require;
   }
 
   /** Selects which edges of the bounding rectangle are decorated with tick marks. */
