@@ -160,15 +160,19 @@ class RawArrayLoader implements VolumeLoader {
     return Promise.resolve();
   }
 
-  setPrefetchPriority() {
+  setPrefetchPriority(): void {
     // noop
   }
 
-  syncMultichannelLoading() {
+  syncMultichannelLoading(): void {
     // noop
   }
 
-  updateFetchOptions() {
+  updateFetchOptions(): void {
+    // noop
+  }
+
+  createMetadata(): void {
     // noop
   }
 }
