@@ -112,7 +112,7 @@ const DEFAULT_FETCH_OPTIONS = {
   maxPrefetchChunks: 30,
 };
 
-class OMEZarrLoader implements VolumeLoader {
+class OMEZarrLoader implements VolumeLoader<ZarrLoaderMetadata> {
   /** The ID of the subscriber responsible for "actual loads" (non-prefetch requests) */
   private loadSubscriber: SubscriberId | undefined;
   /** The ID of the subscriber responsible for prefetches, so that requests can be cancelled and reissued */

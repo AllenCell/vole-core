@@ -4,22 +4,28 @@ import { throttledQueue } from "throttled-queue";
 import { ImageInfo } from "../ImageInfo.js";
 import { VolumeDims } from "../VolumeDims.js";
 import { CreateLoaderOptions, PrefetchDirection, VolumeFileFormat, pathToFileType } from "../loaders/index.js";
-import type { VolumeLoader, LoadSpec, RawChannelDataCallback, LoadedVolumeInfo } from "../loaders/VolumeLoader.js";
+import type {
+  VolumeLoader,
+  LoadSpec,
+  RawChannelDataCallback,
+  LoadedVolumeInfo,
+  VolumeLoaderPrototype,
+} from "../loaders/VolumeLoader.js";
 import { RawArrayLoader } from "../loaders/RawArrayLoader.js";
 import { TiffLoader } from "../loaders/TiffLoader.js";
 import type {
   ChannelLoadEvent,
   MetadataUpdateEvent,
-  VolumeLoaderMetadata,
   WorkerMsgTypeGlobal,
   WorkerMsgTypeWithLoader,
   WorkerRequestPayload,
   WorkerResponse,
   WorkerResponsePayload,
+  LocalLoaderInfo,
 } from "./types.js";
 import { OMEZarrLoader, type ZarrLoaderFetchOptions } from "../loaders/OmeZarrLoader.js";
 import { WorkerMsgType, WorkerResponseResult, WorkerEventType } from "./types.js";
-import { jsonToImageInfo, jsonToVolumeDims } from "../loaders/JsonImageInfoLoader.js";
+import { JsonImageInfoLoader } from "../loaders/JsonImageInfoLoader.js";
 
 type StoredPromise<T extends WorkerMsgType> = {
   type: T;
@@ -205,6 +211,8 @@ class VolumeLoaderContext {
     // Special case: TIFF loader doesn't work on a worker, has its own workers anyways, and doesn't use cache or queue.
     const pathString = Array.isArray(path) ? path[0] : path;
     const fileType = options?.fileType || pathToFileType(pathString);
+    let loaderPrototype: VolumeLoaderPrototype | undefined = undefined;
+
     if (fileType === VolumeFileFormat.TIFF) {
       // tiff loader accepts array of paths for separate channel sources
       const pathArray = Array.isArray(path) ? path : [path];
@@ -214,6 +222,10 @@ class VolumeLoaderContext {
         throw new Error("Failed to create loader: Must provide RawArrayOptions for RawArrayLoader");
       }
       return new RawArrayLoader(options.rawArrayOptions.data, options.rawArrayOptions.metadata);
+    } else if (fileType === VolumeFileFormat.ZARR) {
+      loaderPrototype = OMEZarrLoader;
+    } else if (fileType === VolumeFileFormat.JSON) {
+      loaderPrototype = JsonImageInfoLoader;
     }
 
     const response = await this.workerHandle.sendMessage(WorkerMsgType.CREATE_LOADER, { path, options });
@@ -222,7 +234,8 @@ class VolumeLoaderContext {
     }
     const { id, meta } = response;
 
-    const loader = new WorkerLoader(id, meta, this.workerHandle, this);
+    const packedMeta = { loaderPrototype, meta };
+    const loader = new WorkerLoader(id, packedMeta, this.workerHandle, this);
     this.loaders.set(id, loader);
     return loader;
   }
@@ -237,14 +250,15 @@ class VolumeLoaderContext {
  *
  * Created with `VolumeLoaderContext.createLoader`. See its documentation for more.
  */
-class WorkerLoader implements VolumeLoader {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+class WorkerLoader<Meta = any> implements VolumeLoader<Meta> {
   private currentLoadId = -1;
   private currentLoadCallback: RawChannelDataCallback | undefined = undefined;
   private currentMetadataUpdateCallback: ((imageInfo?: ImageInfo, loadSpec?: LoadSpec) => void) | undefined = undefined;
 
   constructor(
     private loaderId: number | undefined,
-    private meta: VolumeLoaderMetadata,
+    private meta: LocalLoaderInfo,
     private workerHandle: SharedLoadWorkerHandle,
     private context: VolumeLoaderContext
   ) {}
@@ -281,6 +295,10 @@ class WorkerLoader implements VolumeLoader {
     );
   }
 
+  createMetadata(): Meta {
+    return this.meta.meta;
+  }
+
   updateFetchOptions(fetchOptions: Partial<ZarrLoaderFetchOptions>): Promise<void> {
     return this.workerHandle.sendMessage(WorkerMsgType.UPDATE_FETCH_OPTIONS, fetchOptions, this.getLoaderId());
   }
@@ -290,23 +308,18 @@ class WorkerLoader implements VolumeLoader {
   }
 
   getDims(loadSpec: LoadSpec): VolumeDims[] {
-    if (this.meta.type === VolumeFileFormat.ZARR) {
-      return OMEZarrLoader.metadataToDims(this.meta.meta, loadSpec);
-    } else if (this.meta.type === VolumeFileFormat.JSON) {
-      return [jsonToVolumeDims(this.meta.info[loadSpec.time])];
-    } else {
-      return this.meta.dims;
+    if (this.meta.loaderPrototype !== undefined) {
+      return this.meta.loaderPrototype.metadataToDims(this.meta.meta, loadSpec);
     }
+    return this.meta.meta.dims;
   }
 
   getImageInfo(loadSpec: LoadSpec): LoadedVolumeInfo {
-    if (this.meta.type === VolumeFileFormat.ZARR) {
-      return OMEZarrLoader.metadataToImageInfo(this.meta.meta, loadSpec);
-    } else if (this.meta.type === VolumeFileFormat.JSON) {
-      return { imageInfo: jsonToImageInfo(this.meta.info[loadSpec.time]), loadSpec };
-    } else {
-      return { imageInfo: this.meta.imageInfo, loadSpec };
+    if (this.meta.loaderPrototype !== undefined) {
+      return this.meta.loaderPrototype.metadataToImageInfo(this.meta.meta, loadSpec);
     }
+    const { imageInfo } = this.meta.meta;
+    return { imageInfo, loadSpec };
   }
 
   loadData(

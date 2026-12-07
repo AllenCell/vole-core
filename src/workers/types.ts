@@ -2,20 +2,22 @@ import type { ErrorObject } from "serialize-error";
 
 import type { ImageInfo } from "../ImageInfo.js";
 import type { VolumeDims } from "../VolumeDims.js";
-import type { CreateLoaderOptions, PrefetchDirection, VolumeFileFormat } from "../loaders/index.js";
-import type { LoadSpec } from "../loaders/VolumeLoader.js";
+import type { CreateLoaderOptions, PrefetchDirection } from "../loaders/index.js";
+import type { LoadSpec, VolumeLoaderPrototype } from "../loaders/VolumeLoader.js";
 import type { TypedArray, NumberType } from "../types.js";
-import type { ZarrLoaderFetchOptions, ZarrLoaderMetadata } from "../loaders/OmeZarrLoader.js";
-import type { JsonImageInfo } from "../loaders/JsonImageInfoLoader.js";
+import type { ZarrLoaderFetchOptions } from "../loaders/OmeZarrLoader.js";
 
-export type VolumeLoaderMetadata =
-  | { type: VolumeFileFormat.JSON; info: JsonImageInfo[] }
-  | { type: VolumeFileFormat.ZARR; meta: ZarrLoaderMetadata }
-  | {
-      type: undefined | Exclude<VolumeFileFormat, VolumeFileFormat.ZARR | VolumeFileFormat.JSON>;
-      imageInfo: ImageInfo;
-      dims: VolumeDims[];
-    };
+export type BasicLoaderMetadata = { imageInfo: ImageInfo; dims: VolumeDims[] };
+/**
+ * Enough information about a loader to replicate the behavior of its metadata methods (`getDims`, `getImageInfo`):
+ * either its custom metadata type and its prototype for duplicating the behavior of these methods via `static`
+ * equivalents, or "basic metadata" for loaders where the input to these methods does not change the output.
+ */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export type LocalLoaderInfo =
+  | { loaderPrototype: VolumeLoaderPrototype; meta: any }
+  | { loaderPrototype: undefined; meta: BasicLoaderMetadata };
+/* eslint-enable @typescript-eslint/no-explicit-any */
 
 /** The types of requests that can be made to the worker. Mostly corresponds to methods on `VolumeLoader`. */
 export const enum WorkerMsgType {
@@ -85,7 +87,8 @@ export type WorkerRequestPayload<T extends WorkerMsgType> = {
 /** Maps each `WorkerMsgType` to the type of the payload of responses of that type. */
 export type WorkerResponsePayload<T extends WorkerMsgType> = {
   [WorkerMsgType.INIT]: void;
-  [WorkerMsgType.CREATE_LOADER]: { id: number; meta: VolumeLoaderMetadata } | undefined;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [WorkerMsgType.CREATE_LOADER]: { id: number; meta: any } | undefined;
   [WorkerMsgType.CLOSE_LOADER]: void;
   [WorkerMsgType.LOAD_VOLUME_DATA]: void;
   [WorkerMsgType.SET_PREFETCH_PRIORITY_DIRECTIONS]: void;

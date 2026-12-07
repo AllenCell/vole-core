@@ -319,15 +319,19 @@ class TiffLoader implements VolumeLoader {
     await Promise.all(channelProms);
   }
 
-  setPrefetchPriority() {
+  setPrefetchPriority(): void {
     // noop
   }
 
-  syncMultichannelLoading() {
+  syncMultichannelLoading(): void {
     // noop
   }
 
-  updateFetchOptions() {
+  updateFetchOptions(): void {
+    // noop
+  }
+
+  createMetadata(): void {
     // noop
   }
 }

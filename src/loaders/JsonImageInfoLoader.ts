@@ -12,7 +12,7 @@ interface PackedChannelsImage {
 }
 
 /* eslint-disable @typescript-eslint/naming-convention */
-export type JsonImageInfo = {
+type JsonImageInfo = {
   name: string;
   version?: string;
   images: PackedChannelsImage[];
@@ -71,7 +71,7 @@ const rescalePixelSize = (json: JsonImageInfo): [number, number, number] => {
   return [px, py, pz];
 };
 
-export const jsonToImageInfo = (json: JsonImageInfo): ImageInfo => {
+const jsonToImageInfo = (json: JsonImageInfo): ImageInfo => {
   const [px, py, pz] = rescalePixelSize(json);
   // translation is in pixels that are in the space of json.width, json.height.
   // We need to convert this to the space of the tile_width and tile_height.
@@ -124,7 +124,7 @@ export const jsonToVolumeDims = (json: JsonImageInfo): VolumeDims => {
   };
 };
 
-class JsonImageInfoLoader implements VolumeLoader {
+class JsonImageInfoLoader implements VolumeLoader<JsonImageInfo[]> {
   syncChannels = false;
 
   private constructor(
@@ -147,18 +147,28 @@ class JsonImageInfoLoader implements VolumeLoader {
     return new JsonImageInfoLoader(urlArray, info, cache);
   }
 
+  createMetadata(): JsonImageInfo[] {
+    return this.jsonInfo;
+  }
+
   syncMultichannelLoading(sync: boolean): void {
     this.syncChannels = sync;
   }
 
+  static metadataToDims(meta: JsonImageInfo[], loadSpec: LoadSpec): VolumeDims[] {
+    return [jsonToVolumeDims(meta[loadSpec.time])];
+  }
+
+  static metadataToImageInfo(meta: JsonImageInfo[], loadSpec: LoadSpec): LoadedVolumeInfo {
+    return { imageInfo: jsonToImageInfo(meta[loadSpec.time]), loadSpec };
+  }
+
   getDims(loadSpec: LoadSpec): VolumeDims[] {
-    const jsonInfo = this.jsonInfo[loadSpec.time];
-    return [jsonToVolumeDims(jsonInfo)];
+    return JsonImageInfoLoader.metadataToDims(this.jsonInfo, loadSpec);
   }
 
   getImageInfo(loadSpec: LoadSpec): LoadedVolumeInfo {
-    const jsonInfo = this.jsonInfo[loadSpec.time];
-    return { imageInfo: jsonToImageInfo(jsonInfo), loadSpec };
+    return JsonImageInfoLoader.metadataToImageInfo(this.jsonInfo, loadSpec);
   }
 
   async loadData(
@@ -329,11 +339,11 @@ class JsonImageInfoLoader implements VolumeLoader {
     }
   }
 
-  setPrefetchPriority() {
+  setPrefetchPriority(): void {
     // noop
   }
 
-  updateFetchOptions() {
+  updateFetchOptions(): void {
     // noop
   }
 }

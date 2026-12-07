@@ -98,12 +98,26 @@ export type RawChannelDataCallback = (
 ) => void;
 
 /**
+ * Interface for `static` methods that implementers of `VolumeLoader` *should* implement if the results of their
+ * metadata-getter methods (`getDims`, `getImageInfo`) depend on the passed `LoadSpec`, rather than returning the same
+ * value regardless of the input.
+ *
+ * Implementing these methods allows `WorkerLoader`s that connect to loaders of this type on another thread to provide
+ * metadata synchronously, by storing the loader's metadata on the main thread at creation time.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export interface VolumeLoaderPrototype<Meta = any> {
+  metadataToImageInfo: (meta: Meta, loadSpec: LoadSpec) => LoadedVolumeInfo;
+  metadataToDims: (meta: Meta, loadSpec: LoadSpec) => VolumeDims[];
+}
+
+/**
  * Loads volume data from a source specified by a `LoadSpec`.
  *
  * Loaders may keep state for reuse between volume creation and volume loading, and should be kept alive until volume
  * loading is complete. (See `createVolume`)
  */
-export interface VolumeLoader {
+export interface VolumeLoader<Meta = void> {
   /** Use `VolumeDims` to further refine a `LoadSpec` for use in `createVolume` */
   getDims(loadSpec: LoadSpec): VolumeDims[];
 
@@ -154,4 +168,6 @@ export interface VolumeLoader {
    * See {@linkcode ZarrLoaderFetchOptions} for more details.
    */
   updateFetchOptions(options: Partial<ZarrLoaderFetchOptions>): void;
+
+  createMetadata(): Meta;
 }
