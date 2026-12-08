@@ -1018,7 +1018,7 @@ export default class VolumeDrawable {
   }
 
   async setZSlice(slice: number): Promise<void> {
-    if (this.settings.sliceIndex === slice || !this.isZSliceValid(this.volume, slice)) {
+    if (!this.isZSliceValid(this.volume, slice)) {
       return;
     }
     this.settings.sliceIndex = slice;
