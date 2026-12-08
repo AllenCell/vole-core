@@ -19,11 +19,20 @@ type VolumeEvent<T = void> = T & { volume: Volume };
  * Retrieve the payload of a specific event using brackets and the event name, like so: `VolumeEvents["loadEnd"]`.
  */
 export type VolumeEvents = {
+  /**
+   * Fires when the {@linkcode Volume} begins loading new data for any reason, including explicit requests with
+   * {@linkcode Volume.load} or automatic loads triggered by settings changes like time point, enabled channels, etc.
+   */
   loadStart: VolumeEvent;
+  /** Fires when the channel with index `channelIndex` has finished loading. */
   loadChannel: VolumeEvent<{ channelIndex: number }>;
+  /** Fires when all channels in the `Volume` have finished loading. */
   loadEnd: VolumeEvent;
+  /** Fires when data loading fails with an error. */
   loadError: VolumeEvent<{ error: unknown }>;
+  /** Fires when a new channel with index `channelIndex` is added to the {@linkcode Volume}. */
   channelAdded: VolumeEvent<{ channelIndex: number }>;
+  /** Fires when a channel with index `channelIndex` is removed from the {@linkcode Volume}. */
   channelRemoved: VolumeEvent<{ channelIndex: number }>;
 };
 
