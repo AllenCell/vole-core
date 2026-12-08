@@ -148,5 +148,10 @@ export interface VolumeLoader {
    */
   syncMultichannelLoading(sync: boolean): void;
 
+  /**
+   * Configures data fetch behavior, like the maximum number of concurrent requests and the behavior of prefetching.
+   *
+   * See {@linkcode ZarrLoaderFetchOptions} for more details.
+   */
   updateFetchOptions(options: Partial<ZarrLoaderFetchOptions>): void;
 }
