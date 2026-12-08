@@ -139,7 +139,7 @@ class SharedLoadWorkerHandle {
  *    options to directly link to a cache or queue (the loader will always be linked to the context's shared instances
  *    of these if possible).
  *
- * The returned `WorkerLoader` can be used like any other `IVolumeLoader` and acts as a handle to the actual loader
+ * The returned `WorkerLoader` can be used like any other `VolumeLoader` and acts as a handle to the actual loader
  * running on the worker.
  */
 class VolumeLoaderContext {
