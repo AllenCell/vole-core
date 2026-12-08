@@ -54,7 +54,13 @@ const allGlobalLoadingOptions = {
  * Retrieve the payload of a specific event using brackets and the event name, like so: `View3dEvents["render"]`.
  */
 export type View3dEvents = {
+  /** Fired when the canvas re-renders for any reason, including camera moves, settings changes, data loads, etc. */
   render: void;
+  /**
+   * Reports the current iteration count of the progressive path trace renderer. Fires when the canvas renders in
+   * response to a render mode change, a new render iteration in path trace mode, or when path trace render progress is
+   * reset by settings changes or camera moves.
+   */
   renderIteration: { iteration: number; isPathtrace: boolean };
 };
 
