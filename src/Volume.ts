@@ -16,7 +16,7 @@ type VolumeEvent<T = void> = T & { volume: Volume };
 /**
  * The map of all events fired by {@linkcode Volume}. See its documentation for details of event behavior.
  *
- * Retrieve the payload of a specific event using brackets and the event name, like so: `View3dEvents["loadEnd"]`.
+ * Retrieve the payload of a specific event using brackets and the event name, like so: `VolumeEvents["loadEnd"]`.
  */
 export type VolumeEvents = {
   loadStart: VolumeEvent;
