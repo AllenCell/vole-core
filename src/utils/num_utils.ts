@@ -245,9 +245,8 @@ export function clampSliceIndex(index: number, axisSize: number): number {
 
 /**
  * Converts a normalized slice position into a valid zero-based voxel index in `[0, axisSize - 1]` for an axis
- * of the given size. Index `i` corresponds to position `i / axisSize`, so
- * valid positions run from 0 to `(axisSize - 1) / axisSize`; other positions round to the nearest index.
- * Positions outside that range (including 1) overshoot and are clamped to the first or last slice.
+ * of the given size. Note that valid positions run from 0 to `(axisSize - 1) / axisSize`.
+ * Positions outside that range (including 1) are clamped to the first or last slice.
  */
 export function slicePositionToIndex(position: number, axisSize: number): number {
   return clampSliceIndex(Math.round(position * axisSize), axisSize);
