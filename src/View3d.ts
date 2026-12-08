@@ -318,6 +318,9 @@ export class View3d extends EventDispatcher<View3dEvents> {
 
   // channels is an array of channel indices for which new data just arrived.
   onVolumeData({ volume, channelIndex }: VolumeEvents["loadChannel"]): void {
+    if (this.image?.volume !== volume) {
+      return;
+    }
     this.image?.updateScale();
     this.image?.onChannelLoaded(channelIndex);
     if (volume.isLoaded() && this.tweakpane) {
@@ -327,16 +330,25 @@ export class View3d extends EventDispatcher<View3dEvents> {
   }
 
   // do fixups for when the volume has had a new empty channel added.
-  onVolumeChannelAdded({ channelIndex }: VolumeEvents["channelAdded"]): void {
+  onVolumeChannelAdded({ volume, channelIndex }: VolumeEvents["channelAdded"]): void {
+    if (this.image?.volume !== volume) {
+      return;
+    }
     this.image?.onChannelAdded(channelIndex);
   }
 
-  onVolumeChannelRemoved({ channelIndex }: VolumeEvents["channelRemoved"]): void {
+  onVolumeChannelRemoved({ volume, channelIndex }: VolumeEvents["channelRemoved"]): void {
+    if (this.image?.volume !== volume) {
+      return;
+    }
     this.image?.onChannelRemoved(channelIndex);
   }
 
   /** @deprecated use `Volume.addEventListener("loadError", ...)` instead */
   onVolumeLoadError({ volume, error }: VolumeEvents["loadError"]): void {
+    if (this.image?.volume !== volume) {
+      return;
+    }
     this.loadErrorHandler?.(volume, error);
   }
 
