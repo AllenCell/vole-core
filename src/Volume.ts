@@ -243,13 +243,16 @@ export default class Volume extends EventDispatcher<VolumeEvents> {
     }
   }
 
+  /** Called early in the data load cycle, when metadata about the incoming image is loaded. */
   private updateMetadata(imageInfo?: ImageInfo, loadSpec?: LoadSpec): void {
     if (imageInfo) {
+      // `ImageInfo` has no non-trivial optional properties, so we can replace it entirely
       this.imageInfo = new CImageInfo(imageInfo);
       this.imageMetadata = { ...this.imageMetadata, ...createDefaultMetadata(imageInfo) };
       this.updateDimensions();
       this.updateChannelCount();
     }
+    // `LoadSpec` has many optional properties and `this.loadSpec` has type `Required<LoadSpec>`, so we have to merge
     this.loadSpec = { ...this.loadSpec, ...loadSpec };
   }
 
