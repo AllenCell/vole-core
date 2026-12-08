@@ -54,7 +54,7 @@ export async function createVolumeLoader(
         options?.lowResCache
       );
     case VolumeFileFormat.JSON:
-      return await JsonImageInfoLoader.create(path, options?.cache);
+      return await JsonImageInfoLoader.create(pathString, options?.cache);
     case VolumeFileFormat.TIFF:
       return await TiffLoader.create(pathArrayForTiffLoader);
     case VolumeFileFormat.DATA:

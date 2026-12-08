@@ -73,6 +73,19 @@ export type LoadedVolumeInfo = {
   loadSpec: LoadSpec;
 };
 
+/** Serializable, `LoadSpec`-independent metadata fully describing a loader's volume. See `VolumeLoader.getMetadata`. */
+export type VolumeLoaderMetadata = {
+  imageInfo: ImageInfo;
+  dims: VolumeDims[];
+  /**
+   * If `true`, `imageInfo`/`dims` describe the full extent of the volume, and per-load values (scale level,
+   * subregion size, atlas layout) should be derived from a `LoadSpec` using `applyLoadSpecToImageInfo` /
+   * `applyLoadSpecToDims`. If `false`, the stored metadata is final (e.g. the atlas layout is fixed by the source
+   * files) and a `LoadSpec` cannot influence it.
+   */
+  loadSpecDependent: boolean;
+};
+
 /**
  * @callback PerChannelCallback
  * @param {string} imageurl
@@ -115,6 +128,15 @@ export interface VolumeLoader {
    * abilities of the loader. This new `LoadSpec` should be used when constructing the `Volume`, _not_ the original.
    */
   getImageInfo(loadSpec: LoadSpec): LoadedVolumeInfo;
+
+  /**
+   * Optionally returns serializable, `LoadSpec`-independent metadata fully describing this loader's volume — the
+   * equivalent of `getDims`/`getImageInfo`, but canonical (full extent) rather than derived from a particular
+   * `LoadSpec`. This allows the loader to be proxied across a worker boundary without loader-specific types:
+   * per-load values can be re-derived synchronously from this metadata and a `LoadSpec` when `loadSpecDependent`
+   * is `true` (see `applyLoadSpecToImageInfo`/`applyLoadSpecToDims`).
+   */
+  getMetadata?(): VolumeLoaderMetadata;
 
   /**
    * Begins loading per-channel data for the volume specified by `imageInfo` and `loadSpec`.
