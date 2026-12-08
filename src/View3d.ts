@@ -78,7 +78,7 @@ export type View3dEvents = {
  *
  * Once you've created a `View3d`, use {@linkcode addVolume}/{@linkcode removeVolume} to add/remove an image to render.
  *
- * Most other methods on `View3d` set rendering options or options on the current image.
+ * Most other methods on `View3d` set rendering options or options on the specified image.
  *
  * ## Events
  *
