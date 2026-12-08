@@ -1,6 +1,8 @@
 import { Box3, Vector2, Vector3 } from "three";
 
-import { LoadSpec, type Region, regionToBox3 } from "./VolumeLoader.js";
+import type { ImageInfo } from "../ImageInfo.js";
+import type { VolumeDims } from "../VolumeDims.js";
+import { LoadSpec, type LoadedVolumeInfo, type Region, regionToBox3 } from "./VolumeLoader.js";
 
 export const MAX_ATLAS_EDGE = 4096;
 
@@ -213,4 +215,45 @@ export function convertSubregionToPixels(region: Region, size: Vector3): Box3 {
   }
 
   return new Box3(min, max);
+}
+
+/**
+ * Derives the `VolumeDims` for a load from canonical (`LoadSpec`-independent, full-extent) `dims` and a `LoadSpec`,
+ * by scaling each scale level's spatial shape to the `LoadSpec`'s `subregion`.
+ */
+export function applyLoadSpecToDims(dims: VolumeDims[], loadSpec: LoadSpec): VolumeDims[] {
+  const regionSize = regionToBox3(loadSpec.subregion).getSize(new Vector3());
+  const regionArr = [1, 1, regionSize.z, regionSize.y, regionSize.x];
+  return dims.map((dim) => ({
+    ...dim,
+    shape: dim.shape.map((val, idx) => Math.max(Math.ceil(val * regionArr[idx]), 1)) as VolumeDims["shape"],
+  }));
+}
+
+/**
+ * Derives the `ImageInfo` for a load from a canonical (`LoadSpec`-independent, full-extent) `imageInfo` and a
+ * `LoadSpec`: picks the scale level to load, sizes the subregion in pixels, and computes the atlas layout.
+ *
+ * Also returns a `LoadSpec` representing the full extent of the subset the loader will load, since the created
+ * volume will contain that full extent.
+ */
+export function applyLoadSpecToImageInfo(imageInfo: ImageInfo, loadSpec: LoadSpec): LoadedVolumeInfo {
+  const levelDims = imageInfo.multiscaleLevelDims;
+  const shapesZYX = levelDims.map(({ shape }) => [shape[2], shape[3], shape[4]] as [number, number, number]);
+  const levelToLoad = pickLevelToLoad(loadSpec, shapesZYX);
+  const [, , z, y, x] = levelDims[levelToLoad].shape;
+
+  const pxDims = convertSubregionToPixels(loadSpec.subregion, new Vector3(x, y, z));
+  const pxSize = pxDims.getSize(new Vector3());
+  const atlasTileDims = computePackedAtlasDims(pxSize.z, pxSize.x, pxSize.y);
+
+  const newImageInfo: ImageInfo = {
+    ...imageInfo,
+    atlasTileDims: [atlasTileDims.x, atlasTileDims.y],
+    subregionSize: [pxSize.x, pxSize.y, pxSize.z],
+    subregionOffset: [0, 0, 0],
+    multiscaleLevel: levelToLoad,
+  };
+
+  return { imageInfo: newImageInfo, loadSpec: { ...loadSpec, subregion: { min: [0, 0, 0], max: [1, 1, 1] } } };
 }

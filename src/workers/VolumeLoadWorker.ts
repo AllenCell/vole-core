@@ -15,8 +15,6 @@ import type {
   WorkerResponsePayload,
 } from "./types.js";
 import { WorkerEventType, WorkerMsgType, WorkerResponseResult } from "./types.js";
-import { OMEZarrLoader } from "../loaders/OmeZarrLoader.js";
-import { JsonImageInfoLoader } from "../loaders/JsonImageInfoLoader.js";
 
 type LoaderEntry = { loader: VolumeLoader; copyOnLoad: boolean };
 
@@ -71,18 +69,12 @@ const messageHandlers: { [T in WorkerMsgType]: MessageHandler<T> } = {
     loaderCount += 1;
     loaders.set(id, { loader, copyOnLoad });
 
-    let meta: VolumeLoaderMetadata;
-    if (fileType === VolumeFileFormat.ZARR) {
-      meta = { type: VolumeFileFormat.ZARR, meta: (loader as OMEZarrLoader).createMetadata() };
-    } else if (fileType === VolumeFileFormat.JSON) {
-      meta = { type: VolumeFileFormat.JSON, info: (loader as JsonImageInfoLoader).jsonInfo };
-    } else {
-      meta = {
-        type: fileType,
-        imageInfo: loader.getImageInfo(new LoadSpec()).imageInfo,
-        dims: loader.getDims(new LoadSpec()),
-      };
-    }
+    // Loaders may provide canonical metadata upfront; otherwise capture a default-`LoadSpec` view.
+    const meta: VolumeLoaderMetadata = loader.getMetadata?.() ?? {
+      imageInfo: loader.getImageInfo(new LoadSpec()).imageInfo,
+      dims: loader.getDims(new LoadSpec()),
+      loadSpecDependent: false,
+    };
     return { id, meta };
   },
 

@@ -1,4 +1,10 @@
-import type { VolumeLoader, LoadSpec, RawChannelDataCallback, LoadedVolumeInfo } from "./VolumeLoader.js";
+import type {
+  VolumeLoader,
+  LoadSpec,
+  RawChannelDataCallback,
+  LoadedVolumeInfo,
+  VolumeLoaderMetadata,
+} from "./VolumeLoader.js";
 import { computeAtlasSize, type ImageInfo } from "../ImageInfo.js";
 import type { VolumeDims } from "../VolumeDims.js";
 import VolumeCache, { isChunk } from "../VolumeCache.js";
@@ -12,7 +18,7 @@ interface PackedChannelsImage {
 }
 
 /* eslint-disable @typescript-eslint/naming-convention */
-export type JsonImageInfo = {
+type JsonImageInfo = {
   name: string;
   version?: string;
   images: PackedChannelsImage[];
@@ -71,7 +77,7 @@ const rescalePixelSize = (json: JsonImageInfo): [number, number, number] => {
   return [px, py, pz];
 };
 
-export const jsonToImageInfo = (json: JsonImageInfo): ImageInfo => {
+const jsonToImageInfo = (json: JsonImageInfo): ImageInfo => {
   const [px, py, pz] = rescalePixelSize(json);
   // translation is in pixels that are in the space of json.width, json.height.
   // We need to convert this to the space of the tile_width and tile_height.
@@ -112,7 +118,7 @@ export const jsonToImageInfo = (json: JsonImageInfo): ImageInfo => {
   };
 };
 
-export const jsonToVolumeDims = (json: JsonImageInfo): VolumeDims => {
+const jsonToVolumeDims = (json: JsonImageInfo): VolumeDims => {
   const [px, py, pz] = rescalePixelSize(json);
 
   return {
@@ -128,8 +134,8 @@ class JsonImageInfoLoader implements VolumeLoader {
   syncChannels = false;
 
   private constructor(
-    private urls: string[],
-    public jsonInfo: JsonImageInfo[],
+    private url: string,
+    private jsonInfo: JsonImageInfo,
     private cache?: VolumeCache
   ) {}
 
@@ -151,14 +157,21 @@ class JsonImageInfoLoader implements VolumeLoader {
     this.syncChannels = sync;
   }
 
-  getDims(loadSpec: LoadSpec): VolumeDims[] {
-    const jsonInfo = this.jsonInfo[loadSpec.time];
-    return [jsonToVolumeDims(jsonInfo)];
+  getDims(): VolumeDims[] {
+    return [jsonToVolumeDims(this.jsonInfo)];
   }
 
   getImageInfo(loadSpec: LoadSpec): LoadedVolumeInfo {
-    const jsonInfo = this.jsonInfo[loadSpec.time];
-    return { imageInfo: jsonToImageInfo(jsonInfo), loadSpec };
+    return { imageInfo: jsonToImageInfo(this.jsonInfo), loadSpec };
+  }
+
+  getMetadata(): VolumeLoaderMetadata {
+    return {
+      imageInfo: jsonToImageInfo(this.jsonInfo),
+      dims: [jsonToVolumeDims(this.jsonInfo)],
+      // This loader's atlas layout is fixed by its source files; a `LoadSpec` cannot influence its metadata.
+      loadSpecDependent: false,
+    };
   }
 
   async loadData(
@@ -169,11 +182,8 @@ class JsonImageInfoLoader implements VolumeLoader {
   ): Promise<void> {
     // if you need to adjust image paths prior to download,
     // now is the time to do it.
-    // Try to figure out the urlPrefix from the LoadSpec.
     // For this format we assume the image data is in the same directory as the json file.
-    const jsonInfo = this.jsonInfo[loadSpec.time];
-
-    let images = jsonInfo?.images;
+    let images = this.jsonInfo.images;
     if (!images) {
       return;
     }
@@ -185,7 +195,7 @@ class JsonImageInfoLoader implements VolumeLoader {
     }
 
     // This regex removes everything after the last slash, so the url had better be simple.
-    const urlPrefix = this.urls[loadSpec.time].replace(/[^/]*$/, "");
+    const urlPrefix = this.url.replace(/[^/]*$/, "");
     images = images.map((element) => ({ ...element, name: urlPrefix + element.name }));
 
     // Update `image`'s `loadSpec` before loading

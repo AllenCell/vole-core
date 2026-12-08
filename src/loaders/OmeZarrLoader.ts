@@ -13,9 +13,11 @@ import {
   LoadSpec,
   type RawChannelDataCallback,
   type LoadedVolumeInfo,
-  regionToBox3,
+  type VolumeLoaderMetadata,
 } from "./VolumeLoader.js";
 import {
+  applyLoadSpecToDims,
+  applyLoadSpecToImageInfo,
   computePackedAtlasDims,
   convertSubregionToPixels,
   pickLevelToLoad,
@@ -91,7 +93,7 @@ export type ZarrLoaderFetchOptions = {
   onlyPriorityDirections?: boolean;
 };
 
-export type ZarrLoaderMetadata = {
+type ZarrLoaderMetadata = {
   levels: { shape: number[]; dtype: NumberType; coordinateTransformations?: OMECoordinateTransformation[] }[];
   axesTCZYX: TCZYX<number>;
   spaceUnitSymbol: string;
@@ -318,33 +320,53 @@ class OMEZarrLoader implements VolumeLoader {
     this.fetchOptions = { ...this.fetchOptions, ...options };
   }
 
-  static metadataToDims(meta: ZarrLoaderMetadata, loadSpec: LoadSpec): VolumeDims[] {
-    const { spaceUnitSymbol, timeUnitSymbol, axesTCZYX } = meta;
-    const regionSize = regionToBox3(loadSpec.subregion).getSize(new Vector3());
-    const regionArr = [1, 1, regionSize.z, regionSize.y, regionSize.x];
-
-    const result = meta.levels.map((level) => {
-      const scale = getScale(level, axesTCZYX);
-      const dims: VolumeDims = {
-        spaceUnit: spaceUnitSymbol,
-        timeUnit: timeUnitSymbol,
-        shape: orderByTCZYX(level.shape, axesTCZYX, 1).map((val, idx) =>
-          Math.max(Math.ceil(val * regionArr[idx]), 1)
-        ) as TCZYX<number>,
-        spacing: orderByTCZYX(scale, axesTCZYX, 1),
-        dataType: level.dtype,
-      };
-      return dims;
-    });
-
-    return result;
-  }
-
   getDims(loadSpec: LoadSpec): VolumeDims[] {
-    return OMEZarrLoader.metadataToDims(this.createMetadata(), loadSpec);
+    return applyLoadSpecToDims(this.getMetadata().dims, loadSpec);
   }
 
-  createMetadata(): ZarrLoaderMetadata {
+  getImageInfo(loadSpec: LoadSpec): LoadedVolumeInfo {
+    return applyLoadSpecToImageInfo(this.getMetadata().imageInfo, loadSpec);
+  }
+
+  /** Builds canonical (`LoadSpec`-independent, full-extent) serializable metadata describing this volume. */
+  getMetadata(): VolumeLoaderMetadata {
+    const meta = this.createMetadata();
+    const dims: VolumeDims[] = meta.levels.map((level) => ({
+      spaceUnit: meta.spaceUnitSymbol,
+      timeUnit: meta.timeUnitSymbol,
+      shape: orderByTCZYX(level.shape, meta.axesTCZYX, 1),
+      spacing: getScale(level, meta.axesTCZYX),
+      dataType: level.dtype,
+    }));
+
+    const [, , z, y, x] = dims[0].shape;
+    const atlasTileDims = computePackedAtlasDims(z, x, y);
+
+    const imageInfo: ImageInfo = {
+      name: meta.name,
+
+      atlasTileDims: [atlasTileDims.x, atlasTileDims.y],
+      subregionSize: [x, y, z],
+      subregionOffset: [0, 0, 0],
+
+      numChannelsPerSource: meta.channelsPerSource,
+      channelNames: meta.channelNames,
+      channelColors: meta.channelColors,
+      multiscaleLevel: 0,
+      multiscaleLevelDims: dims,
+
+      transform: {
+        translation: [0, 0, 0],
+        rotation: [0, 0, 0],
+        scale: [1, 1, 1],
+      },
+    };
+
+    // Metadata doesn't vary over time, but per-load values must be derived from a `LoadSpec`.
+    return { imageInfo, dims, loadSpecDependent: true };
+  }
+
+  private createMetadata(): ZarrLoaderMetadata {
     const source0 = this.sources[0];
     const { axesTCZYX } = source0;
     const [t] = axesTCZYX;
@@ -415,71 +437,6 @@ class OMEZarrLoader implements VolumeLoader {
       channelColors,
       name: source0.omeroMetadata?.name,
     };
-  }
-
-  static metadataToImageInfo(meta: ZarrLoaderMetadata, loadSpec: LoadSpec): LoadedVolumeInfo {
-    const [, , z, y, x] = meta.axesTCZYX;
-    const hasZ = z > -1;
-
-    const shapesZYX = meta.levels.map(
-      ({ shape }) => [z === -1 ? 1 : shape[z], shape[y], shape[x]] as [number, number, number]
-    );
-    const levelToLoad = pickLevelToLoad(loadSpec, shapesZYX);
-    const shapeLv = meta.levels[levelToLoad].shape;
-
-    // from source 0:
-    const pxDimsLv = convertSubregionToPixels(
-      loadSpec.subregion,
-      new Vector3(shapeLv[x], shapeLv[y], hasZ ? shapeLv[z] : 1)
-    );
-    const pxSizeLv = pxDimsLv.getSize(new Vector3());
-
-    const atlasTileDims = computePackedAtlasDims(pxSizeLv.z, pxSizeLv.x, pxSizeLv.y);
-
-    const alldims: VolumeDims[] = meta.levels.map((level) => {
-      const dims = {
-        spaceUnit: meta.spaceUnitSymbol,
-        timeUnit: meta.timeUnitSymbol,
-        shape: orderByTCZYX(level.shape, meta.axesTCZYX, 1),
-        spacing: getScale(level, meta.axesTCZYX),
-        dataType: level.dtype,
-      };
-      return dims;
-    });
-
-    const { channelsPerSource, channelNames, channelColors } = meta;
-    const imgdata: ImageInfo = {
-      name: meta.name,
-
-      atlasTileDims: [atlasTileDims.x, atlasTileDims.y],
-      subregionSize: [pxSizeLv.x, pxSizeLv.y, pxSizeLv.z],
-      subregionOffset: [0, 0, 0],
-
-      numChannelsPerSource: channelsPerSource,
-      channelNames,
-      channelColors,
-      multiscaleLevel: levelToLoad,
-      multiscaleLevelDims: alldims,
-
-      transform: {
-        translation: [0, 0, 0],
-        rotation: [0, 0, 0],
-        scale: [1, 1, 1],
-      },
-    };
-
-    // The `LoadSpec` passed in at this stage should represent the subset which this loader loads, not that
-    // which the volume contains. The volume contains the full extent of the subset recognized by this loader.
-    const fullExtentLoadSpec: LoadSpec = {
-      ...loadSpec,
-      subregion: { min: [0, 0, 0], max: [1, 1, 1] },
-    };
-
-    return { imageInfo: imgdata, loadSpec: fullExtentLoadSpec };
-  }
-
-  getImageInfo(loadSpec: LoadSpec): LoadedVolumeInfo {
-    return OMEZarrLoader.metadataToImageInfo(this.createMetadata(), loadSpec);
   }
 
   private prefetchChunk(
