@@ -17,7 +17,7 @@ export type VolumeLoaderMetadata =
       dims: VolumeDims[];
     };
 
-/** The types of requests that can be made to the worker. Mostly corresponds to methods on `IVolumeLoader`. */
+/** The types of requests that can be made to the worker. Mostly corresponds to methods on `VolumeLoader`. */
 export const enum WorkerMsgType {
   INIT,
   CREATE_LOADER,

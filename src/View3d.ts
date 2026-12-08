@@ -1293,7 +1293,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
       this.image?.setupGui(pane);
 
       const prefetch = pane.addFolder({ title: "Prefetch" });
-      // Not all `IVolumeLoader`s implement `updateFetchOptions`. This cast makes it sound to try to call it, but we
+      // Not all `VolumeLoader`s implement `updateFetchOptions`. This cast makes it sound to try to call it, but we
       //   still have to be careful to null-check it!
       // TODO depending on how the relationship between loaders and images pans out, it's not impossible that the loader
       //   for an image will be changeable and this variable will capture a stale reference to old loaders. Careful!
