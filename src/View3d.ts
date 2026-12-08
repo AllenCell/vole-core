@@ -85,9 +85,9 @@ export type View3dEvents = {
  * `View3d` is an {@linkcode EventDispatcher}. It fires the following events in response to canvas renders:
  * - `render` is fired when the canvas re-renders for any reason, including camera moves, settings changes, data loads,
  *   etc. It has no payload.
- * - `renderIteration` is fired when the canvas renders in response to *either a render mode change or a new iteration
- *   of the progressive path trace renderer*. It is useful for tracking the current path trace iteration count. Its
- *   payload contains the following properties:
+ * - `renderIteration` reports the current iteration count of the progressive path trace renderer. It is fired when the
+ *   canvas renders in response to a render mode change, a new render iteration in path trace mode, or when path trace
+ *   render progress is reset by settings changes or camera moves. Its payload contains the following properties:
  *     - `iteration` is the current number of iterations that the path trace renderer has accumulated, or `0` if the
  *       view is not in path trace mode.
  *     - `isPathtrace` is a `boolean` indicating whether the viewer is currently in path trace mode.
