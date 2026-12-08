@@ -209,7 +209,7 @@ function isEmpty(obj: object) {
 }
 
 // currently everything needed can come from the imageInfo
-// but in the future each IVolumeLoader could have a completely separate implementation.
+// but in the future each VolumeLoader could have a completely separate implementation.
 export function createDefaultMetadata(rawImageInfo: ImageInfo): Record<string, unknown> {
   // wrap
   const imageInfo = new CImageInfo(rawImageInfo);
