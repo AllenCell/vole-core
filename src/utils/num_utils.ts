@@ -254,7 +254,7 @@ export function slicePositionToIndex(position: number, axisSize: number): number
 
 /**
  * Converts a zero-based voxel index in `[0, axisSize - 1]` along an axis of the given size into a normalized
- * slice position `index / axisSize`, in the range 0 to `(axisSize - 1) / axisSize`. It never reaches 1.
+ * slice position `index / axisSize`. This results in values ranging from 0 to `(axisSize - 1) / axisSize`.
  * Inverse of {@link slicePositionToIndex} for every valid index.
  */
 export function sliceIndexToPosition(index: number, axisSize: number): number {
