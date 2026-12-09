@@ -3,21 +3,28 @@
 ![NPM Version](https://img.shields.io/npm/v/%40aics%2Fvole-core)
 ![NPM Last Update](https://img.shields.io/npm/last-update/%40aics%2Fvole-core)
 
-**Vol-E core** is a WebGL canvas-based volume viewer. It can display multichannel volume data with high channel counts. The viewer is optimized for OME-Zarr files, and can prefetch and cache Zarr chunks in browser memory for performance.
+**Vol-E core** is a WebGL canvas-based volume viewer. It can display multichannel volume data with high channel counts.
+The viewer is optimized for OME-Zarr files, and can prefetch and cache Zarr chunks in browser memory for performance.
+
+Browse the API documentation [here](https://allencell.github.io/vole-core/docs/).
 
 The Vol-E core package exposes several key modules:
 
-- `View3d` is the viewing component that contains a canvas and supports zoom/pan/rotate interaction with the volume via `VolumeDrawable`.
-- `Volume` is the class that holds the volume dimensions and a collection of `Channel`s that contain the volume pixel data. After initialization, this is generally a read-only holder for raw data.
-- `VolumeLoaderContext` is an interface that lets you initialize asynchronous data loading of different formats via its `createLoader` method.
-- `IVolumeLoader` is an interface for requesting volume dimensions and data.
-- `LoadSpec` is a small bundle of information to guide the IVolumeLoader on exactly what to load.
+- [`View3d`] is the viewing component that contains a canvas and supports zoom/pan/rotate interaction with the volume
+  via `VolumeDrawable`.
+- [`Volume`] is the class that holds the volume dimensions and a collection of `Channel`s that contain the volume pixel
+  data. After initialization, this is generally a read-only holder for raw data.
+- [`VolumeLoaderContext`] is an interface that lets you initialize asynchronous data loading of different formats via
+  its `createLoader` method.
+- [`VolumeLoader`] is an interface for requesting volume dimensions and data.
+- [`LoadSpec`] is a small bundle of information to guide the [`VolumeLoader`] on exactly what to load.
 
 There are several ways to deliver volume data to the viewer:
 
 - Load OME-Zarr from publicly accessible web links. Authentication is not explicitly supported in Vol-E.
 - Load raw TypedArrays of 3d volume data ( see `RawArrayLoader` and `Volume.setChannelDataFromVolume` ).
-- (legacy) Load texture atlases as .png files or Uint8Arrays containing volume slices tiled across a 2d image ( see `JsonImageInfoLoader` and `Volume.setChannelDataFromAtlas` ).
+- (legacy) Load texture atlases as .png files or Uint8Arrays containing volume slices tiled across a 2d image
+  ( see `JsonImageInfoLoader` and `Volume.setChannelDataFromAtlas` ).
 
 ## Example
 
@@ -124,3 +131,9 @@ Redistribution and use in source and binary forms, with or without modification,
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
+
+[`View3d`]: https://allencell.github.io/vole-core/docs/classes/View3d.html
+[`Volume`]: https://allencell.github.io/vole-core/docs/classes/Volume.html
+[`VolumeLoaderContext`]: https://allencell.github.io/vole-core/docs/classes/VolumeLoaderContext.html
+[`VolumeLoader`]: https://allencell.github.io/vole-core/docs/interfaces/VolumeLoader.html
+[`LoadSpec`]: https://allencell.github.io/vole-core/docs/classes/LoadSpec.html

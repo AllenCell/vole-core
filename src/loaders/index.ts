@@ -1,4 +1,4 @@
-import { ThreadableVolumeLoader } from "./IVolumeLoader.js";
+import { VolumeLoader } from "./VolumeLoader.js";
 import { OMEZarrLoader, type ZarrLoaderFetchOptions } from "./OmeZarrLoader.js";
 import { JsonImageInfoLoader } from "./JsonImageInfoLoader.js";
 import { RawArrayLoader, RawArrayLoaderOptions } from "./RawArrayLoader.js";
@@ -38,14 +38,14 @@ export function pathToFileType(path: string): VolumeFileFormat {
 export async function createVolumeLoader(
   path: string | string[],
   options?: CreateLoaderOptions
-): Promise<ThreadableVolumeLoader> {
+): Promise<VolumeLoader> {
   const pathString = Array.isArray(path) ? path[0] : path;
   const fileType = options?.fileType || pathToFileType(pathString);
   const pathArrayForTiffLoader = Array.isArray(path) ? path : [path];
 
   switch (fileType) {
     case VolumeFileFormat.ZARR:
-      return await OMEZarrLoader.createLoader(
+      return await OMEZarrLoader.create(
         path,
         options?.scene,
         options?.cache,
@@ -54,9 +54,9 @@ export async function createVolumeLoader(
         options?.lowResCache
       );
     case VolumeFileFormat.JSON:
-      return new JsonImageInfoLoader(path, options?.cache);
+      return await JsonImageInfoLoader.create(path, options?.cache);
     case VolumeFileFormat.TIFF:
-      return new TiffLoader(pathArrayForTiffLoader);
+      return await TiffLoader.create(pathArrayForTiffLoader);
     case VolumeFileFormat.DATA:
       if (!options?.rawArrayOptions) {
         throw new Error("Must provide RawArrayOptions for RawArrayLoader");

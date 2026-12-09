@@ -1,11 +1,11 @@
-import { ThreadableVolumeLoader, LoadSpec, RawChannelDataCallback, LoadedVolumeInfo } from "./IVolumeLoader.js";
+import { type VolumeLoader, LoadSpec, type RawChannelDataCallback, type LoadedVolumeInfo } from "./VolumeLoader.js";
 import { computeAtlasSize, type ImageInfo } from "../ImageInfo.js";
 import type { VolumeDims } from "../VolumeDims.js";
 import { JsonImageInfoLoader } from "./JsonImageInfoLoader.js";
 import { getDataRange } from "../utils/num_utils.js";
 
-class OpenCellLoader extends ThreadableVolumeLoader {
-  async loadDims(_: LoadSpec): Promise<VolumeDims[]> {
+class OpenCellLoader implements VolumeLoader {
+  getDims(_: LoadSpec): VolumeDims[] {
     const d: VolumeDims = {
       shape: [1, 2, 27, 600, 600],
       spacing: [1, 1, 2, 1, 1],
@@ -16,7 +16,7 @@ class OpenCellLoader extends ThreadableVolumeLoader {
     return [d];
   }
 
-  async createImageInfo(_loadSpec: LoadSpec): Promise<LoadedVolumeInfo> {
+  getImageInfo(_loadSpec: LoadSpec): LoadedVolumeInfo {
     const numChannels = 2;
 
     // we know these are standardized to 600x600, two channels, one channel per jpg.
@@ -52,7 +52,7 @@ class OpenCellLoader extends ThreadableVolumeLoader {
     return { imageInfo: imgdata, loadSpec: new LoadSpec() };
   }
 
-  loadRawChannelData(
+  loadData(
     imageInfo: ImageInfo,
     _loadSpec: LoadSpec,
     _onUpdateMetadata: () => void,
@@ -76,6 +76,18 @@ class OpenCellLoader extends ThreadableVolumeLoader {
     return JsonImageInfoLoader.loadVolumeAtlasData(urls, (ch, dtype, data) =>
       onData(ch, dtype, data, data.map(getDataRange), [w, h])
     );
+  }
+
+  setPrefetchPriority() {
+    // noop
+  }
+
+  syncMultichannelLoading() {
+    // noop
+  }
+
+  updateFetchOptions() {
+    // noop
   }
 }
 

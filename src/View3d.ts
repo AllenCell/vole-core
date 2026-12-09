@@ -16,7 +16,7 @@ import { CameraState, MESH_LAYER, ThreeJsPanel } from "./ThreeJsPanel.js";
 import lightSettings from "./constants/lights.js";
 import VolumeDrawable from "./VolumeDrawable.js";
 import { Light, AREA_LIGHT, SKY_LIGHT } from "./Light.js";
-import Volume from "./Volume.js";
+import Volume, { type VolumeEvents } from "./Volume.js";
 import {
   type AxisName,
   type ColorizeFeature,
@@ -28,7 +28,6 @@ import {
 } from "./types.js";
 import { IDrawableObject } from "./drawables/IDrawableObject.js";
 import { Axis } from "./types.js";
-import { PerChannelCallback } from "./loaders/IVolumeLoader.js";
 import { WorkerLoader } from "./workers/VolumeLoaderContext.js";
 import Line3d from "./drawables/lines/Line3d.js";
 import EventDispatcher from "./EventDispatcher.js";
@@ -49,13 +48,48 @@ const allGlobalLoadingOptions = {
   throttleArrivingChannelData: true,
 };
 
-type View3dEvents = {
+/**
+ * The map of all events fired by {@linkcode View3d}.
+ *
+ * Retrieve the payload of a specific event using brackets and the event name, like so: `View3dEvents["render"]`.
+ */
+export type View3dEvents = {
+  /** Fired when the canvas re-renders for any reason, including camera moves, settings changes, data loads, etc. */
   render: void;
+  /**
+   * Reports the current iteration count of the progressive path trace renderer. Fires when the canvas renders in
+   * response to a render mode change, a new render iteration in path trace mode, or when path trace render progress is
+   * reset by settings changes or camera moves.
+   */
   renderIteration: { iteration: number; isPathtrace: boolean };
 };
 
 /**
- * @class
+ * The viewport and context that renders {@linkcode Volume}s.
+ *
+ * There are two ways to add its canvas to the document: pass a containing element on construction, or retrieve a DOM
+ * element after construction using {@linkcode getDOMElement}:
+ *
+ * ```typescript
+ * const container = document.querySelector("#viewer-container");
+ *
+ * // Pass a parent element...
+ * const view3d = new View3d({ parentElement: container });
+ *
+ * // ...or retrieve the viewer element after construction.
+ * const view3d = new View3d();
+ * const viewElement = view3d.getDOMElement();
+ * container.appendChild(viewElement);
+ * ```
+ *
+ * Once you've created a `View3d`, use {@linkcode addVolume}/{@linkcode removeVolume} to add/remove an image to render.
+ *
+ * Most other methods on `View3d` set rendering options or options on the specified image.
+ *
+ * ## Events
+ *
+ * `View3d` is an {@linkcode EventDispatcher}. It fires events in response to canvas renders. See
+ * {@linkcode View3dEvents} for more on the events it fires.
  */
 export class View3d extends EventDispatcher<View3dEvents> {
   private canvas3d: ThreeJsPanel;
@@ -64,10 +98,20 @@ export class View3d extends EventDispatcher<View3dEvents> {
   private pixelSamplingRate: number;
   private exposure: number;
   private volumeRenderMode: RenderMode.PATHTRACE | RenderMode.RAYMARCH;
-  /** @deprecated Should be removed in the next major version. */
+  /**
+   * @deprecated Will be removed in the next major version.
+   * Use `View3d.addEventListener("render", (event) => { ... }) instead.
+   */
   private renderListener?: () => void;
-  /** @deprecated Should be removed in the next major version. */
+  /**
+   * @deprecated Will be removed in the next major version.
+   * Use `View3d.addEventListener("renderIteration", (event) => { ... }) instead.
+   */
   private renderUpdateListener?: (iteration: number) => void;
+  /**
+   * @deprecated Will be removed in the next major version.
+   * Use `Volume.addEventListener("loadError", (event) => { ... }) instead.
+   */
   private loadErrorHandler?: (volume: Volume, error: unknown) => void;
   private image?: VolumeDrawable;
 
@@ -99,6 +143,10 @@ export class View3d extends EventDispatcher<View3dEvents> {
       this.renderListener?.();
     });
     this.redraw = this.redraw.bind(this);
+    this.onVolumeData = this.onVolumeData.bind(this);
+    this.onVolumeLoadError = this.onVolumeLoadError.bind(this);
+    this.onVolumeChannelAdded = this.onVolumeChannelAdded.bind(this);
+    this.onVolumeChannelRemoved = this.onVolumeChannelRemoved.bind(this);
     this.scene = new Scene();
     this.backgroundColor = new Color(0x000000);
     this.lights = [];
@@ -233,7 +281,10 @@ export class View3d extends EventDispatcher<View3dEvents> {
    * @param {VolumeDisplayOptions} options
    */
   addVolume(volume: Volume, options?: VolumeDisplayOptions): void {
-    volume.addVolumeDataObserver(this);
+    volume.addEventListener("loadChannel", this.onVolumeData);
+    volume.addEventListener("loadError", this.onVolumeLoadError);
+    volume.addEventListener("channelAdded", this.onVolumeChannelAdded);
+    volume.addEventListener("channelRemoved", this.onVolumeChannelRemoved);
     options = options || {};
     options.renderMode = this.volumeRenderMode;
     if (this.canvas3d.getViewMode() === Axis.XYZ || this.canvas3d.getViewMode() === Axis.NONE) {
@@ -278,7 +329,10 @@ export class View3d extends EventDispatcher<View3dEvents> {
     }
     if (volume) {
       // assert oldImage.volume === volume!
-      volume.removeVolumeDataObserver(this);
+      volume.removeEventListener("loadChannel", this.onVolumeData);
+      volume.removeEventListener("loadError", this.onVolumeLoadError);
+      volume.removeEventListener("channelAdded", this.onVolumeChannelAdded);
+      volume.removeEventListener("channelRemoved", this.onVolumeChannelRemoved);
     }
   }
 
@@ -302,9 +356,12 @@ export class View3d extends EventDispatcher<View3dEvents> {
   }
 
   // channels is an array of channel indices for which new data just arrived.
-  onVolumeData(volume: Volume, channels: number[]): void {
+  onVolumeData({ volume, channelIndex }: VolumeEvents["loadChannel"]): void {
+    if (this.image?.volume !== volume) {
+      return;
+    }
     this.image?.updateScale();
-    this.image?.onChannelLoaded(channels);
+    this.image?.onChannelLoaded(channelIndex);
     if (volume.isLoaded() && this.tweakpane) {
       const tp = this.tweakpane;
       wrapTweakpaneCall(() => tp.refresh());
@@ -312,25 +369,36 @@ export class View3d extends EventDispatcher<View3dEvents> {
   }
 
   // do fixups for when the volume has had a new empty channel added.
-  onVolumeChannelAdded(_volume: Volume, newChannelIndex: number): void {
-    this.image?.onChannelAdded(newChannelIndex);
+  onVolumeChannelAdded({ volume, channelIndex }: VolumeEvents["channelAdded"]): void {
+    if (this.image?.volume !== volume) {
+      return;
+    }
+    this.image?.onChannelAdded(channelIndex);
   }
 
-  onVolumeChannelRemoved(_volume: Volume, removedIndex: number): void {
-    this.image?.onChannelRemoved(removedIndex);
+  onVolumeChannelRemoved({ volume, channelIndex }: VolumeEvents["channelRemoved"]): void {
+    if (this.image?.volume !== volume) {
+      return;
+    }
+    this.image?.onChannelRemoved(channelIndex);
   }
 
-  onVolumeLoadError(volume: Volume, error: unknown): void {
+  /** @deprecated use `Volume.addEventListener("loadError", ...)` instead */
+  onVolumeLoadError({ volume, error }: VolumeEvents["loadError"]): void {
+    if (this.image?.volume !== volume) {
+      return;
+    }
     this.loadErrorHandler?.(volume, error);
   }
 
+  /** @deprecated use `Volume.addEventListener("loadError", ...)` instead */
   setLoadErrorHandler(handler: ((volume: Volume, error: unknown) => void) | undefined): void {
     this.loadErrorHandler = handler;
   }
 
-  setTime(volume: Volume, time: number, onChannelLoaded?: PerChannelCallback): Promise<void> {
+  setTime(volume: Volume, time: number): Promise<void> {
     const timeClamped = Math.max(0, Math.min(time, volume.imageInfo.times - 1));
-    const loadPromise = volume.updateRequiredData({ time: timeClamped }, onChannelLoaded);
+    const loadPromise = volume.updateRequiredData({ time: timeClamped });
     this.updateTimestepIndicator(volume);
     return loadPromise;
   }
@@ -1226,7 +1294,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
       this.image?.setupGui(pane);
 
       const prefetch = pane.addFolder({ title: "Prefetch" });
-      // Not all `IVolumeLoader`s implement `updateFetchOptions`. This cast makes it sound to try to call it, but we
+      // Not all `VolumeLoader`s implement `updateFetchOptions`. This cast makes it sound to try to call it, but we
       //   still have to be careful to null-check it!
       // TODO depending on how the relationship between loaders and images pans out, it's not impossible that the loader
       //   for an image will be changeable and this variable will capture a stale reference to old loaders. Careful!

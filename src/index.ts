@@ -1,5 +1,5 @@
-import { RENDERMODE_PATHTRACE, RENDERMODE_RAYMARCH, View3d } from "./View3d.js";
-import Volume from "./Volume.js";
+import { RENDERMODE_PATHTRACE, RENDERMODE_RAYMARCH, View3d, type View3dEvents } from "./View3d.js";
+import Volume, { type VolumeEvents } from "./Volume.js";
 import VolumeDrawable from "./VolumeDrawable.js";
 import Channel from "./Channel.js";
 import VolumeMaker from "./VolumeMaker.js";
@@ -10,7 +10,7 @@ import Histogram from "./Histogram.js";
 import { Lut, remapControlPoints } from "./Lut.js";
 import { type AxisName, type ColorizeFeature, type NumberType, type TripleViewPanes, ViewportCorner } from "./types.js";
 import { VolumeFileFormat, createVolumeLoader, PrefetchDirection } from "./loaders/index.js";
-import { LoadSpec } from "./loaders/IVolumeLoader.js";
+import { LoadSpec } from "./loaders/VolumeLoader.js";
 import { OMEZarrLoader } from "./loaders/OmeZarrLoader.js";
 import { JsonImageInfoLoader } from "./loaders/JsonImageInfoLoader.js";
 import {
@@ -27,13 +27,14 @@ import { Light, AREA_LIGHT, SKY_LIGHT } from "./Light.js";
 import Line3d from "./drawables/lines/Line3d.js";
 import VectorArrows3d from "./drawables/VectorArrows3d.js";
 import Spheres3d from "./drawables/spheres/Spheres3d.js";
-import { createDefaultMetadata } from "./loaders/VolumeLoaderUtils.js";
 import type { VolumeDims } from "./VolumeDims.js";
 
-export type { ImageInfo } from "./ImageInfo.js";
+import EventDispatcher from "./EventDispatcher.js";
+export { createDefaultMetadata, type ImageInfo } from "./ImageInfo.js";
 export type { ControlPoint } from "./Lut.js";
 export type { CreateLoaderOptions } from "./loaders/index.js";
-export type { IVolumeLoader, PerChannelCallback, ThreadableVolumeLoader } from "./loaders/IVolumeLoader.js";
+// TODO export `IVolumeLoader`, `ThreadableVolumeLoader` as `VolumeLoader` aliases?
+export type { PerChannelCallback, VolumeLoader } from "./loaders/VolumeLoader.js";
 export type { ZarrLoaderFetchOptions } from "./loaders/OmeZarrLoader.js";
 export type { WorkerLoader } from "./workers/VolumeLoaderContext.js";
 export {
@@ -44,11 +45,14 @@ export {
   Spheres3d,
   remapControlPoints,
   View3d,
+  type View3dEvents,
   Volume,
+  type VolumeEvents,
   VolumeDrawable,
   LoadSpec,
   VolumeMaker,
   VolumeCache,
+  EventDispatcher,
   RequestQueue,
   SubscribableRequestQueue,
   PrefetchDirection,
@@ -65,7 +69,6 @@ export {
   VolumeLoadErrorType,
   VolumeFileFormat,
   createVolumeLoader,
-  createDefaultMetadata,
   Channel,
   Light,
   ViewportCorner,

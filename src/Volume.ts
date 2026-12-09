@@ -4,41 +4,52 @@ import Channel from "./Channel.js";
 import Histogram from "./Histogram.js";
 import { Lut } from "./Lut.js";
 import { getColorByChannelIndex } from "./constants/colors.js";
-import type { IVolumeLoader, PerChannelCallback } from "./loaders/IVolumeLoader.js";
-import { cloneLoadSpec, defaultLoadSpec, LoadSpec, regionToBox3 } from "./loaders/IVolumeLoader.js";
+import { cloneLoadSpec, defaultLoadSpec, LoadSpec, regionToBox3, type VolumeLoader } from "./loaders/VolumeLoader.js";
 import { pickLevelToLoadUnscaled } from "./loaders/VolumeLoaderUtils.js";
 import type { NumberType, TypedArray } from "./types.js";
-import { type ImageInfo, CImageInfo, defaultImageInfo } from "./ImageInfo.js";
+import { CImageInfo, createDefaultMetadata, defaultImageInfo, type ImageInfo } from "./ImageInfo.js";
 import type { VolumeDims } from "./VolumeDims.js";
 import EventDispatcher from "./EventDispatcher.js";
 
-interface VolumeDataObserver {
-  onVolumeData: (vol: Volume, batch: number[]) => void;
-  onVolumeChannelAdded: (vol: Volume, idx: number) => void;
-  onVolumeChannelRemoved: (vol: Volume, idx: number) => void;
-  onVolumeLoadError: (vol: Volume, error: unknown) => void;
-}
-
-export type VolumeEvent = {
-  loadStart: void;
+/**
+ * The map of all events fired by {@linkcode Volume}.
+ *
+ * Retrieve the payload of a specific event using brackets and the event name, like so: `VolumeEvents["loadEnd"]`.
+ */
+export type VolumeEvents = {
+  /**
+   * Fires when the {@linkcode Volume} begins loading new data for any reason, including explicit requests with
+   * {@linkcode Volume.load} or automatic loads triggered by settings changes like time point, enabled channels, etc.
+   */
+  loadStart: { volume: Volume };
+  /** Fires when the channel with index `channelIndex` has finished loading. */
+  loadChannel: { volume: Volume; channelIndex: number };
+  /** Fires when all channels in a request have finished loading. */
+  loadEnd: { volume: Volume };
+  /** Fires when data loading fails with an error. */
+  loadError: { volume: Volume; error: unknown };
+  /** Fires when a new channel with index `channelIndex` is added to the {@linkcode Volume}. */
+  channelAdded: { volume: Volume; channelIndex: number };
+  /** Fires when a channel with index `channelIndex` is removed from the {@linkcode Volume}. */
+  channelRemoved: { volume: Volume; channelIndex: number };
 };
 
 /**
  * A renderable multichannel volume image with 8-bits per channel intensity values.
- * @class
- * @param {ImageInfo} imageInfo
+ *
+ * ## Events
+ *
+ * `Volume` is an {@linkcode EventDispatcher}. See {@linkcode VolumeEvents} for the events it fires.
  */
-export default class Volume extends EventDispatcher<VolumeEvent> {
+export default class Volume extends EventDispatcher<VolumeEvents> {
   public imageInfo: CImageInfo;
   public loadSpec: Required<LoadSpec>;
-  public loader?: IVolumeLoader;
+  public loader?: VolumeLoader;
   /** `LoadSpec` representing the minimum data required to display what's in the viewer (subregion, channels, etc.).
    * Used to intelligently issue load requests whenever required by a state change. Modify with `updateRequiredData`.
    */
   public loadSpecRequired: Required<LoadSpec>;
-  public channelLoadCallback?: PerChannelCallback;
   public imageMetadata: Record<string, unknown>;
-  public name: string | undefined;
 
   public channels: Channel[];
   public numChannels: number;
@@ -75,24 +86,27 @@ export default class Volume extends EventDispatcher<VolumeEvent> {
   public physicalUnitSymbol: string;
   public tickMarkPhysicalLength: number;
 
-  private volumeDataObservers: VolumeDataObserver[];
   private loaded: boolean;
 
-  constructor(imageInfo: ImageInfo = defaultImageInfo(), loadSpec: LoadSpec = new LoadSpec(), loader?: IVolumeLoader) {
+  constructor(loader?: VolumeLoader, spec: LoadSpec = new LoadSpec()) {
     super();
     this.loaded = false;
-    this.imageInfo = new CImageInfo(imageInfo);
-    // TODO: use getter?
-    this.name = imageInfo.name;
+    let adjustedSpec: Partial<LoadSpec> | undefined = undefined;
+    if (loader !== undefined) {
+      const { imageInfo, loadSpec } = loader.getImageInfo(spec);
+      adjustedSpec = cloneLoadSpec(loadSpec);
+      this.imageInfo = new CImageInfo(imageInfo);
+      this.loader = loader;
+    } else {
+      this.imageInfo = new CImageInfo(defaultImageInfo());
+    }
     this.loadSpec = {
       ...defaultLoadSpec(),
       channels: Array.from({ length: this.imageInfo.numChannels }, (_val, idx) => idx),
-      ...cloneLoadSpec(loadSpec),
+      ...adjustedSpec,
     };
     this.loadSpecRequired = cloneLoadSpec(this.loadSpec);
-    this.loader = loader;
-    // imageMetadata to be filled in by Volume Loaders
-    this.imageMetadata = {};
+    this.imageMetadata = createDefaultMetadata(this.imageInfo.imageInfo);
 
     this.normRegionSize = new Vector3(1, 1, 1);
     this.normRegionOffset = new Vector3(0, 0, 0);
@@ -124,8 +138,6 @@ export default class Volume extends EventDispatcher<VolumeEvent> {
     }
 
     this.physicalUnitSymbol = this.imageInfo.spatialUnit;
-
-    this.volumeDataObservers = [];
   }
 
   private setUnloaded() {
@@ -150,10 +162,10 @@ export default class Volume extends EventDispatcher<VolumeEvent> {
 
   updateChannelCount() {
     while (this.channels.length > this.imageInfo.numChannels) {
-      const removedIndex = this.channels.length - 1;
+      const channelIndex = this.channels.length - 1;
       const removedChannel = this.channels.pop();
       removedChannel?.dispose();
-      this.volumeDataObservers.forEach((observer) => observer.onVolumeChannelRemoved(this, removedIndex));
+      this.dispatchEvent({ type: "channelRemoved", volume: this, channelIndex });
     }
 
     while (this.channels.length < this.imageInfo.numChannels) {
@@ -205,7 +217,7 @@ export default class Volume extends EventDispatcher<VolumeEvent> {
   }
 
   /** Call on any state update that may require new data to be loaded (subregion, enabled channels, time, etc.) */
-  async updateRequiredData(required: Partial<LoadSpec>, onChannelLoaded?: PerChannelCallback): Promise<void> {
+  async updateRequiredData(required: Partial<LoadSpec>): Promise<void> {
     this.loadSpecRequired = { ...this.loadSpecRequired, ...required };
     let shouldReload = this.mustLoadNewData();
 
@@ -220,7 +232,7 @@ export default class Volume extends EventDispatcher<VolumeEvent> {
     }
 
     if (shouldReload) {
-      await this.loadNewData(onChannelLoaded);
+      await this.load();
     }
   }
 
@@ -238,26 +250,86 @@ export default class Volume extends EventDispatcher<VolumeEvent> {
 
   private async loadScaleLevelDims(): Promise<VolumeDims[] | undefined> {
     try {
-      return await this.loader?.loadDims(this.loadSpecRequired);
-    } catch (e) {
-      this.volumeDataObservers.forEach((observer) => observer.onVolumeLoadError(this, e));
+      return this.loader?.getDims(this.loadSpecRequired);
+    } catch (error) {
+      this.dispatchEvent({ type: "loadError", volume: this, error });
       return undefined;
     }
+  }
+
+  /** Called early in the data load cycle, when metadata about the incoming image is loaded. */
+  private updateMetadata(imageInfo?: ImageInfo, loadSpec?: LoadSpec): void {
+    if (imageInfo) {
+      // `ImageInfo` has no non-trivial optional properties, so we can replace it entirely
+      this.imageInfo = new CImageInfo(imageInfo);
+      this.imageMetadata = { ...this.imageMetadata, ...createDefaultMetadata(imageInfo) };
+      this.updateDimensions();
+      this.updateChannelCount();
+    }
+    // `LoadSpec` has many optional properties and `this.loadSpec` has type `Required<LoadSpec>`, so we have to merge
+    this.loadSpec = { ...this.loadSpec, ...loadSpec };
+  }
+
+  private onChannelData(
+    channelIndexes: number[],
+    types: NumberType[],
+    arrs: TypedArray[],
+    ranges: [number, number][],
+    atlasDims?: [number, number]
+  ): void {
+    channelIndexes.forEach((channelIndex, i) => {
+      const dtype = types[i];
+      const data = arrs[i];
+      const range = ranges[i];
+      const time = this.loadSpec.time;
+      if (atlasDims !== undefined) {
+        const [width, height] = atlasDims;
+        this.setChannelDataFromAtlas(channelIndex, data, width, height, range, dtype, time);
+      } else {
+        this.setChannelDataFromVolume(channelIndex, data, range, dtype, time);
+      }
+    });
+  }
+
+  setLoader(loader: VolumeLoader, spec?: Partial<LoadSpec>): void {
+    const infoSpec = { ...this.loadSpecRequired, ...spec };
+    this.loader = loader;
+    const { loadSpec, imageInfo } = loader.getImageInfo(infoSpec);
+    this.imageInfo.imageInfo = imageInfo;
+    this.imageMetadata = createDefaultMetadata(imageInfo);
+    const maxTime = imageInfo.multiscaleLevelDims[imageInfo.multiscaleLevel].shape[0] - 1;
+    const adjustedSpec = {
+      ...loadSpec,
+      channels: loadSpec.channels?.filter((i) => i < imageInfo.channelNames.length) ?? [],
+      time: Math.max(0, Math.min(maxTime, loadSpec.time)),
+    };
+    this.loadSpecRequired = { ...this.loadSpecRequired, ...adjustedSpec };
+    this.loadSpec = cloneLoadSpec(this.loadSpecRequired);
   }
 
   /**
    * Loads new data as specified in `this.loadSpecRequired`. Clones `loadSpecRequired` into `loadSpec` to indicate
    * that the data that *must* be loaded is now the data that *has* been loaded.
    */
-  private async loadNewData(onChannelLoaded?: PerChannelCallback): Promise<void> {
+  async load(loadSpec?: Partial<LoadSpec>): Promise<void> {
     this.setUnloaded();
     this.loadSpec = cloneLoadSpec(this.loadSpecRequired);
-    this.dispatchEvent({ type: "loadStart" });
+    if (loadSpec) {
+      this.loadSpec = { ...this.loadSpec, ...loadSpec };
+    }
+
+    this.dispatchEvent({ type: "loadStart", volume: this });
+
     try {
-      await this.loader?.loadVolumeData(this, undefined, onChannelLoaded);
-    } catch (e) {
-      this.volumeDataObservers.forEach((observer) => observer.onVolumeLoadError(this, e));
-      throw e;
+      await this.loader?.loadData(
+        this.imageInfo.imageInfo,
+        this.loadSpec,
+        this.updateMetadata.bind(this),
+        this.onChannelData.bind(this)
+      );
+    } catch (error) {
+      this.dispatchEvent({ type: "loadError", volume: this, error });
+      throw error;
     }
   }
 
@@ -304,13 +376,13 @@ export default class Volume extends EventDispatcher<VolumeEvent> {
     return this.channels[channelIndex];
   }
 
-  onChannelLoaded(batch: number[]): void {
-    // check to see if all channels are now loaded, and fire an event(?)
+  onChannelLoaded(channelIndex: number): void {
+    this.dispatchEvent({ type: "loadChannel", volume: this, channelIndex });
+    // check to see if all channels are now loaded, and fire an event
     if (this.loadSpec.channels.every((channelIndex) => this.channels[channelIndex].loaded)) {
       this.loaded = true;
+      this.dispatchEvent({ type: "loadEnd", volume: this });
     }
-    batch.forEach((channelIndex) => this.channelLoadCallback?.(this, channelIndex));
-    this.volumeDataObservers.forEach((observer) => observer.onVolumeData(this, batch));
   }
 
   /**
@@ -339,7 +411,7 @@ export default class Volume extends EventDispatcher<VolumeEvent> {
       this.imageInfo.subregionSize,
       time
     );
-    this.onChannelLoaded([channelIndex]);
+    this.onChannelLoaded(channelIndex);
   }
 
   // ASSUMES that this.channelData.options is already set and incoming data is consistent with it
@@ -368,7 +440,7 @@ export default class Volume extends EventDispatcher<VolumeEvent> {
       dtype,
       time
     );
-    this.onChannelLoaded([channelIndex]);
+    this.onChannelLoaded(channelIndex);
   }
 
   // TODO: decide if this should update imageInfo or not. For now, leave imageInfo alone as the "original" data
@@ -379,18 +451,18 @@ export default class Volume extends EventDispatcher<VolumeEvent> {
    * @param {Array.<number>} color [r,g,b]
    */
   appendEmptyChannel(name: string, color?: [number, number, number]): number {
-    const idx = this.channels.length;
-    const chname = name || "channel_" + idx;
-    const chcolor = color || getColorByChannelIndex(idx);
+    const channelIndex = this.channels.length;
+    const chname = name || "channel_" + channelIndex;
+    const chcolor = color || getColorByChannelIndex(channelIndex);
     this.numChannels += 1;
     this.channelNames.push(chname);
     this.channelColorsDefault.push(chcolor);
 
     this.channels.push(new Channel(chname));
 
-    this.volumeDataObservers.forEach((observer) => observer.onVolumeChannelAdded(this, idx));
+    this.dispatchEvent({ type: "channelAdded", volume: this, channelIndex });
 
-    return idx;
+    return channelIndex;
   }
 
   /**
@@ -468,22 +540,5 @@ export default class Volume extends EventDispatcher<VolumeEvent> {
     // account for pixel_size and normalized scaling in the threejs volume representation we're using
     const m = 1.0 / Math.max(this.physicalSize.x, Math.max(this.physicalSize.y, this.physicalSize.z));
     return new Vector3().fromArray(xyz).multiply(this.physicalPixelSize).multiplyScalar(m).toArray();
-  }
-
-  addVolumeDataObserver(o: VolumeDataObserver): void {
-    this.volumeDataObservers.push(o);
-  }
-
-  removeVolumeDataObserver(o: VolumeDataObserver): void {
-    if (o) {
-      const i = this.volumeDataObservers.indexOf(o);
-      if (i !== -1) {
-        this.volumeDataObservers.splice(i, 1);
-      }
-    }
-  }
-
-  removeAllVolumeDataObservers(): void {
-    this.volumeDataObservers = [];
   }
 }

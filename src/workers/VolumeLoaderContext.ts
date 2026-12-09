@@ -4,25 +4,22 @@ import { throttledQueue } from "throttled-queue";
 import { ImageInfo } from "../ImageInfo.js";
 import { VolumeDims } from "../VolumeDims.js";
 import { CreateLoaderOptions, PrefetchDirection, VolumeFileFormat, pathToFileType } from "../loaders/index.js";
-import {
-  ThreadableVolumeLoader,
-  LoadSpec,
-  RawChannelDataCallback,
-  LoadedVolumeInfo,
-} from "../loaders/IVolumeLoader.js";
+import type { VolumeLoader, LoadSpec, RawChannelDataCallback, LoadedVolumeInfo } from "../loaders/VolumeLoader.js";
 import { RawArrayLoader } from "../loaders/RawArrayLoader.js";
 import { TiffLoader } from "../loaders/TiffLoader.js";
 import type {
   ChannelLoadEvent,
   MetadataUpdateEvent,
+  VolumeLoaderMetadata,
   WorkerMsgTypeGlobal,
   WorkerMsgTypeWithLoader,
   WorkerRequestPayload,
   WorkerResponse,
   WorkerResponsePayload,
 } from "./types.js";
-import type { ZarrLoaderFetchOptions } from "../loaders/OmeZarrLoader.js";
+import { OMEZarrLoader, type ZarrLoaderFetchOptions } from "../loaders/OmeZarrLoader.js";
 import { WorkerMsgType, WorkerResponseResult, WorkerEventType } from "./types.js";
+import { jsonToImageInfo, jsonToVolumeDims } from "../loaders/JsonImageInfoLoader.js";
 
 type StoredPromise<T extends WorkerMsgType> = {
   type: T;
@@ -142,7 +139,7 @@ class SharedLoadWorkerHandle {
  *    options to directly link to a cache or queue (the loader will always be linked to the context's shared instances
  *    of these if possible).
  *
- * The returned `WorkerLoader` can be used like any other `IVolumeLoader` and acts as a handle to the actual loader
+ * The returned `WorkerLoader` can be used like any other `VolumeLoader` and acts as a handle to the actual loader
  * running on the worker.
  */
 class VolumeLoaderContext {
@@ -211,7 +208,7 @@ class VolumeLoaderContext {
     if (fileType === VolumeFileFormat.TIFF) {
       // tiff loader accepts array of paths for separate channel sources
       const pathArray = Array.isArray(path) ? path : [path];
-      return new TiffLoader(pathArray);
+      return await TiffLoader.create(pathArray);
     } else if (fileType === VolumeFileFormat.DATA) {
       if (!options?.rawArrayOptions) {
         throw new Error("Failed to create loader: Must provide RawArrayOptions for RawArrayLoader");
@@ -219,13 +216,14 @@ class VolumeLoaderContext {
       return new RawArrayLoader(options.rawArrayOptions.data, options.rawArrayOptions.metadata);
     }
 
-    const loaderId = await this.workerHandle.sendMessage(WorkerMsgType.CREATE_LOADER, { path, options });
-    if (loaderId === undefined) {
+    const response = await this.workerHandle.sendMessage(WorkerMsgType.CREATE_LOADER, { path, options });
+    if (response === undefined) {
       throw new Error("Failed to create loader");
     }
+    const { id, meta } = response;
 
-    const loader = new WorkerLoader(loaderId, this.workerHandle, this);
-    this.loaders.set(loaderId, loader);
+    const loader = new WorkerLoader(id, meta, this.workerHandle, this);
+    this.loaders.set(id, loader);
     return loader;
   }
 
@@ -235,24 +233,21 @@ class VolumeLoaderContext {
 }
 
 /**
- * A handle to an instance of `IVolumeLoader` (technically, a `ThreadableVolumeLoader`) running on a WebWorker.
+ * A handle to an instance of `VolumeLoader` running on a `WebWorker`.
  *
  * Created with `VolumeLoaderContext.createLoader`. See its documentation for more.
  */
-class WorkerLoader extends ThreadableVolumeLoader {
-  private loaderId: number | undefined;
-  private workerHandle: SharedLoadWorkerHandle;
-  private context: VolumeLoaderContext;
+class WorkerLoader implements VolumeLoader {
   private currentLoadId = -1;
   private currentLoadCallback: RawChannelDataCallback | undefined = undefined;
   private currentMetadataUpdateCallback: ((imageInfo?: ImageInfo, loadSpec?: LoadSpec) => void) | undefined = undefined;
 
-  constructor(loaderId: number, workerHandle: SharedLoadWorkerHandle, context: VolumeLoaderContext) {
-    super();
-    this.loaderId = loaderId;
-    this.workerHandle = workerHandle;
-    this.context = context;
-  }
+  constructor(
+    private loaderId: number | undefined,
+    private meta: VolumeLoaderMetadata,
+    private workerHandle: SharedLoadWorkerHandle,
+    private context: VolumeLoaderContext
+  ) {}
 
   private getLoaderId(): number {
     if (this.loaderId === undefined || !this.workerHandle.isOpen) {
@@ -294,20 +289,27 @@ class WorkerLoader extends ThreadableVolumeLoader {
     return this.workerHandle.sendMessage(WorkerMsgType.SYNCHRONIZE_MULTICHANNEL_LOADING, sync, this.getLoaderId());
   }
 
-  loadDims(loadSpec: LoadSpec): Promise<VolumeDims[]> {
-    return this.workerHandle.sendMessage(WorkerMsgType.LOAD_DIMS, loadSpec, this.getLoaderId());
+  getDims(loadSpec: LoadSpec): VolumeDims[] {
+    if (this.meta.type === VolumeFileFormat.ZARR) {
+      return OMEZarrLoader.metadataToDims(this.meta.meta, loadSpec);
+    } else if (this.meta.type === VolumeFileFormat.JSON) {
+      return [jsonToVolumeDims(this.meta.info[loadSpec.time])];
+    } else {
+      return this.meta.dims;
+    }
   }
 
-  async createImageInfo(loadSpec: LoadSpec): Promise<LoadedVolumeInfo> {
-    const { imageInfo, loadSpec: adjustedLoadSpec } = await this.workerHandle.sendMessage(
-      WorkerMsgType.CREATE_VOLUME,
-      loadSpec,
-      this.getLoaderId()
-    );
-    return { imageInfo, loadSpec: adjustedLoadSpec };
+  getImageInfo(loadSpec: LoadSpec): LoadedVolumeInfo {
+    if (this.meta.type === VolumeFileFormat.ZARR) {
+      return OMEZarrLoader.metadataToImageInfo(this.meta.meta, loadSpec);
+    } else if (this.meta.type === VolumeFileFormat.JSON) {
+      return { imageInfo: jsonToImageInfo(this.meta.info[loadSpec.time]), loadSpec };
+    } else {
+      return { imageInfo: this.meta.imageInfo, loadSpec };
+    }
   }
 
-  loadRawChannelData(
+  loadData(
     imageInfo: ImageInfo,
     loadSpec: LoadSpec,
     onUpdateMetadata: (imageInfo?: ImageInfo, loadSpec?: LoadSpec) => void,
