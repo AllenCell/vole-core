@@ -297,10 +297,15 @@ export default class Volume extends EventDispatcher<VolumeEvents> {
    * Loads new data as specified in `this.loadSpecRequired`. Clones `loadSpecRequired` into `loadSpec` to indicate
    * that the data that *must* be loaded is now the data that *has* been loaded.
    */
-  async load(): Promise<void> {
+  async load(loadSpec?: Partial<LoadSpec>): Promise<void> {
     this.setUnloaded();
     this.loadSpec = cloneLoadSpec(this.loadSpecRequired);
+    if (loadSpec) {
+      this.loadSpec = { ...this.loadSpec, ...loadSpec };
+    }
+
     this.dispatchEvent({ type: "loadStart" });
+
     try {
       await this.loader?.loadData(
         this.imageInfo.imageInfo,
