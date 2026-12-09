@@ -11,8 +11,6 @@ import { CImageInfo, createDefaultMetadata, defaultImageInfo, type ImageInfo } f
 import type { VolumeDims } from "./VolumeDims.js";
 import EventDispatcher from "./EventDispatcher.js";
 
-type VolumeEvent<T = object> = T & { volume: Volume };
-
 /**
  * The map of all events fired by {@linkcode Volume}. See its documentation for details of event behavior.
  *
@@ -25,15 +23,15 @@ export type VolumeEvents = {
    */
   loadStart: { volume: Volume };
   /** Fires when the channel with index `channelIndex` has finished loading. */
-  loadChannel: VolumeEvent<{ channelIndex: number }>;
+  loadChannel: { volume: Volume; channelIndex: number };
   /** Fires when all channels in a request have finished loading. */
-  loadEnd: VolumeEvent;
+  loadEnd: { volume: Volume };
   /** Fires when data loading fails with an error. */
-  loadError: VolumeEvent<{ error: unknown }>;
+  loadError: { volume: Volume; error: unknown };
   /** Fires when a new channel with index `channelIndex` is added to the {@linkcode Volume}. */
-  channelAdded: VolumeEvent<{ channelIndex: number }>;
+  channelAdded: { volume: Volume; channelIndex: number };
   /** Fires when a channel with index `channelIndex` is removed from the {@linkcode Volume}. */
-  channelRemoved: VolumeEvent<{ channelIndex: number }>;
+  channelRemoved: { volume: Volume; channelIndex: number };
 };
 
 /**
@@ -41,18 +39,7 @@ export type VolumeEvents = {
  *
  * ## Events
  *
- * `Volume` is an {@linkcode EventDispatcher}. It fires the following events:
- * - `loadStart` is fired when the `Volume` begins loading new data for any reason, including explicit requests with
- *   {@linkcode load} or automatic loads triggered by settings changes like time point, enabled channels, etc.
- * - `loadChannel` is fired when a specific channel has finished loading. Its payload contains the numeric property
- *   `channelIndex` that indicates the specific channel to which it applies.
- * - `loadEnd` is fired when all channels in a load (from `loadSpec.channels`) have finished loading.
- * - `loadError` is fired when data loading fails with an error. Its payload contains the property `error`, containing
- *   the error thrown during loading.
- * - `channelAdded` is fired when a new channel is added to the `Volume`. Its payload contains the property
- *   `channelIndex` containing the numeric index of the added channel.
- * - `channelRemoved` is fired when a channel is removed from the `Volume`. Its payload contains the property
- *   `channelIndex` containing the numeric index of the removed channel.
+ * `Volume` is an {@linkcode EventDispatcher}. See {@linkcode VolumeEvents} for the events it fires.
  *
  * In addition to any payload specified above, all events include the property `volume`, which points to the `Volume`
  * that fired the event.
