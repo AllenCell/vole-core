@@ -108,6 +108,10 @@ export class View3d extends EventDispatcher<View3dEvents> {
       this.renderListener?.();
     });
     this.redraw = this.redraw.bind(this);
+    this.onVolumeData = this.onVolumeData.bind(this);
+    this.onVolumeLoadError = this.onVolumeLoadError.bind(this);
+    this.onVolumeChannelAdded = this.onVolumeChannelAdded.bind(this);
+    this.onVolumeChannelRemoved = this.onVolumeChannelRemoved.bind(this);
     this.scene = new Scene();
     this.backgroundColor = new Color(0x000000);
     this.lights = [];
