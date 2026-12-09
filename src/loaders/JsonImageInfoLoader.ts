@@ -139,18 +139,13 @@ class JsonImageInfoLoader implements VolumeLoader {
     private cache?: VolumeCache
   ) {}
 
-  static async create(urls: string | string[], cache?: VolumeCache): Promise<JsonImageInfoLoader> {
-    const urlArray = Array.isArray(urls) ? urls : [urls];
-    const requests = urlArray.map(async (url) => {
-      const response = await fetch(remapUri(url));
-      const imageInfo = (await response.json()) as JsonImageInfo;
+  static async create(url: string, cache?: VolumeCache): Promise<JsonImageInfoLoader> {
+    const response = await fetch(remapUri(url));
+    const info = (await response.json()) as JsonImageInfo;
 
-      imageInfo.pixel_size_unit = imageInfo.pixel_size_unit || "μm";
-      imageInfo.times = imageInfo.times || urlArray.length;
-      return imageInfo;
-    });
-    const info = await Promise.all(requests);
-    return new JsonImageInfoLoader(urlArray, info, cache);
+    info.pixel_size_unit = info.pixel_size_unit || "μm";
+    info.times = info.times || 1;
+    return new JsonImageInfoLoader(url, info, cache);
   }
 
   syncMultichannelLoading(sync: boolean): void {
