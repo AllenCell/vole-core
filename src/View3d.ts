@@ -49,7 +49,7 @@ const allGlobalLoadingOptions = {
 };
 
 /**
- * The map of all events fired by {@linkcode View3d}. See its documentation for details of event behavior.
+ * The map of all events fired by {@linkcode View3d}.
  *
  * Retrieve the payload of a specific event using brackets and the event name, like so: `View3dEvents["render"]`.
  */

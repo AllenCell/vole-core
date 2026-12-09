@@ -12,7 +12,7 @@ import type { VolumeDims } from "./VolumeDims.js";
 import EventDispatcher from "./EventDispatcher.js";
 
 /**
- * The map of all events fired by {@linkcode Volume}. See its documentation for details of event behavior.
+ * The map of all events fired by {@linkcode Volume}.
  *
  * Retrieve the payload of a specific event using brackets and the event name, like so: `VolumeEvents["loadEnd"]`.
  */
