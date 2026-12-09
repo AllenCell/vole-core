@@ -1,21 +1,12 @@
 import type { ErrorObject } from "serialize-error";
 
 import type { ImageInfo } from "../ImageInfo.js";
-import type { VolumeDims } from "../VolumeDims.js";
-import type { CreateLoaderOptions, PrefetchDirection, VolumeFileFormat } from "../loaders/index.js";
-import type { LoadSpec } from "../loaders/VolumeLoader.js";
+import type { CreateLoaderOptions, PrefetchDirection } from "../loaders/index.js";
+import type { LoadSpec, VolumeLoaderMetadata } from "../loaders/VolumeLoader.js";
 import type { TypedArray, NumberType } from "../types.js";
-import type { ZarrLoaderFetchOptions, ZarrLoaderMetadata } from "../loaders/OmeZarrLoader.js";
-import type { JsonImageInfo } from "../loaders/JsonImageInfoLoader.js";
+import type { ZarrLoaderFetchOptions } from "../loaders/OmeZarrLoader.js";
 
-export type VolumeLoaderMetadata =
-  | { type: VolumeFileFormat.JSON; info: JsonImageInfo[] }
-  | { type: VolumeFileFormat.ZARR; meta: ZarrLoaderMetadata }
-  | {
-      type: undefined | Exclude<VolumeFileFormat, VolumeFileFormat.ZARR | VolumeFileFormat.JSON>;
-      imageInfo: ImageInfo;
-      dims: VolumeDims[];
-    };
+export type { VolumeLoaderMetadata };
 
 /** The types of requests that can be made to the worker. Mostly corresponds to methods on `VolumeLoader`. */
 export const enum WorkerMsgType {

@@ -10,8 +10,6 @@ export interface TestDataSpec {
   // an array of strings is multiple scenes
   // (currently for tiff only) an array of arrays is multiple scenes with multiple channel sources
   url: string | string[] | string[][];
-  /** Optional fallback for JSON volumes which don't specify a value for `times` */
-  times?: number;
   /** data type for procedural only */
   dtype?: NumberType;
 }

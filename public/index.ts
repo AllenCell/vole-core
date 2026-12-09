@@ -52,11 +52,6 @@ const TEST_DATA: Record<string, TestDataSpec> = {
     type: VolumeFileFormat.ZARR,
     url: "https://allencell.s3.amazonaws.com/aics/nuc-morph-dataset/hipsc_fov_nuclei_timelapse_dataset/hipsc_fov_nuclei_timelapse_data_used_for_analysis/baseline_colonies_fov_timelapse_dataset/20200323_09_small/seg.ome.zarr",
   },
-  timeSeries: {
-    type: VolumeFileFormat.JSON,
-    url: "https://animatedcell-test-data.s3.us-west-2.amazonaws.com/timelapse/test_parent_T49.ome_%%_atlas.json",
-    times: 46,
-  },
   omeTiff: {
     type: VolumeFileFormat.TIFF,
     url: "https://animatedcell-test-data.s3.us-west-2.amazonaws.com/AICS-12_881.ome.tif",
@@ -1079,15 +1074,9 @@ async function createLoader(data: TestDataSpec): Promise<VolumeLoader[]> {
     return Promise.all(promises);
   } else {
     // data.url is not an array
-    let path: string | string[] = data.url;
+    const path = data.url;
 
-    // treat json as single scene, assume single url source.
-    if (data.type === VolumeFileFormat.JSON) {
-      const src = data.url as string;
-      const times = data.times || 0;
-      const timesArray = [...Array(times + 1).keys()];
-      path = timesArray.map((t) => src.replace("%%", t.toString()));
-    } else if (data.type === VolumeFileFormat.DATA) {
+    if (data.type === VolumeFileFormat.DATA) {
       const volumeInfo = createTestVolume(data.dtype || "uint8");
       options.fileType = VolumeFileFormat.DATA;
       options.rawArrayOptions = { data: volumeInfo.data, metadata: volumeInfo.metadata };
@@ -1124,7 +1113,6 @@ async function loadTestData(name: string, testdata: TestDataSpec) {
   myState.loader = await createLoader(testdata);
 
   const loadSpec = new LoadSpec();
-  myState.totalFrames = testdata.times;
   const loader = myState.loader[Math.max(myState.scene, myState.loader.length - 1)];
   loadVolume(name, loadSpec, loader);
 }
