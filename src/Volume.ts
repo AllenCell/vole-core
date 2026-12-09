@@ -40,11 +40,6 @@ export type VolumeEvents = {
  * ## Events
  *
  * `Volume` is an {@linkcode EventDispatcher}. See {@linkcode VolumeEvents} for the events it fires.
- *
- * In addition to any payload specified above, all events include the property `volume`, which points to the `Volume`
- * that fired the event.
- *
- * TypeScript users can use the {@linkcode VolumeEvents} type to get the payload types of any of the above events.
  */
 export default class Volume extends EventDispatcher<VolumeEvents> {
   public imageInfo: CImageInfo;
