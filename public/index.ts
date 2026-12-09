@@ -1114,7 +1114,7 @@ function loadVolume(name: string, loadSpec: LoadSpec, loader: VolumeLoader): voi
     }
   });
   volume.addEventListener("loadChannel", ({ channelIndex }) => onChannelDataArrived(volume, channelIndex));
-  volume.load();
+  volume.load({ channels });
 
   // Set default slice index
   goToZSlice(Math.floor(volume.imageInfo.subregionSize.z / 2));
