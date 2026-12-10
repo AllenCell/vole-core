@@ -90,9 +90,6 @@ export default class Atlas2DSlice implements VolumeRenderImpl {
   private sliceUpdateWaiting = false;
   /** The axis being sliced along: Z = XY view, X = YZ view, Y = XZ view. */
   private viewAxisValue: Axis = Axis.Z;
-  /** When true, always request the full volume (all Z slices) even for viewAxis 0. */
-  private requireFullVolume = false;
-
   /**
    * Creates a new Atlas2DSlice.
    * @param volume The volume that this renderer should render data from.
@@ -277,22 +274,7 @@ export default class Atlas2DSlice implements VolumeRenderImpl {
 
       this.setUniform("AABB_CLIP_MIN", bmin);
       this.setUniform("AABB_CLIP_MAX", bmax);
-
-      const sliceInBounds = this.updateSlice();
-      if (sliceInBounds) {
-        if (this.viewAxisValue !== Axis.Z || this.requireFullVolume) {
-          // For non-XY views (or triple-mode), we need the full volume loaded
-          this.volume.updateRequiredData({
-            subregion: { min: [0, 0, 0], max: [1, 1, 1] },
-          });
-        } else {
-          const sliceLowerBound = Math.floor(this.settings.sliceIndex) / this.volume.imageInfo.volumeSize.z;
-          const sliceUpperBound = (Math.floor(this.settings.sliceIndex) + 1) / this.volume.imageInfo.volumeSize.z;
-          this.volume.updateRequiredData({
-            subregion: { min: [0, 0, sliceLowerBound], max: [1, 1, sliceUpperBound] },
-          });
-        }
-      }
+      this.updateSlice();
     }
 
     if (dirtyFlags & SettingsFlags.SAMPLING) {
@@ -432,15 +414,6 @@ export default class Atlas2DSlice implements VolumeRenderImpl {
     // The plane is created as an XY slice. Switching to X or Y must immediately
     // remap its dimensions to YZ or XZ, even when no later volume-size update occurs.
     this.updateVolumeDimensions();
-  }
-
-  /**
-   * When set to true, this renderer will always request the full volume (all Z slices)
-   * instead of only the single slice needed for XY view. Required for triple-slice mode
-   * so that YZ/XZ renderers sharing this renderer's fused texture can sample all slices.
-   */
-  public setRequireFullVolume(require: boolean): void {
-    this.requireFullVolume = require;
   }
 
   /** Selects which edges of the bounding rectangle are decorated with tick marks. */

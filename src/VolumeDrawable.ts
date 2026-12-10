@@ -205,10 +205,6 @@ export default class VolumeDrawable {
       this.setMaskAlpha(options.maskAlpha);
     }
     if (options.clipBounds !== undefined) {
-      this.settings.bounds = {
-        bmin: new Vector3(options.clipBounds[0], options.clipBounds[2], options.clipBounds[4]),
-        bmax: new Vector3(options.clipBounds[1], options.clipBounds[3], options.clipBounds[5]),
-      };
       // note: dropping isOrthoAxis argument
       this.setAxisClip(Axis.X, options.clipBounds[0], options.clipBounds[1]);
       this.setAxisClip(Axis.Y, options.clipBounds[2], options.clipBounds[3]);
@@ -335,25 +331,27 @@ export default class VolumeDrawable {
     }
   }
 
-  // Set clipping range (between -0.5 and 0.5) for a given axis.
-  // Calling this allows the rendering to compensate for changes in thickness in orthographic views that affect how bright the volume is.
-  // @param {AxisName} axis "x", "y", or "z" for the respective axis
-  // @param {number} minval -0.5..0.5, should be less than maxval
-  // @param {number} maxval -0.5..0.5, should be greater than minval
-  // @param {boolean} isOrthoAxis is this an orthographic projection or just a clipping of the range for perspective view
+  /**
+   * Set clipping range (between -0.5 and 0.5) for a given axis. Calling this
+   * allows the rendering to compensate for changes in thickness in orthographic
+   * views that affect how bright the volume is.
+   * @param {AxisName} axis "x", "y", or "z" for the respective axis
+   * @param {number} minval -0.5..0.5, should be less than maxval
+   * @param {number} maxval -0.5..0.5, should be greater than minval
+   * @param {boolean} isOrthoAxis is this an orthographic projection or just a
+   *   clipping of the range for perspective view
+   */
   setAxisClip(axis: AxisName, minval: number, maxval: number, isOrthoAxis?: boolean): void {
     // Skip settings update if nothing has changed
     if (
       this.settings.bounds.bmax[axis] === maxval &&
       this.settings.bounds.bmin[axis] === minval &&
-      this.settings.viewAxis === axis &&
       this.settings.isOrtho === (isOrthoAxis || false)
     ) {
       return;
     }
     this.settings.bounds.bmax[axis] = maxval;
     this.settings.bounds.bmin[axis] = minval;
-    this.settings.viewAxis = axis;
     this.settings.isOrtho = isOrthoAxis || false;
 
     // Configure mesh volume when in an orthographic axis alignment
@@ -384,7 +382,10 @@ export default class VolumeDrawable {
    */
   setViewMode(mode: string, volumeRenderModeHint: RenderMode.PATHTRACE | RenderMode.RAYMARCH): void {
     const axis = this.modeStringToAxis(mode);
+    // TODO: this.viewMode and this.settings.viewAxis may be redundant.
+    const prevViewMode = this.viewMode;
     this.viewMode = axis;
+
     // Force a volume render reset if we have switched to or from Z mode while raymarching is enabled.
     if (axis === Axis.TRIPLE) {
       if (this.renderMode !== RenderMode.TRIPLE_SLICE) {
@@ -393,6 +394,7 @@ export default class VolumeDrawable {
     } else if (axis === Axis.Z) {
       // If currently in 3D raymarch/pathtrace/triple mode, hotswap the 2D slice
       if (
+        prevViewMode !== Axis.Z ||
         this.renderMode === RenderMode.RAYMARCH ||
         this.renderMode === RenderMode.PATHTRACE ||
         this.renderMode === RenderMode.TRIPLE_SLICE
@@ -405,6 +407,7 @@ export default class VolumeDrawable {
         this.setVolumeRendering(volumeRenderModeHint);
       }
     }
+
     if (this.settings.viewAxis !== axis) {
       this.settings.viewAxis = axis;
       this.volumeRendering.updateSettings(this.settings, SettingsFlags.VIEW);
@@ -860,6 +863,25 @@ export default class VolumeDrawable {
     this.pickRendering?.updateSettings(this.settings, SettingsFlags.SAMPLING);
   }
 
+  private async updateRequiredSubregionForRenderMode(
+    renderMode: RenderMode,
+    viewMode: Axis,
+    sliceIndex: number
+  ): Promise<void> {
+    if (renderMode === RenderMode.SLICE && viewMode === Axis.Z) {
+      const sliceLowerBound = Math.floor(sliceIndex) / this.volume.imageInfo.volumeSize.z;
+      const sliceUpperBound = (Math.floor(sliceIndex) + 1) / this.volume.imageInfo.volumeSize.z;
+      return this.volume.updateRequiredData({
+        subregion: { min: [0, 0, sliceLowerBound], max: [1, 1, sliceUpperBound] },
+      });
+    } else {
+      // For non-XY slice views, we need the full volume loaded
+      return this.volume.updateRequiredData({
+        subregion: { min: [0, 0, 0], max: [1, 1, 1] },
+      });
+    }
+  }
+
   setVolumeRendering(newRenderMode: RenderMode): void {
     // Skip reassignment of Pathtrace renderer if already using
     if (newRenderMode === RenderMode.PATHTRACE && this.renderMode === RenderMode.PATHTRACE) {
@@ -880,7 +902,6 @@ export default class VolumeDrawable {
     switch (newRenderMode) {
       case RenderMode.PATHTRACE:
         this.volumeRendering = new PathTracedVolume(this.volume, this.settings);
-        this.volume.updateRequiredData({ subregion: { min: [0, 0, 0], max: [1, 1, 1] } });
         this.volumeRendering.setRenderUpdateListener(this.renderUpdateListener);
         break;
       case RenderMode.TRIPLE_SLICE:
@@ -888,14 +909,14 @@ export default class VolumeDrawable {
         break;
       case RenderMode.SLICE:
         this.volumeRendering = new Atlas2DSlice(this.volume, this.settings);
-        // `updateRequiredData` called on construction, via `updateSettings`
         break;
       case RenderMode.RAYMARCH:
       default:
         this.volumeRendering = new RayMarchedAtlasVolume(this.volume, this.settings);
-        this.volume.updateRequiredData({ subregion: { min: [0, 0, 0], max: [1, 1, 1] } });
         break;
     }
+    this.updateRequiredSubregionForRenderMode(newRenderMode, this.viewMode, this.settings.sliceIndex);
+
     if (this.pickRendering) {
       this.pickRendering = new PickVolume(this.volume, this.settings);
     }
@@ -996,15 +1017,26 @@ export default class VolumeDrawable {
       .on("change", ({ value }) => this.setRayStepSizes(undefined, value));
   }
 
-  setZSlice(slice: number): boolean {
-    const sizez = this.volume.imageInfo.volumeSize.z;
-    if (this.settings.sliceIndex !== slice && slice < sizez && slice >= 0) {
-      this.settings.sliceIndex = slice;
-      this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI);
-      this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI);
-      return true;
+  isZSliceValid(volume: Volume, slice: number): boolean {
+    const sizeZ = volume.imageInfo.volumeSize.z;
+    return slice < sizeZ && slice >= 0;
+  }
+
+  async setZSlice(slice: number): Promise<void> {
+    if (!this.isZSliceValid(this.volume, slice)) {
+      return;
     }
-    return false;
+    this.settings.sliceIndex = slice;
+    if (this.renderMode === RenderMode.SLICE) {
+      await this.updateRequiredSubregionForRenderMode(
+        this.renderMode,
+        this.settings.viewAxis,
+        this.settings.sliceIndex
+      );
+    }
+    this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI);
+    this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI);
+    return;
   }
 
   /**
