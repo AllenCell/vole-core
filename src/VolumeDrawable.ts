@@ -382,7 +382,10 @@ export default class VolumeDrawable {
    */
   setViewMode(mode: string, volumeRenderModeHint: RenderMode.PATHTRACE | RenderMode.RAYMARCH): void {
     const axis = this.modeStringToAxis(mode);
+    // TODO: this.viewMode and this.settings.viewAxis are redundant.
+    const prevViewMode = this.viewMode;
     this.viewMode = axis;
+
     // Force a volume render reset if we have switched to or from Z mode while raymarching is enabled.
     if (axis === Axis.TRIPLE) {
       if (this.renderMode !== RenderMode.TRIPLE_SLICE) {
@@ -391,6 +394,7 @@ export default class VolumeDrawable {
     } else if (axis === Axis.Z) {
       // If currently in 3D raymarch/pathtrace/triple mode, hotswap the 2D slice
       if (
+        prevViewMode !== Axis.Z ||
         this.renderMode === RenderMode.RAYMARCH ||
         this.renderMode === RenderMode.PATHTRACE ||
         this.renderMode === RenderMode.TRIPLE_SLICE
@@ -858,8 +862,12 @@ export default class VolumeDrawable {
     this.pickRendering?.updateSettings(this.settings, SettingsFlags.SAMPLING);
   }
 
-  private async updateRequiredDataForSlice(viewMode: Axis, sliceIndex: number): Promise<void> {
-    if (viewMode === Axis.Z) {
+  private async updateRequiredSubregionForRenderMode(
+    renderMode: RenderMode,
+    viewMode: Axis,
+    sliceIndex: number
+  ): Promise<void> {
+    if (renderMode === RenderMode.SLICE && viewMode === Axis.Z) {
       const sliceLowerBound = Math.floor(sliceIndex) / this.volume.imageInfo.volumeSize.z;
       const sliceUpperBound = (Math.floor(sliceIndex) + 1) / this.volume.imageInfo.volumeSize.z;
       return this.volume.updateRequiredData({
@@ -893,25 +901,21 @@ export default class VolumeDrawable {
     switch (newRenderMode) {
       case RenderMode.PATHTRACE:
         this.volumeRendering = new PathTracedVolume(this.volume, this.settings);
-        this.volume.updateRequiredData({ subregion: { min: [0, 0, 0], max: [1, 1, 1] } });
         this.volumeRendering.setRenderUpdateListener(this.renderUpdateListener);
         break;
       case RenderMode.TRIPLE_SLICE:
         this.volumeRendering = new TripleSliceVolume(this.volume, this.settings);
-        this.volume.updateRequiredData({ subregion: { min: [0, 0, 0], max: [1, 1, 1] } });
         break;
       case RenderMode.SLICE:
         this.volumeRendering = new Atlas2DSlice(this.volume, this.settings);
-        // Using `this.viewMode` and not `this.settings.viewAxis`, since this
-        // function is called before `this.settings.viewAxis` is updated.
-        this.updateRequiredDataForSlice(this.viewMode, this.settings.sliceIndex);
         break;
       case RenderMode.RAYMARCH:
       default:
         this.volumeRendering = new RayMarchedAtlasVolume(this.volume, this.settings);
-        this.volume.updateRequiredData({ subregion: { min: [0, 0, 0], max: [1, 1, 1] } });
         break;
     }
+    this.updateRequiredSubregionForRenderMode(newRenderMode, this.viewMode, this.settings.sliceIndex);
+
     if (this.pickRendering) {
       this.pickRendering = new PickVolume(this.volume, this.settings);
     }
@@ -1023,7 +1027,11 @@ export default class VolumeDrawable {
     }
     this.settings.sliceIndex = slice;
     if (this.renderMode === RenderMode.SLICE) {
-      await this.updateRequiredDataForSlice(this.settings.viewAxis, this.settings.sliceIndex);
+      await this.updateRequiredSubregionForRenderMode(
+        this.renderMode,
+        this.settings.viewAxis,
+        this.settings.sliceIndex
+      );
     }
     this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI);
     this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI);
