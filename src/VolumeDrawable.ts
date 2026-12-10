@@ -368,10 +368,13 @@ export default class VolumeDrawable {
 
   getModelCenter(): Vector3 {
     const { normPhysicalSize, normRegionSize } = this.volume;
-    const scale = normPhysicalSize.clone().multiply(normRegionSize).multiply(this.settings.scale);
     // center of the clip bounds, in the volume's normalized [-0.5, 0.5] local space
     const boundsCenter = this.settings.bounds.bmin.clone().add(this.settings.bounds.bmax).multiplyScalar(0.5);
-    return boundsCenter.multiply(scale).add(this.childObjectsGroup.position);
+    return boundsCenter
+      .multiply(normPhysicalSize)
+      .multiply(normRegionSize)
+      .add(this.volume.getContentCenter())
+      .multiply(this.settings.scale);
   }
 
   private modeStringToAxis(mode: string): Axis {
