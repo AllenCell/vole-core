@@ -150,7 +150,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
   private updateTimestepIndicator(volume: Volume): void {
     const { times, timeScale, timeUnit } = volume.imageInfo;
     const currentTime = volume.loadSpec.time;
-    this.canvas3d.updateTimestepIndicator(currentTime * timeScale, times * timeScale, timeUnit);
+    this.canvas3d.updateTimestepIndicator(currentTime * timeScale, (times - 1) * timeScale, timeUnit);
   }
 
   /**
