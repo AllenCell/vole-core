@@ -205,10 +205,6 @@ export default class VolumeDrawable {
       this.setMaskAlpha(options.maskAlpha);
     }
     if (options.clipBounds !== undefined) {
-      this.settings.bounds = {
-        bmin: new Vector3(options.clipBounds[0], options.clipBounds[2], options.clipBounds[4]),
-        bmax: new Vector3(options.clipBounds[1], options.clipBounds[3], options.clipBounds[5]),
-      };
       // note: dropping isOrthoAxis argument
       this.setAxisClip(Axis.X, options.clipBounds[0], options.clipBounds[1]);
       this.setAxisClip(Axis.Y, options.clipBounds[2], options.clipBounds[3]);
@@ -335,12 +331,16 @@ export default class VolumeDrawable {
     }
   }
 
-  // Set clipping range (between -0.5 and 0.5) for a given axis.
-  // Calling this allows the rendering to compensate for changes in thickness in orthographic views that affect how bright the volume is.
-  // @param {AxisName} axis "x", "y", or "z" for the respective axis
-  // @param {number} minval -0.5..0.5, should be less than maxval
-  // @param {number} maxval -0.5..0.5, should be greater than minval
-  // @param {boolean} isOrthoAxis is this an orthographic projection or just a clipping of the range for perspective view
+  /**
+   * Set clipping range (between -0.5 and 0.5) for a given axis. Calling this
+   * allows the rendering to compensate for changes in thickness in orthographic
+   * views that affect how bright the volume is.
+   * @param {AxisName} axis "x", "y", or "z" for the respective axis
+   * @param {number} minval -0.5..0.5, should be less than maxval
+   * @param {number} maxval -0.5..0.5, should be greater than minval
+   * @param {boolean} isOrthoAxis is this an orthographic projection or just a
+   *   clipping of the range for perspective view
+   */
   setAxisClip(axis: AxisName, minval: number, maxval: number, isOrthoAxis?: boolean): void {
     // Skip settings update if nothing has changed
     if (
@@ -382,7 +382,7 @@ export default class VolumeDrawable {
    */
   setViewMode(mode: string, volumeRenderModeHint: RenderMode.PATHTRACE | RenderMode.RAYMARCH): void {
     const axis = this.modeStringToAxis(mode);
-    // TODO: this.viewMode and this.settings.viewAxis are redundant.
+    // TODO: this.viewMode and this.settings.viewAxis may be redundant.
     const prevViewMode = this.viewMode;
     this.viewMode = axis;
 
@@ -407,6 +407,7 @@ export default class VolumeDrawable {
         this.setVolumeRendering(volumeRenderModeHint);
       }
     }
+
     if (this.settings.viewAxis !== axis) {
       this.settings.viewAxis = axis;
       this.volumeRendering.updateSettings(this.settings, SettingsFlags.VIEW);
