@@ -17,7 +17,7 @@
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">View3d</span></li></ul></li></ul></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L60">src/View3d.ts:60</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L61">src/View3d.ts:61</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -42,7 +42,7 @@
 <a href="#getcamerastate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Camera<wbr/>State</span></a>
 <a href="#getcanvasdomelement" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Canvas<wbr/>DOM<wbr/>Element</span></a>
 <a href="#getdomelement" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>DOM<wbr/>Element</span></a>
-<a href="#gettriplesliceindices" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Triple<wbr/>Slice<wbr/>Indices</span></a>
+<a href="#gettripleslicepositions" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Triple<wbr/>Slice<wbr/>Positions</span></a>
 <a href="#getviewprojectionmatrix" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>View<wbr/>Projection<wbr/>Matrix</span></a>
 <a href="#handlekeydown" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>handle<wbr/>Keydown</span></a>
 <a href="#hasdrawableobject" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Drawable<wbr/>Object</span></a>
@@ -98,7 +98,7 @@
 <a href="#settime" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Time</span></a>
 <a href="#settimestepindicatorposition" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Timestep<wbr/>Indicator<wbr/>Position</span></a>
 <a href="#settripleslicecallback" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Triple<wbr/>Slice<wbr/>Callback</span></a>
-<a href="#settriplesliceindex" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Triple<wbr/>Slice<wbr/>Index</span></a>
+<a href="#settriplesliceposition" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Triple<wbr/>Slice<wbr/>Position</span></a>
 <a href="#setvolumechannelasmask" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Channel<wbr/>As<wbr/>Mask</span></a>
 <a href="#setvolumechannelenabled" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Channel<wbr/>Enabled</span></a>
 <a href="#setvolumechanneloptions" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Channel<wbr/>Options</span></a>
@@ -152,7 +152,7 @@ The viewer will attempt to fill this element if provided.</p>
 <h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">View3d</a></h4><aside class="tsd-sources">
 <p>Overrides EventDispatcher&lt;View3dEvents&gt;.constructor</p>
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L92">src/View3d.ts:92</a></li></ul></aside></div></li></ul></section></section></details>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L93">src/View3d.ts:93</a></li></ul></aside></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -173,7 +173,7 @@ from -0.5 to 0.5 in each axis.</p>
 <li><span><span class="tsd-kind-parameter">object</span>: <span class="tsd-signature-type">IDrawableObject</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1153">src/View3d.ts:1153</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1168">src/View3d.ts:1168</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="addeventlistener"><span>add<wbr/>Event<wbr/>Listener</span><a href="#addeventlistener" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -192,7 +192,7 @@ from -0.5 to 0.5 in each axis.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from EventDispatcher.addEventListener</p>
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/EventDispatcher.ts#L11">src/EventDispatcher.ts:11</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/EventDispatcher.ts#L11">src/EventDispatcher.ts:11</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="addlineobject"><span class="deprecated">add<wbr/>Line<wbr/>Object</span><a href="#addlineobject" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -215,7 +215,7 @@ in each axis.</p>
 <h4 class="tsd-anchor-link" id="deprecated">Deprecated<a href="#deprecated" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>Will be removed in the next major release. Use <code>addDrawableObject</code> instead.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1126">src/View3d.ts:1126</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1141">src/View3d.ts:1141</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="addvolume"><span>add<wbr/>Volume</span><a href="#addvolume" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -233,7 +233,7 @@ a potential resource leak)</p>
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">options</span>: <span class="tsd-signature-type">VolumeDisplayOptions</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L235">src/View3d.ts:235</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L236">src/View3d.ts:236</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="buildscene"><span>build<wbr/>Scene</span><a href="#buildscene" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -242,7 +242,7 @@ a potential resource leak)</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L519">src/View3d.ts:519</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L520">src/View3d.ts:520</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="capture"><span>capture</span><a href="#capture" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -259,7 +259,7 @@ a potential resource leak)</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L160">src/View3d.ts:160</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L161">src/View3d.ts:161</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="disablescrubindicator"><span>disable<wbr/>Scrub<wbr/>Indicator</span><a href="#disablescrubindicator" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -268,7 +268,7 @@ a potential resource leak)</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L351">src/View3d.ts:351</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L352">src/View3d.ts:352</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="dispatchevent"><code class="tsd-tag">Protected</code><span>dispatch<wbr/>Event</span><a href="#dispatchevent" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -286,7 +286,7 @@ a potential resource leak)</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from EventDispatcher.dispatchEvent</p>
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/EventDispatcher.ts#L30">src/EventDispatcher.ts:30</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/EventDispatcher.ts#L30">src/EventDispatcher.ts:30</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="enablepicking"><span>enable<wbr/>Picking</span><a href="#enablepicking" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -311,7 +311,7 @@ a potential resource leak)</p>
 <h4 class="tsd-anchor-link" id="description">Description<a href="#description" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>Enable or disable picking on a volume.  If enabled, the channelIndex is used to determine which channel to pick.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1182">src/View3d.ts:1182</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1197">src/View3d.ts:1197</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="enablescrubindicator"><span>enable<wbr/>Scrub<wbr/>Indicator</span><a href="#enablescrubindicator" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -324,7 +324,7 @@ a potential resource leak)</p>
 <li><span><span class="tsd-kind-parameter">volume</span>: <a href="Volume.html" class="tsd-signature-type tsd-kind-class">Volume</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L346">src/View3d.ts:346</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L347">src/View3d.ts:347</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getcamerastate"><span>get<wbr/>Camera<wbr/>State</span><a href="#getcamerastate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -333,7 +333,7 @@ a potential resource leak)</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <a href="../types/CameraState.html" class="tsd-signature-type tsd-kind-type-alias">CameraState</a></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L172">src/View3d.ts:172</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L173">src/View3d.ts:173</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getcanvasdomelement"><span>get<wbr/>Canvas<wbr/>DOM<wbr/>Element</span><a href="#getcanvasdomelement" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -342,7 +342,7 @@ a potential resource leak)</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">HTMLCanvasElement</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L168">src/View3d.ts:168</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L169">src/View3d.ts:169</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getdomelement"><span>get<wbr/>DOM<wbr/>Element</span><a href="#getdomelement" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -351,18 +351,18 @@ a potential resource leak)</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">HTMLDivElement</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L164">src/View3d.ts:164</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L165">src/View3d.ts:165</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="gettriplesliceindices"><span>get<wbr/>Triple<wbr/>Slice<wbr/>Indices</span><a href="#gettriplesliceindices" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="gettripleslicepositions"><span>get<wbr/>Triple<wbr/>Slice<wbr/>Positions</span><a href="#gettripleslicepositions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="gettriplesliceindices-1"><span class="tsd-kind-call-signature">getTripleSliceIndices</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Vector3</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><a href="#gettriplesliceindices-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="gettripleslicepositions-1"><span class="tsd-kind-call-signature">getTripleSlicePositions</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">[</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><a href="#gettripleslicepositions-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Get a copy of the current triple-slice indices.</p>
+<div class="tsd-comment tsd-typography"><p>Get the current triple-slice positions as [x, y, z], each from 0 to (N - 1) / N for an axis of N slices.</p>
 </div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Vector3</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></h4><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-symbol">[</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L619">src/View3d.ts:619</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L627">src/View3d.ts:627</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getviewprojectionmatrix"><span>get<wbr/>View<wbr/>Projection<wbr/>Matrix</span><a href="#getviewprojectionmatrix" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -376,7 +376,7 @@ to clip space coordinates.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Matrix4</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L188">src/View3d.ts:188</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L189">src/View3d.ts:189</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="handlekeydown"><span>handle<wbr/>Keydown</span><a href="#handlekeydown" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -389,7 +389,7 @@ to clip space coordinates.</p>
 <li><span><span class="tsd-kind-parameter">event</span>: <span class="tsd-signature-type">KeyboardEvent</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1070">src/View3d.ts:1070</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1085">src/View3d.ts:1085</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="hasdrawableobject"><span>has<wbr/>Drawable<wbr/>Object</span><a href="#hasdrawableobject" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -404,7 +404,7 @@ to clip space coordinates.</p>
 <li><span><span class="tsd-kind-parameter">object</span>: <span class="tsd-signature-type">IDrawableObject</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1161">src/View3d.ts:1161</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1176">src/View3d.ts:1176</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="hasisosurface"><span>has<wbr/>Isosurface</span><a href="#hasisosurface" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -421,7 +421,7 @@ to clip space coordinates.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><p>true if there is currently a mesh isosurface for this channel</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L430">src/View3d.ts:430</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L431">src/View3d.ts:431</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="haslineobject"><span class="deprecated">has<wbr/>Line<wbr/>Object</span><a href="#haslineobject" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -440,7 +440,7 @@ to clip space coordinates.</p>
 <h4 class="tsd-anchor-link" id="deprecated-1">Deprecated<a href="#deprecated-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>Will be removed in the next major release. Use <code>hasDrawableObject</code> instead.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1134">src/View3d.ts:1134</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1149">src/View3d.ts:1149</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="haswebgl2"><span>has<wbr/>Web<wbr/>GL2</span><a href="#haswebgl2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -449,7 +449,7 @@ to clip space coordinates.</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1066">src/View3d.ts:1066</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1081">src/View3d.ts:1081</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="hittest"><span>hit<wbr/>Test</span><a href="#hittest" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -472,7 +472,7 @@ to clip space coordinates.</p>
 <h4 class="tsd-anchor-link" id="description-1">Description<a href="#description-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>This function is used to determine if a mouse event occurred over a volume object.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1194">src/View3d.ts:1194</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1209">src/View3d.ts:1209</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="onchangecontrols"><span>on<wbr/>Change<wbr/>Controls</span><a href="#onchangecontrols" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -481,7 +481,7 @@ to clip space coordinates.</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L504">src/View3d.ts:504</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L505">src/View3d.ts:505</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="onendcontrols"><span>on<wbr/>End<wbr/>Controls</span><a href="#onendcontrols" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -490,7 +490,7 @@ to clip space coordinates.</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L508">src/View3d.ts:508</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L509">src/View3d.ts:509</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="onstartcontrols"><span>on<wbr/>Start<wbr/>Controls</span><a href="#onstartcontrols" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -499,7 +499,7 @@ to clip space coordinates.</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L496">src/View3d.ts:496</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L497">src/View3d.ts:497</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="onvolumechanneladded"><span>on<wbr/>Volume<wbr/>Channel<wbr/>Added</span><a href="#onvolumechanneladded" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -513,7 +513,7 @@ to clip space coordinates.</p>
 <li><span><span class="tsd-kind-parameter">newChannelIndex</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L315">src/View3d.ts:315</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L316">src/View3d.ts:316</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="onvolumechannelremoved"><span>on<wbr/>Volume<wbr/>Channel<wbr/>Removed</span><a href="#onvolumechannelremoved" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -527,7 +527,7 @@ to clip space coordinates.</p>
 <li><span><span class="tsd-kind-parameter">removedIndex</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L319">src/View3d.ts:319</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L320">src/View3d.ts:320</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="onvolumedata"><span>on<wbr/>Volume<wbr/>Data</span><a href="#onvolumedata" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -541,7 +541,7 @@ to clip space coordinates.</p>
 <li><span><span class="tsd-kind-parameter">channels</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L305">src/View3d.ts:305</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L306">src/View3d.ts:306</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="onvolumeloaderror"><span>on<wbr/>Volume<wbr/>Load<wbr/>Error</span><a href="#onvolumeloaderror" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -555,7 +555,7 @@ to clip space coordinates.</p>
 <li><span><span class="tsd-kind-parameter">error</span>: <span class="tsd-signature-type">unknown</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L323">src/View3d.ts:323</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L324">src/View3d.ts:324</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="prerender"><span>pre<wbr/>Render</span><a href="#prerender" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -564,7 +564,7 @@ to clip space coordinates.</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L125">src/View3d.ts:125</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L126">src/View3d.ts:126</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="redraw"><span>redraw</span><a href="#redraw" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -583,7 +583,7 @@ whenever possible for the best performance.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L199">src/View3d.ts:199</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L200">src/View3d.ts:200</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="removeallvolumes"><span>remove<wbr/>All<wbr/>Volumes</span><a href="#removeallvolumes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -594,7 +594,7 @@ whenever possible for the best performance.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L288">src/View3d.ts:288</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L289">src/View3d.ts:289</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="removedrawableobject"><span>remove<wbr/>Drawable<wbr/>Object</span><a href="#removedrawableobject" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -610,7 +610,7 @@ object's resources are not freed automatically (e.g. via <code>object.cleanup()<
 <li><span><span class="tsd-kind-parameter">object</span>: <span class="tsd-signature-type">IDrawableObject</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1169">src/View3d.ts:1169</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1184">src/View3d.ts:1184</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="removeeventlistener"><span>remove<wbr/>Event<wbr/>Listener</span><a href="#removeeventlistener" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -629,7 +629,7 @@ object's resources are not freed automatically (e.g. via <code>object.cleanup()<
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from EventDispatcher.removeEventListener</p>
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/EventDispatcher.ts#L20">src/EventDispatcher.ts:20</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/EventDispatcher.ts#L20">src/EventDispatcher.ts:20</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="removeeventlisteners"><span>remove<wbr/>Event<wbr/>Listeners</span><a href="#removeeventlisteners" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -638,7 +638,7 @@ object's resources are not freed automatically (e.g. via <code>object.cleanup()<
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1083">src/View3d.ts:1083</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1098">src/View3d.ts:1098</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="removelineobject"><span class="deprecated">remove<wbr/>Line<wbr/>Object</span><a href="#removelineobject" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -658,7 +658,7 @@ object's resources are not freed automatically (e.g. via <code>line.cleanup()</c
 <h4 class="tsd-anchor-link" id="deprecated-2">Deprecated<a href="#deprecated-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>Will be removed in the next major release. Use <code>removeDrawableObject</code> instead.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1143">src/View3d.ts:1143</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1158">src/View3d.ts:1158</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="removevolume"><span>remove<wbr/>Volume</span><a href="#removevolume" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -673,7 +673,7 @@ object's resources are not freed automatically (e.g. via <code>line.cleanup()</c
 <li><span><span class="tsd-kind-parameter">volume</span>: <a href="Volume.html" class="tsd-signature-type tsd-kind-class">Volume</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L274">src/View3d.ts:274</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L275">src/View3d.ts:275</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="resetcamera"><span>reset<wbr/>Camera</span><a href="#resetcamera" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -688,7 +688,7 @@ object's resources are not freed automatically (e.g. via <code>line.cleanup()</c
 <li><span><span class="tsd-kind-parameter">onRegionCenter</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1058">src/View3d.ts:1058</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1073">src/View3d.ts:1073</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="resize"><span>resize</span><a href="#resize" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -720,7 +720,7 @@ object's resources are not freed automatically (e.g. via <code>line.cleanup()</c
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L777">src/View3d.ts:777</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L792">src/View3d.ts:792</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="savechannelisosurface"><span>save<wbr/>Channel<wbr/>Isosurface</span><a href="#savechannelisosurface" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -739,7 +739,7 @@ object's resources are not freed automatically (e.g. via <code>line.cleanup()</c
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L440">src/View3d.ts:440</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L441">src/View3d.ts:441</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setautorotate"><span>set<wbr/>Auto<wbr/>Rotate</span><a href="#setautorotate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -754,7 +754,7 @@ object's resources are not freed automatically (e.g. via <code>line.cleanup()</c
 <li><span><span class="tsd-kind-parameter">autorotate</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L727">src/View3d.ts:727</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L742">src/View3d.ts:742</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setaxisclip"><span>set<wbr/>Axis<wbr/>Clip</span><a href="#setaxisclip" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -782,7 +782,7 @@ Calling this allows the rendering to compensate for changes in thickness in orth
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L906">src/View3d.ts:906</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L921">src/View3d.ts:921</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setaxisposition"><span>set<wbr/>Axis<wbr/>Position</span><a href="#setaxisposition" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -804,7 +804,7 @@ TypeScript users should use the <code>ViewportCorner</code> enum. Otherwise, cor
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L681">src/View3d.ts:681</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L696">src/View3d.ts:696</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setbackgroundcolor"><span>set<wbr/>Background<wbr/>Color</span><a href="#setbackgroundcolor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -817,7 +817,7 @@ TypeScript users should use the <code>ViewportCorner</code> enum. Otherwise, cor
 <li><span><span class="tsd-kind-parameter">color</span>: <span class="tsd-signature-symbol">[</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L417">src/View3d.ts:417</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L418">src/View3d.ts:418</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setboundingboxcolor"><span>set<wbr/>Bounding<wbr/>Box<wbr/>Color</span><a href="#setboundingboxcolor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -831,7 +831,7 @@ TypeScript users should use the <code>ViewportCorner</code> enum. Otherwise, cor
 <li><span><span class="tsd-kind-parameter">color</span>: <span class="tsd-signature-symbol">[</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L411">src/View3d.ts:411</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L412">src/View3d.ts:412</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setcameramode"><span>set<wbr/>Camera<wbr/>Mode</span><a href="#setcameramode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -850,7 +850,7 @@ and TRIPLE shows three linked orthographic slices (XY, YZ, XZ).</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L584">src/View3d.ts:584</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L585">src/View3d.ts:585</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setcamerastate"><span>set<wbr/>Camera<wbr/>State</span><a href="#setcamerastate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -863,7 +863,7 @@ and TRIPLE shows three linked orthographic slices (XY, YZ, XZ).</p>
 <li><span><span class="tsd-kind-parameter">transform</span>: <span class="tsd-signature-type">Partial</span><span class="tsd-signature-symbol">&lt;</span><a href="../types/CameraState.html" class="tsd-signature-type tsd-kind-type-alias">CameraState</a><span class="tsd-signature-symbol">&gt;</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L176">src/View3d.ts:176</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L177">src/View3d.ts:177</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setchannelcolorizefeature"><span>set<wbr/>Channel<wbr/>Colorize<wbr/>Feature</span><a href="#setchannelcolorizefeature" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -888,7 +888,7 @@ and TRIPLE shows three linked orthographic slices (XY, YZ, XZ).</p>
 <h4 class="tsd-anchor-link" id="description-2">Description<a href="#description-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>Set the necessary data to colorize a segmentation channel, or turn off colorization.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L371">src/View3d.ts:371</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L372">src/View3d.ts:372</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setflipvolume"><span>set<wbr/>Flip<wbr/>Volume</span><a href="#setflipvolume" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -912,7 +912,7 @@ and TRIPLE shows three linked orthographic slices (XY, YZ, XZ).</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L758">src/View3d.ts:758</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L773">src/View3d.ts:773</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setgamma"><span>set<wbr/>Gamma</span><a href="#setgamma" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -930,7 +930,7 @@ and TRIPLE shows three linked orthographic slices (XY, YZ, XZ).</p>
 <li><span><span class="tsd-kind-parameter">gmax</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L809">src/View3d.ts:809</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L824">src/View3d.ts:824</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setimage"><span>set<wbr/>Image</span><a href="#setimage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -943,7 +943,7 @@ and TRIPLE shows three linked orthographic slices (XY, YZ, XZ).</p>
 <li><span><span class="tsd-kind-parameter">img</span>: <a href="VolumeDrawable.html" class="tsd-signature-type tsd-kind-class">VolumeDrawable</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="VolumeDrawable.html" class="tsd-signature-type tsd-kind-class">VolumeDrawable</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L445">src/View3d.ts:445</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L446">src/View3d.ts:446</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setinterpolationenabled"><span>set<wbr/>Interpolation<wbr/>Enabled</span><a href="#setinterpolationenabled" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -957,7 +957,7 @@ and TRIPLE shows three linked orthographic slices (XY, YZ, XZ).</p>
 <li><span><span class="tsd-kind-parameter">active</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L763">src/View3d.ts:763</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L778">src/View3d.ts:778</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setloaderrorhandler"><span>set<wbr/>Load<wbr/>Error<wbr/>Handler</span><a href="#setloaderrorhandler" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -970,7 +970,7 @@ and TRIPLE shows three linked orthographic slices (XY, YZ, XZ).</p>
 <li><span><span class="tsd-kind-parameter">handler</span>: (<span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">volume</span><span class="tsd-signature-symbol">:</span> <a href="Volume.html" class="tsd-signature-type tsd-kind-class">Volume</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">error</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span>) <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L327">src/View3d.ts:327</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L328">src/View3d.ts:328</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setlowresindicatorposition"><span>set<wbr/>Low<wbr/>Res<wbr/>Indicator<wbr/>Position</span><a href="#setlowresindicatorposition" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -988,7 +988,7 @@ and TRIPLE shows three linked orthographic slices (XY, YZ, XZ).</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L719">src/View3d.ts:719</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L734">src/View3d.ts:734</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setmaxprojectmode"><span>set<wbr/>Max<wbr/>Project<wbr/>Mode</span><a href="#setmaxprojectmode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1006,7 +1006,7 @@ and TRIPLE shows three linked orthographic slices (XY, YZ, XZ).</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L819">src/View3d.ts:819</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L834">src/View3d.ts:834</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setonrendercallback"><span class="deprecated">set<wbr/>On<wbr/>Render<wbr/>Callback</span><a href="#setonrendercallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1026,7 +1026,7 @@ and TRIPLE shows three linked orthographic slices (XY, YZ, XZ).</p>
 instead.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L212">src/View3d.ts:212</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L213">src/View3d.ts:213</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setraystepsizes"><span>set<wbr/>Ray<wbr/>Step<wbr/>Sizes</span><a href="#setraystepsizes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1041,7 +1041,7 @@ instead.</p>
 <li><span><span class="tsd-kind-parameter">secondary</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L398">src/View3d.ts:398</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L399">src/View3d.ts:399</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setrenderupdatelistener"><span class="deprecated">set<wbr/>Render<wbr/>Update<wbr/>Listener</span><a href="#setrenderupdatelistener" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1061,7 +1061,7 @@ instead.</p>
 event instead.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L300">src/View3d.ts:300</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L301">src/View3d.ts:301</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setscalebarposition"><span>set<wbr/>Scale<wbr/>Bar<wbr/>Position</span><a href="#setscalebarposition" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1083,7 +1083,7 @@ TypeScript users should use the <code>ViewportCorner</code> enum. Otherwise, cor
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L697">src/View3d.ts:697</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L712">src/View3d.ts:712</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setscalelevelbias"><span>set<wbr/>Scale<wbr/>Level<wbr/>Bias</span><a href="#setscalelevelbias" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1100,7 +1100,7 @@ E.g. a bias of <code>1</code> will load 1 scale level lower than &quot;ideal.&qu
 <li><span><span class="tsd-kind-parameter">scaleLevelBias</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L342">src/View3d.ts:342</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L343">src/View3d.ts:343</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setscaleunit"><span>set<wbr/>Scale<wbr/>Unit</span><a href="#setscaleunit" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1115,7 +1115,7 @@ E.g. a bias of <code>1</code> will load 1 scale level lower than &quot;ideal.&qu
 <li><span><span class="tsd-kind-parameter">unit</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L741">src/View3d.ts:741</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L756">src/View3d.ts:756</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setselectedid"><span>set<wbr/>Selected<wbr/>ID</span><a href="#setselectedid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1141,7 +1141,7 @@ E.g. a bias of <code>1</code> will load 1 scale level lower than &quot;ideal.&qu
 an outline around pixels with the selected ID.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1094">src/View3d.ts:1094</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1109">src/View3d.ts:1109</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setselectedids"><span>set<wbr/>Selected<wbr/>I<wbr/>Ds</span><a href="#setselectedids" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1163,7 +1163,7 @@ the color is given by <code>outlinePalette[idLut[i] - 1]</code>.</p>
 selected. Used for outlining multiple selected IDs.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1111">src/View3d.ts:1111</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1126">src/View3d.ts:1126</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setshowaxis"><span>set<wbr/>Show<wbr/>Axis</span><a href="#setshowaxis" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1178,7 +1178,7 @@ selected. Used for outlining multiple selected IDs.</p>
 <li><span><span class="tsd-kind-parameter">showAxis</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L646">src/View3d.ts:646</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L661">src/View3d.ts:661</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setshowboundingbox"><span>set<wbr/>Show<wbr/>Bounding<wbr/>Box</span><a href="#setshowboundingbox" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1192,7 +1192,7 @@ selected. Used for outlining multiple selected IDs.</p>
 <li><span><span class="tsd-kind-parameter">showBoundingBox</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L403">src/View3d.ts:403</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L404">src/View3d.ts:404</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setshowscalebar"><span>set<wbr/>Show<wbr/>Scale<wbr/>Bar</span><a href="#setshowscalebar" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1207,7 +1207,7 @@ selected. Used for outlining multiple selected IDs.</p>
 <li><span><span class="tsd-kind-parameter">showScaleBar</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L655">src/View3d.ts:655</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L670">src/View3d.ts:670</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setshowtimestepindicator"><span>set<wbr/>Show<wbr/>Timestep<wbr/>Indicator</span><a href="#setshowtimestepindicator" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1222,7 +1222,7 @@ selected. Used for outlining multiple selected IDs.</p>
 <li><span><span class="tsd-kind-parameter">showIndicator</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L666">src/View3d.ts:666</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L681">src/View3d.ts:681</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="settime"><span>set<wbr/>Time</span><a href="#settime" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1237,7 +1237,7 @@ selected. Used for outlining multiple selected IDs.</p>
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">onChannelLoaded</span>: <a href="../types/PerChannelCallback.html" class="tsd-signature-type tsd-kind-type-alias">PerChannelCallback</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L331">src/View3d.ts:331</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L332">src/View3d.ts:332</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="settimestepindicatorposition"><span>set<wbr/>Timestep<wbr/>Indicator<wbr/>Position</span><a href="#settimestepindicatorposition" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1259,38 +1259,43 @@ TypeScript users should use the <code>ViewportCorner</code> enum. Otherwise, cor
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L710">src/View3d.ts:710</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L725">src/View3d.ts:725</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="settripleslicecallback"><span>set<wbr/>Triple<wbr/>Slice<wbr/>Callback</span><a href="#settripleslicecallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="settripleslicecallback-1"><span class="tsd-kind-call-signature">setTripleSliceCallback</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">cb</span><span class="tsd-signature-symbol">:</span> (<span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">indices</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Vector3</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span>) <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#settripleslicecallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="settripleslicecallback-1"><span class="tsd-kind-call-signature">setTripleSliceCallback</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">cb</span><span class="tsd-signature-symbol">:</span> (<span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">positions</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">[</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">]</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span>) <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#settripleslicecallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Set a callback that fires when triple-slice crosshair indices change.</p>
+<div class="tsd-comment tsd-typography"><p>Set a callback that fires when the user moves the triple-slice crosshairs.
+The callback receives [x, y, z] slice positions, each from 0 to (N - 1) / N for an axis of N slices.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">cb</span>: (<span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">indices</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Vector3</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span>) <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span></li></ul></div>
+<li><span><span class="tsd-kind-parameter">cb</span>: (<span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">positions</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">[</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">]</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span>) <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L612">src/View3d.ts:612</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L620">src/View3d.ts:620</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="settriplesliceindex"><span>set<wbr/>Triple<wbr/>Slice<wbr/>Index</span><a href="#settriplesliceindex" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="settriplesliceposition"><span>set<wbr/>Triple<wbr/>Slice<wbr/>Position</span><a href="#settriplesliceposition" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="settriplesliceindex-1"><span class="tsd-kind-call-signature">setTripleSliceIndex</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">axis</span><span class="tsd-signature-symbol">:</span> <a href="../types/AxisName.html" class="tsd-signature-type tsd-kind-type-alias">AxisName</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">index</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#settriplesliceindex-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="settriplesliceposition-1"><span class="tsd-kind-call-signature">setTripleSlicePosition</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">axis</span><span class="tsd-signature-symbol">:</span> <a href="../types/AxisName.html" class="tsd-signature-type tsd-kind-type-alias">AxisName</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">position</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#settriplesliceposition-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Set a triple-slice index for a given axis.</p>
+<div class="tsd-comment tsd-typography"><p>Set the triple-slice position for a given axis.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">axis</span>: <a href="../types/AxisName.html" class="tsd-signature-type tsd-kind-type-alias">AxisName</a></span></li>
-<li><span><span class="tsd-kind-parameter">index</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
+<li><span><span class="tsd-kind-parameter">axis</span>: <a href="../types/AxisName.html" class="tsd-signature-type tsd-kind-type-alias">AxisName</a></span>
+<div class="tsd-comment tsd-typography"><p>&quot;x&quot;, &quot;y&quot;, or &quot;z&quot;</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">position</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>Position along the axis: zero-based slice i of N is i / N. Out-of-range values are clamped.</p>
+</div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L626">src/View3d.ts:626</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L640">src/View3d.ts:640</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setvolumechannelasmask"><span>set<wbr/>Volume<wbr/>Channel<wbr/>As<wbr/>Mask</span><a href="#setvolumechannelasmask" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1306,7 +1311,7 @@ TypeScript users should use the <code>ViewportCorner</code> enum. Otherwise, cor
 <li><span><span class="tsd-kind-parameter">maskChannelIndex</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L360">src/View3d.ts:360</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L361">src/View3d.ts:361</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setvolumechannelenabled"><span>set<wbr/>Volume<wbr/>Channel<wbr/>Enabled</span><a href="#setvolumechannelenabled" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1323,7 +1328,7 @@ TypeScript users should use the <code>ViewportCorner</code> enum. Otherwise, cor
 <li><span><span class="tsd-kind-parameter">enabled</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L950">src/View3d.ts:950</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L965">src/View3d.ts:965</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setvolumechanneloptions"><span>set<wbr/>Volume<wbr/>Channel<wbr/>Options</span><a href="#setvolumechanneloptions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1342,7 +1347,7 @@ TypeScript users should use the <code>ViewportCorner</code> enum. Otherwise, cor
 <li><span><span class="tsd-kind-parameter">options</span>: <span class="tsd-signature-type">VolumeChannelDisplayOptions</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L255">src/View3d.ts:255</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L256">src/View3d.ts:256</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setvolumedisplayoptions"><span>set<wbr/>Volume<wbr/>Display<wbr/>Options</span><a href="#setvolumedisplayoptions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1358,7 +1363,7 @@ TypeScript users should use the <code>ViewportCorner</code> enum. Otherwise, cor
 <li><span><span class="tsd-kind-parameter">options</span>: <span class="tsd-signature-type">VolumeDisplayOptions</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L265">src/View3d.ts:265</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L266">src/View3d.ts:266</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setvolumerendermode"><span>set<wbr/>Volume<wbr/>Render<wbr/>Mode</span><a href="#setvolumerendermode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1377,7 +1382,7 @@ from any other rendering algorithm.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L991">src/View3d.ts:991</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1006">src/View3d.ts:1006</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setvolumerotation"><span>set<wbr/>Volume<wbr/>Rotation</span><a href="#setvolumerotation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1391,7 +1396,7 @@ from any other rendering algorithm.</p>
 <li><span><span class="tsd-kind-parameter">eulerXYZ</span>: <span class="tsd-signature-symbol">[</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1045">src/View3d.ts:1045</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1060">src/View3d.ts:1060</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setvolumescale"><span>set<wbr/>Volume<wbr/>Scale</span><a href="#setvolumescale" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1405,7 +1410,7 @@ from any other rendering algorithm.</p>
 <li><span><span class="tsd-kind-parameter">xyz</span>: <span class="tsd-signature-symbol">[</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1050">src/View3d.ts:1050</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1065">src/View3d.ts:1065</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setvolumetranslation"><span>set<wbr/>Volume<wbr/>Translation</span><a href="#setvolumetranslation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1419,7 +1424,7 @@ from any other rendering algorithm.</p>
 <li><span><span class="tsd-kind-parameter">xyz</span>: <span class="tsd-signature-symbol">[</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L1035">src/View3d.ts:1035</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L1050">src/View3d.ts:1050</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setvoxelsize"><span>set<wbr/>Voxel<wbr/>Size</span><a href="#setvoxelsize" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1440,7 +1445,7 @@ from any other rendering algorithm.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L385">src/View3d.ts:385</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L386">src/View3d.ts:386</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setzslice"><span>set<wbr/>Z<wbr/>Slice</span><a href="#setzslice" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1454,7 +1459,7 @@ from any other rendering algorithm.</p>
 <li><span><span class="tsd-kind-parameter">slice</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L634">src/View3d.ts:634</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L649">src/View3d.ts:649</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="unsetimage"><span>unset<wbr/>Image</span><a href="#unsetimage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1463,7 +1468,7 @@ from any other rendering algorithm.</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <a href="VolumeDrawable.html" class="tsd-signature-type tsd-kind-class">VolumeDrawable</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L216">src/View3d.ts:216</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L217">src/View3d.ts:217</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updateactivechannels"><span>update<wbr/>Active<wbr/>Channels</span><a href="#updateactivechannels" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1478,7 +1483,7 @@ from any other rendering algorithm.</p>
 <li><span><span class="tsd-kind-parameter">_volume</span>: <a href="Volume.html" class="tsd-signature-type tsd-kind-class">Volume</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L828">src/View3d.ts:828</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L843">src/View3d.ts:843</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updatecamera"><span>update<wbr/>Camera</span><a href="#updatecamera" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1501,7 +1506,7 @@ from any other rendering algorithm.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L867">src/View3d.ts:867</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L882">src/View3d.ts:882</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updatechannelcolor"><span>update<wbr/>Channel<wbr/>Color</span><a href="#updatechannelcolor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1520,7 +1525,7 @@ from any other rendering algorithm.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L981">src/View3d.ts:981</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L996">src/View3d.ts:996</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updatechannelmaterial"><span>update<wbr/>Channel<wbr/>Material</span><a href="#updatechannelmaterial" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1546,7 +1551,7 @@ from any other rendering algorithm.</p>
 <li><span><span class="tsd-kind-parameter">glossiness</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L964">src/View3d.ts:964</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L979">src/View3d.ts:979</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updateclipregion"><span>update<wbr/>Clip<wbr/>Region</span><a href="#updateclipregion" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1579,7 +1584,7 @@ from any other rendering algorithm.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L884">src/View3d.ts:884</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L899">src/View3d.ts:899</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updatedensity"><span>update<wbr/>Density</span><a href="#updatedensity" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1597,7 +1602,7 @@ from any other rendering algorithm.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L788">src/View3d.ts:788</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L803">src/View3d.ts:803</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updateexposure"><span>update<wbr/>Exposure</span><a href="#updateexposure" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1614,7 +1619,7 @@ from any other rendering algorithm.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L855">src/View3d.ts:855</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L870">src/View3d.ts:870</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updatelights"><span>update<wbr/>Lights</span><a href="#updatelights" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1631,7 +1636,7 @@ from any other rendering algorithm.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L915">src/View3d.ts:915</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L930">src/View3d.ts:930</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updateluts"><span>update<wbr/>Luts</span><a href="#updateluts" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1646,7 +1651,7 @@ from any other rendering algorithm.</p>
 <li><span><span class="tsd-kind-parameter">_volume</span>: <a href="Volume.html" class="tsd-signature-type tsd-kind-class">Volume</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L837">src/View3d.ts:837</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L852">src/View3d.ts:852</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updatemaskalpha"><span>update<wbr/>Mask<wbr/>Alpha</span><a href="#updatemaskalpha" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1664,7 +1669,7 @@ from any other rendering algorithm.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L939">src/View3d.ts:939</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L954">src/View3d.ts:954</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updatematerial"><span>update<wbr/>Material</span><a href="#updatematerial" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1679,7 +1684,7 @@ from any other rendering algorithm.</p>
 <li><span><span class="tsd-kind-parameter">_volume</span>: <a href="Volume.html" class="tsd-signature-type tsd-kind-class">Volume</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L846">src/View3d.ts:846</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L861">src/View3d.ts:861</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updatepixelsamplingrate"><span>update<wbr/>Pixel<wbr/>Sampling<wbr/>Rate</span><a href="#updatepixelsamplingrate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1696,7 +1701,7 @@ from any other rendering algorithm.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L926">src/View3d.ts:926</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L941">src/View3d.ts:941</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updateshadingmethod"><span>update<wbr/>Shading<wbr/>Method</span><a href="#updateshadingmethod" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1714,7 +1719,7 @@ from any other rendering algorithm.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/e4694cdef68760c194d979bd9be28e900600e5c9/src/View3d.ts#L798">src/View3d.ts:798</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/AllenCell/vole-core/blob/c294040420b22c0cadf591673f9cd510734bc3a4/src/View3d.ts#L813">src/View3d.ts:813</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -1733,7 +1738,7 @@ from any other rendering algorithm.</p>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Constructors</summary>
 <div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
-<div><a href="#adddrawableobject"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Drawable<wbr/>Object</span></a><a href="#addeventlistener" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Event<wbr/>Listener</span></a><a href="#addlineobject"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Line<wbr/>Object</span></a><a href="#addvolume"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Volume</span></a><a href="#buildscene"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>build<wbr/>Scene</span></a><a href="#capture"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>capture</span></a><a href="#disablescrubindicator"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>disable<wbr/>Scrub<wbr/>Indicator</span></a><a href="#dispatchevent" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>dispatch<wbr/>Event</span></a><a href="#enablepicking"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>enable<wbr/>Picking</span></a><a href="#enablescrubindicator"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>enable<wbr/>Scrub<wbr/>Indicator</span></a><a href="#getcamerastate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Camera<wbr/>State</span></a><a href="#getcanvasdomelement"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Canvas<wbr/>DOM<wbr/>Element</span></a><a href="#getdomelement"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>DOM<wbr/>Element</span></a><a href="#gettriplesliceindices"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Triple<wbr/>Slice<wbr/>Indices</span></a><a href="#getviewprojectionmatrix"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>View<wbr/>Projection<wbr/>Matrix</span></a><a href="#handlekeydown"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>handle<wbr/>Keydown</span></a><a href="#hasdrawableobject"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Drawable<wbr/>Object</span></a><a href="#hasisosurface"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Isosurface</span></a><a href="#haslineobject"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Line<wbr/>Object</span></a><a href="#haswebgl2"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Web<wbr/>GL2</span></a><a href="#hittest"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>hit<wbr/>Test</span></a><a href="#onchangecontrols"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Change<wbr/>Controls</span></a><a href="#onendcontrols"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>End<wbr/>Controls</span></a><a href="#onstartcontrols"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Start<wbr/>Controls</span></a><a href="#onvolumechanneladded"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Volume<wbr/>Channel<wbr/>Added</span></a><a href="#onvolumechannelremoved"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Volume<wbr/>Channel<wbr/>Removed</span></a><a href="#onvolumedata"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Volume<wbr/>Data</span></a><a href="#onvolumeloaderror"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Volume<wbr/>Load<wbr/>Error</span></a><a href="#prerender"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>pre<wbr/>Render</span></a><a href="#redraw"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>redraw</span></a><a href="#removeallvolumes"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>All<wbr/>Volumes</span></a><a href="#removedrawableobject"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Drawable<wbr/>Object</span></a><a href="#removeeventlistener" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Event<wbr/>Listener</span></a><a href="#removeeventlisteners"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Event<wbr/>Listeners</span></a><a href="#removelineobject"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Line<wbr/>Object</span></a><a href="#removevolume"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Volume</span></a><a href="#resetcamera"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>reset<wbr/>Camera</span></a><a href="#resize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>resize</span></a><a href="#savechannelisosurface"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>save<wbr/>Channel<wbr/>Isosurface</span></a><a href="#setautorotate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Auto<wbr/>Rotate</span></a><a href="#setaxisclip"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Axis<wbr/>Clip</span></a><a href="#setaxisposition"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Axis<wbr/>Position</span></a><a href="#setbackgroundcolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Background<wbr/>Color</span></a><a href="#setboundingboxcolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Bounding<wbr/>Box<wbr/>Color</span></a><a href="#setcameramode"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Camera<wbr/>Mode</span></a><a href="#setcamerastate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Camera<wbr/>State</span></a><a href="#setchannelcolorizefeature"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Channel<wbr/>Colorize<wbr/>Feature</span></a><a href="#setflipvolume"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Flip<wbr/>Volume</span></a><a href="#setgamma"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Gamma</span></a><a href="#setimage"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Image</span></a><a href="#setinterpolationenabled"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Interpolation<wbr/>Enabled</span></a><a href="#setloaderrorhandler"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Load<wbr/>Error<wbr/>Handler</span></a><a href="#setlowresindicatorposition"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Low<wbr/>Res<wbr/>Indicator<wbr/>Position</span></a><a href="#setmaxprojectmode"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Max<wbr/>Project<wbr/>Mode</span></a><a href="#setonrendercallback"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>On<wbr/>Render<wbr/>Callback</span></a><a href="#setraystepsizes"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Ray<wbr/>Step<wbr/>Sizes</span></a><a href="#setrenderupdatelistener"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Render<wbr/>Update<wbr/>Listener</span></a><a href="#setscalebarposition"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Scale<wbr/>Bar<wbr/>Position</span></a><a href="#setscalelevelbias"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Scale<wbr/>Level<wbr/>Bias</span></a><a href="#setscaleunit"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Scale<wbr/>Unit</span></a><a href="#setselectedid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Selected<wbr/>ID</span></a><a href="#setselectedids"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Selected<wbr/>I<wbr/>Ds</span></a><a href="#setshowaxis"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Show<wbr/>Axis</span></a><a href="#setshowboundingbox"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Show<wbr/>Bounding<wbr/>Box</span></a><a href="#setshowscalebar"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Show<wbr/>Scale<wbr/>Bar</span></a><a href="#setshowtimestepindicator"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Show<wbr/>Timestep<wbr/>Indicator</span></a><a href="#settime"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Time</span></a><a href="#settimestepindicatorposition"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Timestep<wbr/>Indicator<wbr/>Position</span></a><a href="#settripleslicecallback"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Triple<wbr/>Slice<wbr/>Callback</span></a><a href="#settriplesliceindex"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Triple<wbr/>Slice<wbr/>Index</span></a><a href="#setvolumechannelasmask"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Channel<wbr/>As<wbr/>Mask</span></a><a href="#setvolumechannelenabled"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Channel<wbr/>Enabled</span></a><a href="#setvolumechanneloptions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Channel<wbr/>Options</span></a><a href="#setvolumedisplayoptions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Display<wbr/>Options</span></a><a href="#setvolumerendermode"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Render<wbr/>Mode</span></a><a href="#setvolumerotation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Rotation</span></a><a href="#setvolumescale"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Scale</span></a><a href="#setvolumetranslation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Translation</span></a><a href="#setvoxelsize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Voxel<wbr/>Size</span></a><a href="#setzslice"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Z<wbr/>Slice</span></a><a href="#unsetimage"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>unset<wbr/>Image</span></a><a href="#updateactivechannels"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Active<wbr/>Channels</span></a><a href="#updatecamera"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Camera</span></a><a href="#updatechannelcolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Channel<wbr/>Color</span></a><a href="#updatechannelmaterial"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Channel<wbr/>Material</span></a><a href="#updateclipregion"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Clip<wbr/>Region</span></a><a href="#updatedensity"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Density</span></a><a href="#updateexposure"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Exposure</span></a><a href="#updatelights"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Lights</span></a><a href="#updateluts"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Luts</span></a><a href="#updatemaskalpha"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Mask<wbr/>Alpha</span></a><a href="#updatematerial"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Material</span></a><a href="#updatepixelsamplingrate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Pixel<wbr/>Sampling<wbr/>Rate</span></a><a href="#updateshadingmethod"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Shading<wbr/>Method</span></a></div></details></div></details></div>
+<div><a href="#adddrawableobject"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Drawable<wbr/>Object</span></a><a href="#addeventlistener" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Event<wbr/>Listener</span></a><a href="#addlineobject"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Line<wbr/>Object</span></a><a href="#addvolume"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Volume</span></a><a href="#buildscene"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>build<wbr/>Scene</span></a><a href="#capture"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>capture</span></a><a href="#disablescrubindicator"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>disable<wbr/>Scrub<wbr/>Indicator</span></a><a href="#dispatchevent" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>dispatch<wbr/>Event</span></a><a href="#enablepicking"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>enable<wbr/>Picking</span></a><a href="#enablescrubindicator"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>enable<wbr/>Scrub<wbr/>Indicator</span></a><a href="#getcamerastate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Camera<wbr/>State</span></a><a href="#getcanvasdomelement"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Canvas<wbr/>DOM<wbr/>Element</span></a><a href="#getdomelement"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>DOM<wbr/>Element</span></a><a href="#gettripleslicepositions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Triple<wbr/>Slice<wbr/>Positions</span></a><a href="#getviewprojectionmatrix"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>View<wbr/>Projection<wbr/>Matrix</span></a><a href="#handlekeydown"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>handle<wbr/>Keydown</span></a><a href="#hasdrawableobject"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Drawable<wbr/>Object</span></a><a href="#hasisosurface"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Isosurface</span></a><a href="#haslineobject"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Line<wbr/>Object</span></a><a href="#haswebgl2"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Web<wbr/>GL2</span></a><a href="#hittest"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>hit<wbr/>Test</span></a><a href="#onchangecontrols"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Change<wbr/>Controls</span></a><a href="#onendcontrols"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>End<wbr/>Controls</span></a><a href="#onstartcontrols"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Start<wbr/>Controls</span></a><a href="#onvolumechanneladded"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Volume<wbr/>Channel<wbr/>Added</span></a><a href="#onvolumechannelremoved"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Volume<wbr/>Channel<wbr/>Removed</span></a><a href="#onvolumedata"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Volume<wbr/>Data</span></a><a href="#onvolumeloaderror"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Volume<wbr/>Load<wbr/>Error</span></a><a href="#prerender"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>pre<wbr/>Render</span></a><a href="#redraw"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>redraw</span></a><a href="#removeallvolumes"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>All<wbr/>Volumes</span></a><a href="#removedrawableobject"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Drawable<wbr/>Object</span></a><a href="#removeeventlistener" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Event<wbr/>Listener</span></a><a href="#removeeventlisteners"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Event<wbr/>Listeners</span></a><a href="#removelineobject"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Line<wbr/>Object</span></a><a href="#removevolume"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Volume</span></a><a href="#resetcamera"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>reset<wbr/>Camera</span></a><a href="#resize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>resize</span></a><a href="#savechannelisosurface"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>save<wbr/>Channel<wbr/>Isosurface</span></a><a href="#setautorotate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Auto<wbr/>Rotate</span></a><a href="#setaxisclip"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Axis<wbr/>Clip</span></a><a href="#setaxisposition"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Axis<wbr/>Position</span></a><a href="#setbackgroundcolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Background<wbr/>Color</span></a><a href="#setboundingboxcolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Bounding<wbr/>Box<wbr/>Color</span></a><a href="#setcameramode"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Camera<wbr/>Mode</span></a><a href="#setcamerastate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Camera<wbr/>State</span></a><a href="#setchannelcolorizefeature"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Channel<wbr/>Colorize<wbr/>Feature</span></a><a href="#setflipvolume"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Flip<wbr/>Volume</span></a><a href="#setgamma"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Gamma</span></a><a href="#setimage"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Image</span></a><a href="#setinterpolationenabled"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Interpolation<wbr/>Enabled</span></a><a href="#setloaderrorhandler"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Load<wbr/>Error<wbr/>Handler</span></a><a href="#setlowresindicatorposition"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Low<wbr/>Res<wbr/>Indicator<wbr/>Position</span></a><a href="#setmaxprojectmode"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Max<wbr/>Project<wbr/>Mode</span></a><a href="#setonrendercallback"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>On<wbr/>Render<wbr/>Callback</span></a><a href="#setraystepsizes"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Ray<wbr/>Step<wbr/>Sizes</span></a><a href="#setrenderupdatelistener"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Render<wbr/>Update<wbr/>Listener</span></a><a href="#setscalebarposition"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Scale<wbr/>Bar<wbr/>Position</span></a><a href="#setscalelevelbias"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Scale<wbr/>Level<wbr/>Bias</span></a><a href="#setscaleunit"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Scale<wbr/>Unit</span></a><a href="#setselectedid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Selected<wbr/>ID</span></a><a href="#setselectedids"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Selected<wbr/>I<wbr/>Ds</span></a><a href="#setshowaxis"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Show<wbr/>Axis</span></a><a href="#setshowboundingbox"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Show<wbr/>Bounding<wbr/>Box</span></a><a href="#setshowscalebar"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Show<wbr/>Scale<wbr/>Bar</span></a><a href="#setshowtimestepindicator"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Show<wbr/>Timestep<wbr/>Indicator</span></a><a href="#settime"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Time</span></a><a href="#settimestepindicatorposition"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Timestep<wbr/>Indicator<wbr/>Position</span></a><a href="#settripleslicecallback"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Triple<wbr/>Slice<wbr/>Callback</span></a><a href="#settriplesliceposition"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Triple<wbr/>Slice<wbr/>Position</span></a><a href="#setvolumechannelasmask"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Channel<wbr/>As<wbr/>Mask</span></a><a href="#setvolumechannelenabled"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Channel<wbr/>Enabled</span></a><a href="#setvolumechanneloptions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Channel<wbr/>Options</span></a><a href="#setvolumedisplayoptions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Display<wbr/>Options</span></a><a href="#setvolumerendermode"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Render<wbr/>Mode</span></a><a href="#setvolumerotation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Rotation</span></a><a href="#setvolumescale"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Scale</span></a><a href="#setvolumetranslation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Volume<wbr/>Translation</span></a><a href="#setvoxelsize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Voxel<wbr/>Size</span></a><a href="#setzslice"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Z<wbr/>Slice</span></a><a href="#unsetimage"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>unset<wbr/>Image</span></a><a href="#updateactivechannels"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Active<wbr/>Channels</span></a><a href="#updatecamera"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Camera</span></a><a href="#updatechannelcolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Channel<wbr/>Color</span></a><a href="#updatechannelmaterial"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Channel<wbr/>Material</span></a><a href="#updateclipregion"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Clip<wbr/>Region</span></a><a href="#updatedensity"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Density</span></a><a href="#updateexposure"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Exposure</span></a><a href="#updatelights"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Lights</span></a><a href="#updateluts"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Luts</span></a><a href="#updatemaskalpha"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Mask<wbr/>Alpha</span></a><a href="#updatematerial"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Material</span></a><a href="#updatepixelsamplingrate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Pixel<wbr/>Sampling<wbr/>Rate</span></a><a href="#updateshadingmethod"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Shading<wbr/>Method</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="../modules.html">@aics/vole-core</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
