@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { clampSliceIndex, constrainToAxis, formatNumber, getTimestamp } from "../utils/num_utils.js";
+import {
+  clampSliceIndex,
+  constrainToAxis,
+  formatNumber,
+  getTimestamp,
+  sliceIndexToPosition,
+  slicePositionToIndex,
+} from "../utils/num_utils.js";
 import { Axis } from "../types.js";
 
 describe("num_utils", () => {
@@ -192,6 +199,87 @@ describe("num_utils", () => {
       expect(clampSliceIndex(0, 1)).to.equal(0);
       expect(clampSliceIndex(5, 1)).to.equal(0);
       expect(clampSliceIndex(3, 0)).to.equal(0);
+    });
+  });
+
+  describe("slicePositionToIndex / sliceIndexToPosition", () => {
+    // Multiscale levels may resize any subset of axes by any factor, including down to a single voxel.
+    const AXIS_SIZES = [1824, 1248, 912, 609, 415, 42, 21, 13, 2, 1];
+    const POSITIONS = [0, 0.01, 0.1, 0.25, 0.5, 0.75, 0.99, 1];
+
+    it("always yields a valid integer index", () => {
+      for (const size of AXIS_SIZES) {
+        for (const p of POSITIONS) {
+          const index = slicePositionToIndex(p, size);
+          expect(Number.isInteger(index)).to.equal(true);
+          expect(index).to.be.at.least(0);
+          expect(index).to.be.at.most(size - 1);
+        }
+      }
+    });
+
+    it("preserves relative position to within one voxel at any level", () => {
+      for (const size of AXIS_SIZES) {
+        for (const p of POSITIONS) {
+          expect(Math.abs(slicePositionToIndex(p, size) - p * size)).to.be.at.most(1);
+        }
+      }
+    });
+
+    it("round-trips every index exactly", () => {
+      for (const size of AXIS_SIZES) {
+        for (let i = 0; i < size; i++) {
+          expect(slicePositionToIndex(sliceIndexToPosition(i, size), size)).to.equal(i);
+        }
+      }
+    });
+
+    it("clamps out-of-range positions to the first or last slice", () => {
+      // The valid range is [0, (N - 1) / N]; anything beyond it (including 1) overshoots and is clamped.
+      for (const size of AXIS_SIZES) {
+        expect(slicePositionToIndex(-0.5, size)).to.equal(0);
+        expect(slicePositionToIndex(1, size)).to.equal(size - 1);
+        expect(slicePositionToIndex(1.5, size)).to.equal(size - 1);
+      }
+    });
+
+    it("reports positions from 0 to (N - 1) / N, never reaching 1", () => {
+      // Asymmetric by design (see slicePositionToIndex). This matches vole-app's saved slider values.
+      for (const size of AXIS_SIZES) {
+        expect(sliceIndexToPosition(0, size)).to.equal(0);
+        expect(sliceIndexToPosition(size - 1, size)).to.equal((size - 1) / size);
+        for (let i = 0; i < size; i++) {
+          expect(sliceIndexToPosition(i, size)).to.be.below(1);
+        }
+      }
+      // e.g. with 100 slices, the last slice (index 99, shown as 100 by vole-app's slider) is position 0.99
+      expect(sliceIndexToPosition(99, 100)).to.equal(0.99);
+      expect(slicePositionToIndex(0.99, 100)).to.equal(99);
+    });
+
+    it("centers at two multiscale levels of a real dataset", () => {
+      // This pyramid halves x and y per level but holds z at 42
+      expect([1824, 1248, 42].map((s) => slicePositionToIndex(0.5, s))).to.eql([912, 624, 21]);
+      expect([456, 312, 42].map((s) => slicePositionToIndex(0.5, s))).to.eql([228, 156, 21]);
+    });
+
+    it("returns to the same slice after visiting a coarser level, when the position is held constant", () => {
+      // Level 0 sizes paired with level 2 sizes (a quarter, or unchanged for z) from the dataset above,
+      // plus sizes that don't divide evenly by 4
+      const LEVEL_PAIRS = [
+        [1824, 456],
+        [1248, 312],
+        [42, 42],
+        [1823, 455],
+        [13, 3],
+      ];
+      for (const [level0Size, level2Size] of LEVEL_PAIRS) {
+        const startIndex = level0Size - 2;
+        const position = sliceIndexToPosition(startIndex, level0Size);
+        const level2Index = slicePositionToIndex(position, level2Size);
+        expect(level2Index).to.be.within(0, level2Size - 1);
+        expect(slicePositionToIndex(position, level0Size)).to.equal(startIndex);
+      }
     });
   });
 });

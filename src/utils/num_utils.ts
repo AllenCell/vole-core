@@ -1,3 +1,5 @@
+import { Vector3 } from "three";
+
 import { parseTimeUnit, TimeUnit } from "../constants/time.js";
 import { Axis } from "../types.js";
 
@@ -239,6 +241,33 @@ export function constrainToAxis(
  */
 export function clampSliceIndex(index: number, axisSize: number): number {
   return Math.max(0, Math.min(Math.floor(index), axisSize - 1));
+}
+
+/**
+ * Converts a normalized slice position into a valid zero-based voxel index in `[0, axisSize - 1]` for an axis
+ * of the given size. Note that valid positions run from 0 to `(axisSize - 1) / axisSize`.
+ * Positions outside that range (including 1) are clamped to the first or last slice.
+ */
+export function slicePositionToIndex(position: number, axisSize: number): number {
+  return clampSliceIndex(Math.round(position * axisSize), axisSize);
+}
+
+/**
+ * Converts a zero-based voxel index in `[0, axisSize - 1]` along an axis of the given size into a normalized
+ * slice position `index / axisSize`. This results in values ranging from 0 to `(axisSize - 1) / axisSize`.
+ * Inverse of {@link slicePositionToIndex} for every valid index.
+ */
+export function sliceIndexToPosition(index: number, axisSize: number): number {
+  return axisSize > 0 ? index / axisSize : 0;
+}
+
+/** Applies {@link sliceIndexToPosition} to the x, y and z slice indices of a volume with the given dimensions. */
+export function sliceIndicesToPositions(indices: Vector3, volumeSize: Vector3): Vector3 {
+  return new Vector3(
+    sliceIndexToPosition(indices.x, volumeSize.x),
+    sliceIndexToPosition(indices.y, volumeSize.y),
+    sliceIndexToPosition(indices.z, volumeSize.z)
+  );
 }
 
 export function getDataRange(data: ArrayLike<number>): [number, number] {

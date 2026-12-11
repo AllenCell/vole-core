@@ -3,6 +3,7 @@ import type { Vector3 } from "three";
 import type { TripleSliceSource } from "./VolumeRenderImpl.js";
 import { Axis } from "./types.js";
 import type { TripleViewPanes } from "./types.js";
+import { sliceIndicesToPositions } from "./utils/num_utils.js";
 
 /** Minimal interface for the host panel that TripleSliceControls needs. */
 export interface TripleSliceHost {
@@ -20,7 +21,8 @@ export default class TripleSliceControls {
   private host: TripleSliceHost;
 
   source?: TripleSliceSource;
-  changeCallback?: (indices: Vector3) => void;
+  /** Called when the user moves the crosshairs, with slice positions along x, y and z (slice i of N is i / N). */
+  changeCallback?: (positions: Vector3) => void;
 
   private dragging = false;
   private dragPane?: "xy" | "yz" | "xz";
@@ -243,8 +245,15 @@ export default class TripleSliceControls {
         break;
     }
 
-    this.changeCallback?.(this.source.getIndices());
+    this.emitChange();
     this.host.redraw();
+  }
+
+  private emitChange(): void {
+    if (!this.changeCallback || !this.source) {
+      return;
+    }
+    this.changeCallback(sliceIndicesToPositions(this.source.getIndices(), this.source.getVolumeSize()));
   }
 
   private handleDrag(clientX: number, clientY: number, paneKey: "xy" | "yz" | "xz", axis: "u" | "v" | "both"): void {
@@ -288,7 +297,7 @@ export default class TripleSliceControls {
         break;
     }
 
-    this.changeCallback?.(this.source.getIndices());
+    this.emitChange();
     this.host.redraw();
   }
 }
