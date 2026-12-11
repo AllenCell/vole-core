@@ -17,11 +17,14 @@ import {
 import { unitNameToSymbol } from "../../loaders/VolumeLoaderUtils.js";
 import type { Chunk, LocalChunkId } from "../types.js";
 import type { NumberType, TypedArray } from "../../types.js";
-import type { TaskPool } from "../task_pool/task_pool.js";
-import { withWorkerCodec } from "./ome_zarr/with_threaded_codecs.js";
+import { taskHandle, type TaskPool } from "../task_pool/task_pool.js";
+import type { zarrGetTask as zarrGetTaskType } from "./ome_zarr/zarr_fetch_worker.js";
+// import { withWorkerCodec } from "./ome_zarr/with_threaded_codecs.js";
 
 const PLACEHOLDER_NAME = "zarr source";
 const PLACEHOLDER_SCENE_INDEX = 0;
+
+const zarrGetTask = taskHandle<typeof zarrGetTaskType>("zarrGet");
 
 export class OMEZarrSource implements ChunkSource {
   // Magic number that makes `getSourceChannelMeta` (below) work.
@@ -33,11 +36,13 @@ export class OMEZarrSource implements ChunkSource {
     public readonly scaleLevels: zarr.Array<NumberType>[],
     public readonly multiscaleMetadata: OMEMultiscale,
     public readonly omeroMetadata: OmeroTransitionalMetadata | undefined,
-    public readonly axesTCZYX: [number, number, number, number, number]
+    public readonly axesTCZYX: [number, number, number, number, number],
+    private pool?: TaskPool
   ) {}
 
-  static async new(url: string, options?: { pool?: TaskPool }): Promise<OMEZarrSource> {
-    const store = zarr.extendStore(new zarr.FetchStore(url), (s) => withWorkerCodec(s, { pool: options?.pool }));
+  static async create(url: string, options?: { pool?: TaskPool }): Promise<OMEZarrSource> {
+    // const store = zarr.extendStore(new zarr.FetchStore(url), (s) => withWorkerCodec(s, { pool: options?.pool }));
+    const store = new zarr.FetchStore(url);
     const root = zarr.root(store);
 
     const group = await zarr.open(root, { kind: "group" });
@@ -54,7 +59,7 @@ export class OMEZarrSource implements ChunkSource {
     );
     const scaleLevels = (await Promise.all(scaleLevelPromises)) as zarr.Array<NumberType>[];
     const axesTCZYX = remapAxesToTCZYX(multiscaleMetadata.axes);
-    return new OMEZarrSource(scaleLevels, multiscaleMetadata, omero, axesTCZYX);
+    return new OMEZarrSource(scaleLevels, multiscaleMetadata, omero, axesTCZYX, options?.pool);
   }
 
   private getUnitSymbols(): [string, string] {
@@ -154,14 +159,21 @@ export class OMEZarrSource implements ChunkSource {
     const majorLength = cMinor ? chunksT : chunksC;
 
     const coords = orderByDimension(key.tczyx, this.axesTCZYX);
-    const { data } = await multiscale.getChunk(coords, { signal: options?.signal });
+    let chunk: TypedArray;
+    if (this.pool !== undefined) {
+      const url = (multiscale.store as zarr.FetchStore).url;
+      chunk = (await this.pool.runTask(zarrGetTask, url.toString(), multiscale.path, coords)) as TypedArray;
+    } else {
+      const { data } = await multiscale.getChunk(coords, { signal: options?.signal });
+      chunk = data as TypedArray;
+    }
 
-    const chunkLength = data.length / chunkCount;
+    const chunkLength = chunk.length / chunkCount;
     const result: Chunk[] = [];
 
     for (let i = 0; i < chunkCount; i++) {
       const chunkStart = i * chunkLength;
-      const subarray = (data as TypedArray).slice(chunkStart, chunkStart + chunkLength);
+      const subarray = (chunk as TypedArray).slice(chunkStart, chunkStart + chunkLength);
       const offsetMinor = Math.floor(i / majorLength);
       const offsetMajor = i % majorLength;
       const [idT, idC] = cMinor ? [tMin + offsetMajor, cMin + offsetMinor] : [tMin + offsetMinor, cMin + offsetMajor];

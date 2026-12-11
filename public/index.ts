@@ -928,7 +928,7 @@ function shuffle<T>(arr: T[]): T[] {
 async function testDataManager() {
   const pool = new TaskPool(new URL("./test_worker.js", import.meta.url));
   const dataManager = new DataManager(new ThreeInterface());
-  const zarrSource = await OMEZarrSource.new(
+  const zarrSource = await OMEZarrSource.create(
     // "https://animatedcell-test-data.s3.us-west-2.amazonaws.com/variance/1.zarr"
     "https://vast-files.int.allencell.org/users/alex.khang/repos/bioio_conversion/H2B_640_CAAX_488_20250904_flat_colony_1.ome.zarr/",
     { pool }
