@@ -82,7 +82,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
   private tweakpane: Pane | null;
 
   // Triple slice state
-  private tripleSliceCallback?: (positions: Vector3) => void;
+  private tripleSliceCallback?: (positions: [number, number, number]) => void;
 
   /**
    * @param {Object} options Optional options.
@@ -594,7 +594,9 @@ export class View3d extends EventDispatcher<View3dEvents> {
     if (mode.toUpperCase() === "TRIPLE" && this.image) {
       const source = this.image.getTripleSliceSource();
       this.canvas3d.setTripleSliceSource(source);
-      this.canvas3d.setTripleSliceChangeCallback((positions) => this.tripleSliceCallback?.(positions));
+      this.canvas3d.setTripleSliceChangeCallback((positions) =>
+        this.tripleSliceCallback?.([positions.x, positions.y, positions.z])
+      );
     } else {
       this.canvas3d.setTripleSliceSource(undefined);
       this.canvas3d.setTripleSliceChangeCallback(undefined);
@@ -613,19 +615,21 @@ export class View3d extends EventDispatcher<View3dEvents> {
 
   /**
    * Set a callback that fires when the user moves the triple-slice crosshairs.
-   * The callback receives the slice positions along x, y and z, each from 0 to (N - 1) / N for an axis of N slices.
+   * The callback receives [x, y, z] slice positions, each from 0 to (N - 1) / N for an axis of N slices.
    */
-  setTripleSliceCallback(cb: ((positions: Vector3) => void) | null): void {
+  setTripleSliceCallback(cb: ((positions: [number, number, number]) => void) | null): void {
     this.tripleSliceCallback = cb ?? undefined;
   }
 
   /**
-   * Get the current triple-slice positions along x, y and z, each from 0 to (N - 1) / N for an axis of N slices.
+   * Get the current triple-slice positions as [x, y, z], each from 0 to (N - 1) / N for an axis of N slices.
    */
-  getTripleSlicePositions(): Vector3 | undefined {
-    return this.image
-      ? sliceIndicesToPositions(this.image.tripleSliceIndices, this.image.volume.imageInfo.volumeSize)
-      : undefined;
+  getTripleSlicePositions(): [number, number, number] | undefined {
+    if (!this.image) {
+      return undefined;
+    }
+    const positions = sliceIndicesToPositions(this.image.tripleSliceIndices, this.image.volume.imageInfo.volumeSize);
+    return [positions.x, positions.y, positions.z];
   }
 
   /**
