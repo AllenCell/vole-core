@@ -346,13 +346,18 @@ export default class VolumeDrawable {
     if (
       this.settings.bounds.bmax[axis] === maxval &&
       this.settings.bounds.bmin[axis] === minval &&
+      this.settings.viewAxis === axis &&
       this.settings.isOrtho === (isOrthoAxis || false)
     ) {
       return;
     }
+    // TODO: setAxisClip is often used in 3D mode to set clipping bounds, and
+    // therefore may not need to set viewAxis (which is only used in slice
+    // modes).
     this.settings.bounds.bmax[axis] = maxval;
     this.settings.bounds.bmin[axis] = minval;
     this.settings.isOrtho = isOrthoAxis || false;
+    this.settings.viewAxis = axis;
 
     // Configure mesh volume when in an orthographic axis alignment
     if (this.renderMode !== RenderMode.PATHTRACE) {
