@@ -192,15 +192,15 @@ export function getTimestamp(timeIndex: number, totalIndices: number, timeScale:
 
   // Otherwise, represents a timestamp.
   const timeUnit = parseTimeUnit(unit);
-  timeIndex = timeIndex * timeScale;
-  totalIndices = (totalIndices - 1) * timeScale;
+  const scaledTime = timeIndex * timeScale;
+  const scaledMaxTime = (totalIndices - 1) * timeScale;
 
   if (timeUnit === undefined) {
-    return `${formatNumber(timeIndex)} / ${formatNumber(totalIndices)} ${unit}`.trim();
+    return `${formatNumber(scaledTime)} / ${formatNumber(scaledMaxTime)} ${unit}`.trim();
   }
 
-  const timeMs = timeToMilliseconds(timeIndex, timeUnit);
-  const totalMs = timeToMilliseconds(totalIndices, timeUnit);
+  const timeMs = timeToMilliseconds(scaledTime, timeUnit);
+  const totalMs = timeToMilliseconds(scaledMaxTime, timeUnit);
 
   // Toggle each unit based on the total time and the provided timeUnit.
   // Exploit an enum property where TimeUnit.Milliseconds < TimeUnit.Second < TimeUnit.Minute ... etc.
