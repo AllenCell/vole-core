@@ -150,14 +150,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
   private updateTimestepIndicator(volume: Volume): void {
     const { times, timeScale, timeUnit } = volume.imageInfo;
     const currentTime = volume.loadSpec.time;
-    const isRawTimeIndex = timeScale === 1 && timeUnit === "";
-    if (isRawTimeIndex) {
-      // Use 1-based indexing for raw time index
-      this.canvas3d.updateTimestepIndicator(currentTime + 1, times, timeUnit);
-    } else {
-      // Use 0-based indexing when showing time duration
-      this.canvas3d.updateTimestepIndicator(currentTime * timeScale, (times - 1) * timeScale, timeUnit);
-    }
+    this.canvas3d.updateTimestepIndicator(currentTime, times, timeScale, timeUnit);
   }
 
   /**

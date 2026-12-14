@@ -163,28 +163,44 @@ function formatTimestamp(
 }
 
 /**
- * Gets a timestamp formatted as `{time} / {total} {unit}`. If `unit` is a recognized
- * time unit, the timestamp will be formatted as a `d:hh:mm:ss.ms` string.
+ * Gets a timestamp formatted as `{time} / {total} {unit}`. If `unit` is a
+ * recognized time unit, the timestamp will be formatted as a `d:hh:mm:ss.ms`
+ * string.
  *
- * @param time Current time, in specified units.
- * @param total Total time, in specified units.
+ * @param timeIndex Current time step index, as a 0-based integer.
+ * @param totalIndices Total number of time steps (integer).
+ * @param timeScale The scale of the time steps, in the specified unit. 1 time
+ * step index corresponds to `timeScale` units of time.
  * @param unit The unit of time.
  * @returns A formatted timestamp string.
- * - If `unit` is not recognized, the timestamp will be formatted as `{time} / {total} {unit}`,
- * where `time` and `total` are formatted with significant digits as needed.
- * - If `unit` is recognized, the timestamp will be formatted as `d:hh:mm:ss.ms`, specifying
- * the most significant unit based on the total time, and the least significant unit with
- * `unit`. See `parseTimeUnit()` for recognized time units.
+ * - If `unit` is an empty string and `timeScale` is 1, the timestamp will be
+ *   shown as a slice total `{time + 1} / {total} slice`, using 1-based indexing
+ *   for the current time step.
+ * - If `unit` is not recognized, the timestamp will be formatted as `{time} /
+ *   {total} {unit}`, where `time` and `total` are scaled by timeScale and
+ *   formatted with significant digits as needed.
+ * - If `unit` is recognized, the timestamp will be formatted as
+ *   `d:hh:mm:ss.ms`, specifying the most significant unit based on the total
+ *   time, and the least significant unit with `unit`. See `parseTimeUnit()` for
+ *   recognized time units.
  */
-export function getTimestamp(time: number, total: number, unit: string): string {
-  const timeUnit = parseTimeUnit(unit);
-
-  if (timeUnit === undefined) {
-    return `${formatNumber(time)} / ${formatNumber(total)} ${unit}`;
+export function getTimestamp(timeIndex: number, totalIndices: number, timeScale: number, unit: string): string {
+  if (unit === "" && timeScale === 1) {
+    // Represents a slice; use 1-based indexing
+    return `${timeIndex + 1} / ${totalIndices}`;
   }
 
-  const timeMs = timeToMilliseconds(time, timeUnit);
-  const totalMs = timeToMilliseconds(total, timeUnit);
+  // Otherwise, represents a timestamp.
+  const timeUnit = parseTimeUnit(unit);
+  timeIndex = timeIndex * timeScale;
+  totalIndices = (totalIndices - 1) * timeScale;
+
+  if (timeUnit === undefined) {
+    return `${formatNumber(timeIndex)} / ${formatNumber(totalIndices)} ${unit}`.trim();
+  }
+
+  const timeMs = timeToMilliseconds(timeIndex, timeUnit);
+  const totalMs = timeToMilliseconds(totalIndices, timeUnit);
 
   // Toggle each unit based on the total time and the provided timeUnit.
   // Exploit an enum property where TimeUnit.Milliseconds < TimeUnit.Second < TimeUnit.Minute ... etc.
