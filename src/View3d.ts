@@ -262,7 +262,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
     this.renderListener = callback === null ? undefined : callback;
   }
 
-  unsetImage(): VolumeDrawable | undefined {
+  private unsetImage(): VolumeDrawable | undefined {
     if (this.image) {
       this.canvas3d.removeControlHandlers();
       this.canvas3d.animateFuncs = [];
@@ -511,7 +511,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
   }
 
   // Add a new volume image to the viewer.  The viewer currently only supports a single image at a time, and will return any prior existing image.
-  setImage(img: VolumeDrawable): VolumeDrawable | undefined {
+  private setImage(img: VolumeDrawable): VolumeDrawable | undefined {
     const oldImage = this.unsetImage();
 
     this.image = img;

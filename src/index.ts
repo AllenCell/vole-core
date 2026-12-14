@@ -1,6 +1,5 @@
 import { RENDERMODE_PATHTRACE, RENDERMODE_RAYMARCH, View3d, type View3dEvents } from "./View3d.js";
 import Volume, { type VolumeEvents } from "./Volume.js";
-import VolumeDrawable from "./VolumeDrawable.js";
 import Channel from "./Channel.js";
 import VolumeMaker from "./VolumeMaker.js";
 import VolumeCache from "./VolumeCache.js";
@@ -48,7 +47,6 @@ export {
   type View3dEvents,
   Volume,
   type VolumeEvents,
-  VolumeDrawable,
   LoadSpec,
   VolumeMaker,
   VolumeCache,
