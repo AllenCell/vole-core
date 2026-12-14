@@ -714,10 +714,6 @@ export class View3d extends EventDispatcher<View3dEvents> {
     this.canvas3d.redraw();
   }
 
-  private isValidZSlice(volume: Volume, slice: number): boolean {
-    return this.image?.isZSliceValid(volume, slice) ?? false;
-  }
-
   /**
    * Sets the current Z-slice when in the XY view mode.
    * @param volume Volume to slice along the z-axis.
@@ -727,7 +723,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
    * @returns true if the Z-slice was successfully set, false otherwise.
    */
   setZSlice(volume: Volume, slice: number): boolean {
-    if (!this.isValidZSlice(volume, slice) || !this.image) {
+    if (!this.image?.isZSliceValid(volume, slice) || !this.image) {
       return false;
     }
     this.image.setZSlice(slice);
@@ -745,7 +741,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
    * @returns true once the Z-slice was successfully loaded, false otherwise.
    */
   async setZSliceIndex(volume: Volume, slice: number): Promise<boolean> {
-    if (!this.isValidZSlice(volume, slice) || !this.image) {
+    if (!this.image?.isZSliceValid(volume, slice) || !this.image) {
       return false;
     }
     await this.image.setZSlice(slice);
@@ -768,7 +764,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
     }
     const size = this.image.volume.imageInfo.volumeSize.z;
     const slice = slicePositionToIndex(position, size);
-    if (!this.isValidZSlice(volume, slice)) {
+    if (!this.image?.isZSliceValid(volume, slice)) {
       return false;
     }
     await this.image.setZSlice(slice);
