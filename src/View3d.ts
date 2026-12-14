@@ -714,16 +714,66 @@ export class View3d extends EventDispatcher<View3dEvents> {
     this.canvas3d.redraw();
   }
 
-  isValidZSlice(volume: Volume, slice: number): boolean {
+  private isValidZSlice(volume: Volume, slice: number): boolean {
     return this.image?.isZSliceValid(volume, slice) ?? false;
   }
 
-  async setZSlice(volume: Volume, slice: number): Promise<void> {
+  /**
+   * Sets the current Z-slice when in the XY view mode.
+   * @param volume Volume to slice along the z-axis.
+   * @param slice Integer slice index along the z-axis.
+   * @deprecated Will be removed in a future major version; replace with
+   * `setZSliceIndex`.
+   * @returns true if the Z-slice was successfully set, false otherwise.
+   */
+  setZSlice(volume: Volume, slice: number): boolean {
     if (!this.isValidZSlice(volume, slice) || !this.image) {
-      return;
+      return false;
+    }
+    this.image.setZSlice(slice);
+    this.canvas3d.redraw();
+    return true;
+  }
+
+  /**
+   * Sets the current Z-slice by index when in the XY view mode.
+   *
+   * See {@link setZSlicePosition} to set the Z-slice by relative position
+   * instead.
+   * @param volume Volume to slice along the z-axis.
+   * @param slice Integer slice index along the z-axis.
+   * @returns true once the Z-slice was successfully loaded, false otherwise.
+   */
+  async setZSliceIndex(volume: Volume, slice: number): Promise<boolean> {
+    if (!this.isValidZSlice(volume, slice) || !this.image) {
+      return false;
     }
     await this.image.setZSlice(slice);
     this.canvas3d.redraw();
+    return true;
+  }
+
+  /**
+   * Sets the current Z-slice by relative position when in the XY view mode.
+   *
+   * See {@link setZSliceIndex} to set the Z-slice by index instead.
+   * @param volume Volume to slice along the z-axis.
+   * @param position Position along the z-axis: zero-based slice i of N is `i /
+   * N`. Out-of-range values are clamped.
+   * @returns true once the Z-slice was successfully loaded, false otherwise.
+   */
+  async setZSlicePosition(volume: Volume, position: number): Promise<boolean> {
+    if (!this.image) {
+      return false;
+    }
+    const size = this.image.volume.imageInfo.volumeSize.z;
+    const slice = slicePositionToIndex(position, size);
+    if (!this.isValidZSlice(volume, slice)) {
+      return false;
+    }
+    await this.image.setZSlice(slice);
+    this.canvas3d.redraw();
+    return true;
   }
 
   /**

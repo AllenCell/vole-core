@@ -886,7 +886,7 @@ export default class VolumeDrawable {
         subregion: { min: [0, 0, sliceLowerBound], max: [1, 1, sliceUpperBound] },
       });
     } else {
-      // For non-XY slice views, we need the full volume loaded
+      // For ALL other views, we need the full volume loaded
       return this.volume.updateRequiredData({
         subregion: { min: [0, 0, 0], max: [1, 1, 1] },
       });
