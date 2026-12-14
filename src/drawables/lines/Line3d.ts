@@ -170,10 +170,11 @@ export default class Line3d extends BaseDrawableMeshObject {
       throw new Error(`colors length of ${colors.length} is not a multiple of 3 (triplets of RGB values)`);
     }
     const newBufferSize = Math.max(positions.length, colors ? colors.length : 0);
-    // If buffer size is too small, dispose of the old geometry and create a new
-    // one with the larger size.
+    // Dispose of the old geometry to clear the existing buffers and internal
+    // state; will be reinitialized by `setPositions` and `setColors`.
+    this.lineMesh.geometry.dispose();
+    // If buffer size is too small, create a new one with the larger size.
     if (newBufferSize > this.bufferSize) {
-      this.lineMesh.geometry.dispose();
       this.lineMesh.geometry = new LineSegmentsGeometry();
       this.bufferSize = newBufferSize;
     }
