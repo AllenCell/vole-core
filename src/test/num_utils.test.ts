@@ -89,6 +89,7 @@ describe("num_utils", () => {
     it("shows seconds if total time is > 1000 ms", () => {
       expect(getTimestamp(0, 1001, 1, "ms")).to.equal("0.000 / 1.000 s");
       expect(getTimestamp(999, 1001, 1, "ms")).to.equal("0.999 / 1.000 s");
+      expect(getTimestamp(1000, 1001, 1, "ms")).to.equal("1.000 / 1.000 s");
       expect(getTimestamp(1, 4501, 1, "ms")).to.equal("0.001 / 4.500 s");
     });
 
