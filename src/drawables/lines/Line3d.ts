@@ -24,7 +24,7 @@ export default class Line3d extends BaseDrawableMeshObject {
     this.colorRampTexture = null;
 
     const geometry = new LineSegmentsGeometry();
-    geometry.setPositions(new Float32Array(0));
+    geometry.setPositions(new Float32Array(6));
     this.lineMaterial = new SubrangeLineMaterial({ color: "#fff", linewidth: 2, worldUnits: false });
     this.lineMesh = new LineSegments2(geometry, this.lineMaterial);
 
@@ -162,11 +162,10 @@ export default class Line3d extends BaseDrawableMeshObject {
         `positions length of ${positions.length} is not a multiple of 6 (pairs of two 3-dimensional coordinates)`
       );
     }
-    if (colors.length % 3 !== 0) {
-      throw new Error(`colors length of ${colors.length} is not a multiple of 3 (triplets of RGB values)`);
-    }
     if (positions.length !== colors.length) {
-      throw new Error(`colors length of ${colors.length} does not match positions length of ${positions.length}.`);
+      throw new Error(
+        `colors length of ${colors.length} does not match positions length of ${positions.length}. Each vertex must have a corresponding RGB color triplet.`
+      );
     }
     // Reuse the geometry. Dispose is called to clear an internal flag that
     // limits the instance count to whatever the last `setPositions` size was.
