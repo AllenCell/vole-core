@@ -6,15 +6,12 @@ import { MESH_NO_PICK_OCCLUSION_LAYER, OVERLAY_LAYER } from "../../ThreeJsPanel.
 import BaseDrawableMeshObject from "../BaseDrawableMeshObject.js";
 import SubrangeLineMaterial from "./SubrangeLineMaterial.js";
 
-const DEFAULT_VERTEX_BUFFER_SIZE = 1020;
-
 /**
  * Simple wrapper for a 3D line segments object, with controls for vertex data,
  * color, width, and segments visible.
  */
 export default class Line3d extends BaseDrawableMeshObject {
   private lineMesh: LineSegments2;
-  private bufferSize: number;
   private lineMaterial: SubrangeLineMaterial;
   private useVertexColors: boolean;
   private useColorRamp: boolean;
@@ -22,13 +19,12 @@ export default class Line3d extends BaseDrawableMeshObject {
 
   constructor() {
     super();
-    this.bufferSize = DEFAULT_VERTEX_BUFFER_SIZE;
     this.useVertexColors = false;
     this.useColorRamp = false;
     this.colorRampTexture = null;
 
     const geometry = new LineSegmentsGeometry();
-    geometry.setPositions(new Float32Array(this.bufferSize));
+    geometry.setPositions(new Float32Array(6));
     this.lineMaterial = new SubrangeLineMaterial({ color: "#fff", linewidth: 2, worldUnits: false });
     this.lineMesh = new LineSegments2(geometry, this.lineMaterial);
 
@@ -158,29 +154,28 @@ export default class Line3d extends BaseDrawableMeshObject {
    * @param colors A Float32Array of RGB values in the [0, 1] range, where each
    * triplet corresponds to a vertex color.
    * @throws {Error} If `positions` length is not a multiple of 6 or if `colors`
-   * length is not a multiple of 3.
+   * length is not equal to `positions.length`.
    */
-  setLineVertexData(positions: Float32Array, colors?: Float32Array): void {
+  setLineVertexData(positions: Float32Array, colors: Float32Array): void {
     if (positions.length % 6 !== 0) {
       throw new Error(
         `positions length of ${positions.length} is not a multiple of 6 (pairs of two 3-dimensional coordinates)`
       );
     }
-    if (colors !== undefined && colors.length % 3 !== 0) {
-      throw new Error(`colors length of ${colors.length} is not a multiple of 3 (triplets of RGB values)`);
+    if (positions.length !== colors.length) {
+      throw new Error(
+        `colors length of ${colors.length} does not match positions length of ${positions.length}. Each vertex must have a corresponding RGB color triplet.`
+      );
     }
-    const newBufferSize = Math.max(positions.length, colors ? colors.length : 0);
-    // If buffer size is too small, dispose of the old geometry and create a new
-    // one with the larger size.
-    if (newBufferSize > this.bufferSize) {
-      this.lineMesh.geometry.dispose();
-      this.lineMesh.geometry = new LineSegmentsGeometry();
-      this.bufferSize = newBufferSize;
-    }
+    // Reuse the geometry. Dispose is called to clear an internal flag that
+    // limits the instance count to whatever the last `setPositions` size was.
+    // This frees GPU resources without invalidating the object; geometry will
+    // be reinitialized by `setPositions` and `setColors`.
+    // TODO: Set the buffer attributes directly on lineMesh.geometry and flag as
+    // needing updates instead of having to dispose + reinitialize every time?
+    this.lineMesh.geometry.dispose();
     this.lineMesh.geometry.setPositions(positions);
-    if (colors) {
-      this.lineMesh.geometry.setColors(colors);
-    }
+    this.lineMesh.geometry.setColors(colors);
   }
 
   /**
