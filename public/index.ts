@@ -1014,7 +1014,8 @@ function goToFrame(targetFrame: number): boolean {
 }
 
 function goToZSlice(slice: number): boolean {
-  if (view3D.setZSlice(myState.volume, slice)) {
+  if (slice >= 0 && myState.volume.imageInfo.volumeSize.z > slice) {
+    view3D.setZSliceIndex(myState.volume, slice);
     const zSlider = document.getElementById("zSlider") as HTMLInputElement;
     const zInput = document.getElementById("zValue") as HTMLInputElement;
     zInput.value = `${slice}`;

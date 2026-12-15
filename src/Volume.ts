@@ -541,4 +541,8 @@ export default class Volume extends EventDispatcher<VolumeEvents> {
     const m = 1.0 / Math.max(this.physicalSize.x, Math.max(this.physicalSize.y, this.physicalSize.z));
     return new Vector3().fromArray(xyz).multiply(this.physicalPixelSize).multiplyScalar(m).toArray();
   }
+
+  public isValidZSlice(slice: number): boolean {
+    return slice >= 0 && slice < this.imageInfo.volumeSize.z;
+  }
 }

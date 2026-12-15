@@ -67,7 +67,6 @@ export default class TripleSliceVolume implements VolumeRenderImpl, TripleSliceS
 
     const xySlice = new Atlas2DSlice(volume, projectionSettings.clone());
     xySlice.setViewAxis(Axis.Z);
-    xySlice.setRequireFullVolume(true);
 
     const yzSlice = new Atlas2DSlice(volume, projectionSettings.clone());
     yzSlice.setViewAxis(Axis.X);
