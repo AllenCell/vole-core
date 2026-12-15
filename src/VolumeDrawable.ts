@@ -352,6 +352,10 @@ export default class VolumeDrawable {
     }
     this.settings.bounds.bmax[axis] = maxval;
     this.settings.bounds.bmin[axis] = minval;
+    // TODO: setAxisClip is often used in 3D mode to set clipping bounds, and
+    // therefore may not need to set viewAxis (which is only used in slice
+    // modes).
+    this.settings.viewAxis = axis;
     this.settings.isOrtho = isOrthoAxis || false;
 
     // Configure mesh volume when in an orthographic axis alignment
@@ -886,7 +890,7 @@ export default class VolumeDrawable {
         subregion: { min: [0, 0, sliceLowerBound], max: [1, 1, sliceUpperBound] },
       });
     } else {
-      // For non-XY slice views, we need the full volume loaded
+      // For ALL other views, we need the full volume loaded
       return this.volume.updateRequiredData({
         subregion: { min: [0, 0, 0], max: [1, 1, 1] },
       });
@@ -1028,13 +1032,8 @@ export default class VolumeDrawable {
       .on("change", ({ value }) => this.setRayStepSizes(undefined, value));
   }
 
-  isZSliceValid(volume: Volume, slice: number): boolean {
-    const sizeZ = volume.imageInfo.volumeSize.z;
-    return slice < sizeZ && slice >= 0;
-  }
-
   async setZSlice(slice: number): Promise<void> {
-    if (!this.isZSliceValid(this.volume, slice)) {
+    if (!this.volume.isValidZSlice(slice)) {
       return;
     }
     this.settings.sliceIndex = slice;
@@ -1047,7 +1046,6 @@ export default class VolumeDrawable {
     }
     this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI);
     this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI);
-    return;
   }
 
   /**
