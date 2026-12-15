@@ -1056,7 +1056,6 @@ export default class VolumeDrawable {
     }
     this.volumeRendering.updateSettings(this.settings, SettingsFlags.ROI);
     this.pickRendering?.updateSettings(this.settings, SettingsFlags.ROI);
-    return;
   }
 
   /**

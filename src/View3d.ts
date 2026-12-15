@@ -732,7 +732,9 @@ export class View3d extends EventDispatcher<View3dEvents> {
   }
 
   /**
-   * Sets the current Z-slice by index when in the XY view mode.
+   * Sets the current Z-slice by index when in the XY view mode. Must be in the
+   * range [0, N - 1], where N is the number of slices in the Z-axis for the
+   * volume (`volume.imageInfo.volumeSize.z`).
    *
    * See {@link setZSlicePosition} to set the Z-slice by relative position
    * instead.
@@ -750,12 +752,13 @@ export class View3d extends EventDispatcher<View3dEvents> {
   }
 
   /**
-   * Sets the current Z-slice by relative position when in the XY view mode.
+   * Sets the current Z-slice by normalized position when in the XY view mode.
    *
    * See {@link setZSliceIndex} to set the Z-slice by index instead.
    * @param volume Volume to slice along the z-axis.
-   * @param position Position along the z-axis: zero-based slice i of N is `i /
-   * N`. Out-of-range values are clamped.
+   * @param position Position along the z-axis, in a [0, 1] range. For any
+   * 0-based slice `i` of `N` slices, its position is `i / N`. Out-of-range
+   * values are clamped.
    * @returns true once the Z-slice was successfully loaded, false otherwise.
    */
   async setZSlicePosition(volume: Volume, position: number): Promise<boolean> {
