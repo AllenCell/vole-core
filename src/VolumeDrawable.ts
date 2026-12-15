@@ -205,6 +205,10 @@ export default class VolumeDrawable {
       this.setMaskAlpha(options.maskAlpha);
     }
     if (options.clipBounds !== undefined) {
+      this.settings.bounds = {
+        bmin: new Vector3(options.clipBounds[0], options.clipBounds[2], options.clipBounds[4]),
+        bmax: new Vector3(options.clipBounds[1], options.clipBounds[3], options.clipBounds[5]),
+      };
       // note: dropping isOrthoAxis argument
       this.setAxisClip(Axis.X, options.clipBounds[0], options.clipBounds[1]);
       this.setAxisClip(Axis.Y, options.clipBounds[2], options.clipBounds[3]);
@@ -346,6 +350,7 @@ export default class VolumeDrawable {
     if (
       this.settings.bounds.bmax[axis] === maxval &&
       this.settings.bounds.bmin[axis] === minval &&
+      this.settings.viewAxis === axis &&
       this.settings.isOrtho === (isOrthoAxis || false)
     ) {
       return;
