@@ -76,41 +76,60 @@ describe("num_utils", () => {
 
   describe("getTimestamp", () => {
     it("shows only milliseconds if total time units < 1000 ms", () => {
-      expect(getTimestamp(0, 999, "ms")).to.equal("0 / 999 ms");
-      expect(getTimestamp(41, 999, "ms")).to.equal("41 / 999 ms");
-      expect(getTimestamp(-50, 999, "ms")).to.equal("-50 / 999 ms");
-      expect(getTimestamp(999, 999, "ms")).to.equal("999 / 999 ms");
+      expect(getTimestamp(0, 1000, 1, "ms")).to.equal("0 / 999 ms");
+      expect(getTimestamp(41, 1000, 1, "ms")).to.equal("41 / 999 ms");
+      expect(getTimestamp(-50, 1000, 1, "ms")).to.equal("-50 / 999 ms");
+      expect(getTimestamp(999, 1000, 1, "ms")).to.equal("999 / 999 ms");
     });
 
     it("ignores decimal places in milliseconds", () => {
-      expect(getTimestamp(0.4, 100, "ms")).to.equal("0 / 100 ms");
-      expect(getTimestamp(9.9, 100, "ms")).to.equal("9 / 100 ms");
+      expect(getTimestamp(0.4, 100, 1, "ms")).to.equal("0 / 99 ms");
+      expect(getTimestamp(9.9, 100, 1, "ms")).to.equal("9 / 99 ms");
     });
 
     it("does not convert unrecognized time units", () => {
-      expect(getTimestamp(0, 999, "foo")).to.equal("0 / 999 foo");
-      expect(getTimestamp(41, 999, "bar")).to.equal("41 / 999 bar");
-      expect(getTimestamp(999, 999, "baz")).to.equal("999 / 999 baz");
+      expect(getTimestamp(0, 1000, 1, "foo")).to.equal("0 / 999 foo");
+      expect(getTimestamp(41, 1000, 1, "bar")).to.equal("41 / 999 bar");
+      expect(getTimestamp(999, 1000, 1, "baz")).to.equal("999 / 999 baz");
     });
 
     it("shows seconds if total time is > 1000 ms", () => {
-      expect(getTimestamp(0, 1000, "ms")).to.equal("0.000 / 1.000 s");
-      expect(getTimestamp(999, 1000, "ms")).to.equal("0.999 / 1.000 s");
-      expect(getTimestamp(1, 4500, "ms")).to.equal("0.001 / 4.500 s");
+      expect(getTimestamp(0, 1001, 1, "ms")).to.equal("0.000 / 1.000 s");
+      expect(getTimestamp(999, 1001, 1, "ms")).to.equal("0.999 / 1.000 s");
+      expect(getTimestamp(1000, 1001, 1, "ms")).to.equal("1.000 / 1.000 s");
+      expect(getTimestamp(1, 4501, 1, "ms")).to.equal("0.001 / 4.500 s");
+    });
+
+    it("applies scaling to time and total", () => {
+      expect(getTimestamp(40, 500, 2, "ms")).to.equal("80 / 998 ms");
+      expect(getTimestamp(100, 251, 4, "ms")).to.equal("0.400 / 1.000 s");
+    });
+
+    it("shows 1-based slice index when no units or scale are given", () => {
+      expect(getTimestamp(0, 10, 1, "")).to.equal("1 / 10");
+      expect(getTimestamp(5, 10, 1, "")).to.equal("6 / 10");
+      expect(getTimestamp(9, 10, 1, "")).to.equal("10 / 10");
+    });
+
+    it("does not show slice indexing when time scale is given", () => {
+      expect(getTimestamp(0, 10, 2, "")).to.equal("0 / 18");
     });
 
     it("does not show past three decimals for seconds", () => {
-      expect(getTimestamp(9.9, 1000, "ms")).to.equal("0.009 / 1.000 s");
+      expect(getTimestamp(99, 10001, 0.1, "ms")).to.equal("0.009 / 1.000 s");
     });
 
     it("ignores milliseconds when unit is seconds", () => {
-      expect(getTimestamp(0, 59, "s")).to.equal("0 / 59 s");
-      expect(getTimestamp(0.54, 59, "s")).to.equal("0 / 59 s");
-      expect(getTimestamp(12, 59, "s")).to.equal("12 / 59 s");
+      expect(getTimestamp(0, 60, 1, "s")).to.equal("0 / 59 s");
+      expect(getTimestamp(0.54, 60, 1, "s")).to.equal("0 / 59 s");
+      expect(getTimestamp(12, 60, 1, "s")).to.equal("12 / 59 s");
     });
 
     it("converts from seconds to minutes", () => {
-      expect(getTimestamp(0, 60, "s")).to.equal("0:00 / 1:00 m:s");
+      expect(getTimestamp(0, 60, 1, "s")).to.equal("0 / 59 s");
+      expect(getTimestamp(0, 61, 1, "s")).to.equal("0:00 / 1:00 m:s");
+      expect(getTimestamp(30, 61, 1, "s")).to.equal("0:30 / 1:00 m:s");
+      expect(getTimestamp(60, 61, 1, "s")).to.equal("1:00 / 1:00 m:s");
     });
 
     it("converts from seconds to other units", () => {
@@ -119,24 +138,24 @@ describe("num_utils", () => {
       const daysInSec = 24 * hoursInSec;
 
       let time = 1 * hoursInSec + 23 * minutesInSec + 45;
-      let total = 2 * hoursInSec + 30 * minutesInSec + 0;
-      expect(getTimestamp(time, total, "s")).to.equal("1:23:45 / 2:30:00 h:m:s");
+      let total = 2 * hoursInSec + 30 * minutesInSec + 1;
+      expect(getTimestamp(time, total, 1, "s")).to.equal("1:23:45 / 2:30:00 h:m:s");
 
       time = 15 * hoursInSec + 0 * minutesInSec + 1;
-      total = 17 * hoursInSec + 0 * minutesInSec + 0;
-      expect(getTimestamp(time, total, "s")).to.equal("15:00:01 / 17:00:00 h:m:s");
+      total = 17 * hoursInSec + 0 * minutesInSec + 1;
+      expect(getTimestamp(time, total, 1, "s")).to.equal("15:00:01 / 17:00:00 h:m:s");
 
       time = 0;
       total = 23 * hoursInSec + 59 * minutesInSec + 59;
-      expect(getTimestamp(time, total, "s")).to.equal("0:00:00 / 23:59:59 h:m:s");
+      expect(getTimestamp(time, total, 1, "s")).to.equal("0:00:00 / 23:59:58 h:m:s");
 
       time = 1 * daysInSec + 0 * hoursInSec + 0 * minutesInSec + 0;
-      total = 2 * daysInSec + 0 * hoursInSec + 0 * minutesInSec + 0;
-      expect(getTimestamp(time, total, "s")).to.equal("1:00:00:00 / 2:00:00:00 d:h:m:s");
+      total = 2 * daysInSec + 0 * hoursInSec + 0 * minutesInSec + 1;
+      expect(getTimestamp(time, total, 1, "s")).to.equal("1:00:00:00 / 2:00:00:00 d:h:m:s");
 
       time = 1 * daysInSec + 23 * hoursInSec + 59 * minutesInSec + 59;
-      total = 2 * daysInSec + 0 * hoursInSec + 0 * minutesInSec + 0;
-      expect(getTimestamp(time, total, "s")).to.equal("1:23:59:59 / 2:00:00:00 d:h:m:s");
+      total = 2 * daysInSec + 0 * hoursInSec + 0 * minutesInSec + 1;
+      expect(getTimestamp(time, total, 1, "s")).to.equal("1:23:59:59 / 2:00:00:00 d:h:m:s");
     });
 
     it("can show full d:hh:mm:ss.sss timestamps", () => {
@@ -146,14 +165,14 @@ describe("num_utils", () => {
       const daysInMs = 24 * hoursInMs;
 
       const time = 1 * daysInMs + 17 * hoursInMs + 23 * minutesInMs + 45 * secondsInMs + 678;
-      const total = 2 * daysInMs;
-      expect(getTimestamp(time, total, "ms")).to.equal("1:17:23:45.678 / 2:00:00:00.000 d:h:m:s");
+      const total = 2 * daysInMs + 1;
+      expect(getTimestamp(time, total, 1, "ms")).to.equal("1:17:23:45.678 / 2:00:00:00.000 d:h:m:s");
     });
 
     it("ignores smaller units when time defined in hours", () => {
-      expect(getTimestamp(0, 123 * 24, "h")).to.equal("0:00 / 123:00 d:h");
-      expect(getTimestamp(23, 123 * 24, "h")).to.equal("0:23 / 123:00 d:h");
-      expect(getTimestamp(24 + 5, 123 * 24, "h")).to.equal("1:05 / 123:00 d:h");
+      expect(getTimestamp(0, 123 * 24 + 1, 1, "h")).to.equal("0:00 / 123:00 d:h");
+      expect(getTimestamp(23, 123 * 24 + 1, 1, "h")).to.equal("0:23 / 123:00 d:h");
+      expect(getTimestamp(24 + 5, 123 * 24 + 1, 1, "h")).to.equal("1:05 / 123:00 d:h");
     });
   });
 

@@ -512,8 +512,8 @@ export class ThreeJsPanel {
     labeldiv.innerHTML = `${formatNumber(length)}${unit || ""}`;
   }
 
-  updateTimestepIndicator(progress: number, total: number, unit: string): void {
-    this.timestepIndicatorElement.innerHTML = getTimestamp(progress, total, unit);
+  updateTimestepIndicator(progress: number, total: number, timeScale: number, unit: string): void {
+    this.timestepIndicatorElement.innerHTML = getTimestamp(progress, total, timeScale, unit);
   }
 
   setPerspectiveScaleBarColor(color: [number, number, number]): void {
