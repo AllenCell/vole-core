@@ -723,11 +723,10 @@ export class View3d extends EventDispatcher<View3dEvents> {
    * @returns true if the Z-slice was successfully set, false otherwise.
    */
   setZSlice(volume: Volume, slice: number): boolean {
-    if (!this.image?.isZSliceValid(volume, slice) || !this.image) {
+    if (!this.image?.volume.isValidZSlice(slice) || !this.image) {
       return false;
     }
-    this.image.setZSlice(slice);
-    this.canvas3d.redraw();
+    this.setZSliceIndex(volume, slice);
     return true;
   }
 
@@ -743,7 +742,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
    * @returns true once the Z-slice was successfully loaded, false otherwise.
    */
   async setZSliceIndex(volume: Volume, slice: number): Promise<boolean> {
-    if (!this.image?.isZSliceValid(volume, slice) || !this.image) {
+    if (!this.image?.volume.isValidZSlice(slice) || !this.image) {
       return false;
     }
     await this.image.setZSlice(slice);
@@ -767,12 +766,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
     }
     const size = this.image.volume.imageInfo.volumeSize.z;
     const slice = slicePositionToIndex(position, size);
-    if (!this.image?.isZSliceValid(volume, slice)) {
-      return false;
-    }
-    await this.image.setZSlice(slice);
-    this.canvas3d.redraw();
-    return true;
+    return this.setZSliceIndex(volume, slice);
   }
 
   /**
