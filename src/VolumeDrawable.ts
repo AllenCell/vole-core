@@ -20,6 +20,7 @@ import PathTracedVolume from "./PathTracedVolume.js";
 import PickVolume from "./PickVolume.js";
 import { LUT_ARRAY_LENGTH } from "./Lut.js";
 import Volume from "./Volume.js";
+import { isValidZSlice } from "./utils/volume_utils.js";
 import type {
   AxisName,
   VolumeDisplayOptions,
@@ -1038,7 +1039,7 @@ export default class VolumeDrawable {
   }
 
   async setZSlice(slice: number): Promise<void> {
-    if (!this.volume.isValidZSlice(slice)) {
+    if (!isValidZSlice(this.volume, slice)) {
       return;
     }
     this.settings.sliceIndex = slice;
