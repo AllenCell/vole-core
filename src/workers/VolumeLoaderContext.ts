@@ -17,9 +17,9 @@ import type {
   WorkerResponse,
   WorkerResponsePayload,
 } from "./types.js";
-import { OMEZarrLoader, type ZarrLoaderFetchOptions } from "../loaders/OmeZarrLoader.js";
+import type { ZarrLoaderFetchOptions } from "../loaders/OmeZarrLoader.js";
+import { applyLoadSpecToDims, applyLoadSpecToImageInfo } from "../loaders/VolumeLoaderUtils.js";
 import { WorkerMsgType, WorkerResponseResult, WorkerEventType } from "./types.js";
-import { jsonToImageInfo, jsonToVolumeDims } from "../loaders/JsonImageInfoLoader.js";
 
 type StoredPromise<T extends WorkerMsgType> = {
   type: T;
@@ -290,23 +290,13 @@ class WorkerLoader implements VolumeLoader {
   }
 
   getDims(loadSpec: LoadSpec): VolumeDims[] {
-    if (this.meta.type === VolumeFileFormat.ZARR) {
-      return OMEZarrLoader.metadataToDims(this.meta.meta, loadSpec);
-    } else if (this.meta.type === VolumeFileFormat.JSON) {
-      return [jsonToVolumeDims(this.meta.info[loadSpec.time])];
-    } else {
-      return this.meta.dims;
-    }
+    const { dims, loadSpecDependent } = this.meta;
+    return loadSpecDependent ? applyLoadSpecToDims(dims, loadSpec) : dims;
   }
 
   getImageInfo(loadSpec: LoadSpec): LoadedVolumeInfo {
-    if (this.meta.type === VolumeFileFormat.ZARR) {
-      return OMEZarrLoader.metadataToImageInfo(this.meta.meta, loadSpec);
-    } else if (this.meta.type === VolumeFileFormat.JSON) {
-      return { imageInfo: jsonToImageInfo(this.meta.info[loadSpec.time]), loadSpec };
-    } else {
-      return { imageInfo: this.meta.imageInfo, loadSpec };
-    }
+    const { imageInfo, loadSpecDependent } = this.meta;
+    return loadSpecDependent ? applyLoadSpecToImageInfo(imageInfo, loadSpec) : { imageInfo, loadSpec };
   }
 
   loadData(
