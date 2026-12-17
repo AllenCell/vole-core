@@ -17,6 +17,7 @@ import lightSettings from "./constants/lights.js";
 import VolumeDrawable from "./VolumeDrawable.js";
 import { Light, AREA_LIGHT, SKY_LIGHT } from "./Light.js";
 import Volume, { type VolumeEvents } from "./Volume.js";
+import { isValidZSlice } from "./utils/volume_utils.js";
 import {
   type AxisName,
   type ColorizeFeature,
@@ -717,7 +718,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
    * @returns true if the Z-slice was successfully set, false otherwise.
    */
   setZSlice(volume: Volume, slice: number): boolean {
-    if (!this.image?.volume.isValidZSlice(slice) || !this.image) {
+    if (!this.image?.volume || !isValidZSlice(this.image.volume, slice) || !this.image) {
       return false;
     }
     this.setZSliceIndex(volume, slice);
@@ -736,7 +737,7 @@ export class View3d extends EventDispatcher<View3dEvents> {
    * @returns true once the Z-slice was successfully loaded, false otherwise.
    */
   async setZSliceIndex(volume: Volume, slice: number): Promise<boolean> {
-    if (!this.image?.volume.isValidZSlice(slice) || !this.image) {
+    if (!this.image?.volume || !isValidZSlice(this.image.volume, slice) || !this.image) {
       return false;
     }
     await this.image.setZSlice(slice);
