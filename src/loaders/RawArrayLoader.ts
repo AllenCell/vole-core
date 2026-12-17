@@ -1,11 +1,4 @@
-import { Box3, Vector3 } from "three";
-
-import {
-  ThreadableVolumeLoader,
-  type LoadSpec,
-  type RawChannelDataCallback,
-  type LoadedVolumeInfo,
-} from "./IVolumeLoader.js";
+import { VolumeLoader, type LoadSpec, type RawChannelDataCallback, type LoadedVolumeInfo } from "./VolumeLoader.js";
 import { computePackedAtlasDims } from "./VolumeLoaderUtils.js";
 import type { ImageInfo } from "../ImageInfo.js";
 import type { VolumeDims } from "../VolumeDims.js";
@@ -96,12 +89,11 @@ const convertImageInfo = (json: RawArrayInfo, dtype: NumberType): ImageInfo => {
   };
 };
 
-class RawArrayLoader extends ThreadableVolumeLoader {
+class RawArrayLoader implements VolumeLoader {
   data: RawArrayData;
   jsonInfo: RawArrayInfo;
 
   constructor(rawData: RawArrayData, rawDataInfo: RawArrayInfo) {
-    super();
     this.jsonInfo = rawDataInfo;
     this.data = rawData;
     // check consistent dims
@@ -115,7 +107,7 @@ class RawArrayLoader extends ThreadableVolumeLoader {
     }
   }
 
-  async loadDims(_loadSpec: LoadSpec): Promise<VolumeDims[]> {
+  getDims(_loadSpec: LoadSpec): VolumeDims[] {
     const jsonInfo = this.jsonInfo;
 
     const d: VolumeDims = {
@@ -128,11 +120,11 @@ class RawArrayLoader extends ThreadableVolumeLoader {
     return [d];
   }
 
-  async createImageInfo(loadSpec: LoadSpec): Promise<LoadedVolumeInfo> {
+  getImageInfo(loadSpec: LoadSpec): LoadedVolumeInfo {
     return { imageInfo: convertImageInfo(this.jsonInfo, this.data.dtype), loadSpec };
   }
 
-  loadRawChannelData(
+  loadData(
     imageInfo: ImageInfo,
     loadSpec: LoadSpec,
     onUpdateMetadata: (imageInfo: undefined, loadSpec: LoadSpec) => void,
@@ -140,10 +132,10 @@ class RawArrayLoader extends ThreadableVolumeLoader {
   ): Promise<void> {
     const requestedChannels = loadSpec.channels;
 
-    const adjustedLoadSpec = {
+    const adjustedLoadSpec: LoadSpec = {
       ...loadSpec,
       // `subregion` and `multiscaleLevel` are unused by this loader
-      subregion: new Box3(new Vector3(0, 0, 0), new Vector3(1, 1, 1)),
+      subregion: { min: [0, 0, 0], max: [1, 1, 1] },
       multiscaleLevel: 0,
     };
     onUpdateMetadata(undefined, adjustedLoadSpec);
@@ -166,6 +158,18 @@ class RawArrayLoader extends ThreadableVolumeLoader {
     }
 
     return Promise.resolve();
+  }
+
+  setPrefetchPriority() {
+    // noop
+  }
+
+  syncMultichannelLoading() {
+    // noop
+  }
+
+  updateFetchOptions() {
+    // noop
   }
 }
 

@@ -1,7 +1,6 @@
 import { Box3, Vector2, Vector3 } from "three";
 
-import { CImageInfo, type ImageInfo } from "../ImageInfo.js";
-import { LoadSpec } from "./IVolumeLoader.js";
+import { LoadSpec, type Region, regionToBox3 } from "./VolumeLoader.js";
 
 export const MAX_ATLAS_EDGE = 4096;
 
@@ -192,14 +191,15 @@ export function pickLevelToLoadUnscaled(loadSpec: LoadSpec, spatialDimsZYX: ZYX[
  * `LoadSpec`'s `subregion` property.
  */
 export function pickLevelToLoad(loadSpec: LoadSpec, spatialDimsZYX: ZYX[]): number {
-  const scaledDims = scaleMultipleDimsToSubregion(loadSpec.subregion, spatialDimsZYX);
+  const region = regionToBox3(loadSpec.subregion);
+  const scaledDims = scaleMultipleDimsToSubregion(region, spatialDimsZYX);
   return pickLevelToLoadUnscaled(loadSpec, scaledDims);
 }
 
 /** Given the size of a volume in pixels, convert a `Box3` in the 0-1 range to pixels */
-export function convertSubregionToPixels(region: Box3, size: Vector3): Box3 {
-  const min = region.min.clone().multiply(size).floor();
-  const max = region.max.clone().multiply(size).ceil();
+export function convertSubregionToPixels(region: Region, size: Vector3): Box3 {
+  const min = new Vector3(...region.min).multiply(size).floor();
+  const max = new Vector3(...region.max).multiply(size).ceil();
 
   // ensure it's always valid to specify the same number at both ends and get a single slice
   if (min.x === max.x && min.x < size.x) {
@@ -213,55 +213,4 @@ export function convertSubregionToPixels(region: Box3, size: Vector3): Box3 {
   }
 
   return new Box3(min, max);
-}
-
-/**
- * Return the subset of `container` specified by `region`, assuming that `region` contains fractional values (between 0
- * and 1). i.e. if `container`'s range on the X axis is 0-4 and `region`'s is 0.25-0.5, the result will have range 1-2.
- */
-export function composeSubregion(region: Box3, container: Box3): Box3 {
-  const size = container.getSize(new Vector3());
-  const min = region.min.clone().multiply(size).add(container.min);
-  const max = region.max.clone().multiply(size).add(container.min);
-  return new Box3(min, max);
-}
-
-function isEmpty(obj: object) {
-  for (const key in obj) {
-    if (Object.prototype.hasOwnProperty.call(obj, key)) {
-      return false;
-    }
-  }
-  return true;
-}
-
-// currently everything needed can come from the imageInfo
-// but in the future each IVolumeLoader could have a completely separate implementation.
-export function createDefaultMetadata(rawImageInfo: ImageInfo): Record<string, unknown> {
-  // wrap
-  const imageInfo = new CImageInfo(rawImageInfo);
-  const physicalSize = imageInfo.volumeSize.clone().multiply(imageInfo.physicalPixelSize);
-  const metadata = {};
-  metadata["Dimensions"] = { ...imageInfo.subregionSize };
-  metadata["Original dimensions"] = { ...imageInfo.originalSize };
-  metadata["Physical size"] = {
-    x: physicalSize.x + imageInfo.spatialUnit,
-    y: physicalSize.y + imageInfo.spatialUnit,
-    z: physicalSize.z + imageInfo.spatialUnit,
-  };
-  metadata["Physical size per pixel"] = {
-    x: imageInfo.physicalPixelSize.x + imageInfo.spatialUnit,
-    y: imageInfo.physicalPixelSize.y + imageInfo.spatialUnit,
-    z: imageInfo.physicalPixelSize.z + imageInfo.spatialUnit,
-  };
-  metadata["Multiresolution levels"] = rawImageInfo.multiscaleLevelDims;
-  // TODO decide???? combined or not?
-  const totalChannels = imageInfo.numChannelsPerSource.reduce((a, b) => a + b, 0);
-  metadata["Channels"] = totalChannels;
-  metadata["Time series frames"] = imageInfo.times || 1;
-  // don't add User data if it's empty
-  if (rawImageInfo.userData && !isEmpty(rawImageInfo.userData)) {
-    metadata["User data"] = rawImageInfo.userData;
-  }
-  return metadata;
 }
